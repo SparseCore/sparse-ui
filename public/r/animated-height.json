@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-height",
+  "type": "registry:ui",
+  "title": "AnimatedHeight",
+  "description": "Animates its height when its content changes size: a section that opens, an error under a field, a panel whose content switches.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@sparse/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/animated-height.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\nimport { motion, useReducedMotion } from 'motion/react';\nimport { useLayoutEffect, useRef, useState, type ReactNode } from 'react';\nimport { cn } from '@/lib/utils';\n\n/* Animates its own height whenever its content changes size: a section that opens, an error that\n   appears under a field, a panel whose tab changes. The content itself does not move or fade.\n   <AnimatedHeight>{open && <Details />}</AnimatedHeight> */\n\nexport function AnimatedHeight({ children, duration = 0.2, className }: { children: ReactNode; /** Seconds. */ duration?: number; className?: string }) {\n  const inner = useRef<HTMLDivElement>(null);\n  const [height, setHeight] = useState<number | 'auto'>('auto');\n  const reduce = useReducedMotion();\n\n  useLayoutEffect(() => {\n    const el = inner.current;\n    if (!el) return;\n    const ro = new ResizeObserver(() => setHeight(el.offsetHeight));\n    ro.observe(el);\n    return () => ro.disconnect();\n  }, []);\n\n  return (\n    <motion.div\n      initial={false}\n      animate={{ height }}\n      transition={reduce ? { duration: 0 } : { duration, ease: [0.2, 0, 0, 1] }}\n      // Clip while the height moves; the content keeps its own layout.\n      className={cn('overflow-hidden', className)}\n    >\n      <div ref={inner}>{children}</div>\n    </motion.div>\n  );\n}\n"
+    }
+  ],
+  "docs": "import { AnimatedHeight } from '@/components/ui/animated-height';\n\n<AnimatedHeight>{open && <Details />}</AnimatedHeight>\n<AnimatedHeight>{error && <p className=\"text-[12px] text-red\">{error}</p>}</AnimatedHeight>",
+  "categories": [
+    "motion"
+  ]
+}

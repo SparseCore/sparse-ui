@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Blocks, BookOpen, Box, Check, ChevronLeft, ChevronRight, Copy, LayoutTemplate, Palette, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Blocks, BookOpen, Box, Check, ChevronLeft, ChevronRight, Copy, LayoutTemplate, Palette, Sparkles, Wind } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { CommandPalette } from '@/components/ui/command-palette';
@@ -16,6 +16,7 @@ import { dataDemos } from './demos-data';
 import { moreDemos } from './demos-more';
 import { primDemos } from './demos-prims';
 import { useHighlighted } from './highlight';
+import { motionDemos } from './demos-motion';
 
 interface Item {
   name: string;
@@ -26,11 +27,12 @@ interface Item {
   registryDependencies?: string[];
 }
 const ITEMS = manifest.items as Item[];
-const CATEGORIES = ['foundation', 'primitive', 'pattern'] as const;
+const CATEGORIES = ['foundation', 'primitive', 'pattern', 'motion'] as const;
+const GROUP = { foundation: 'Foundation', primitive: 'Primitives', pattern: 'Patterns', motion: 'Motion' } as const;
 /** Pages in sidebar order: Overview, then each group. Previous / Next walk this list. */
 const ORDER = ['overview', ...CATEGORIES.flatMap((c) => ITEMS.filter((i) => i.category === c).map((i) => i.name))];
 const titleOf = (name: string) => (name === 'overview' ? 'Overview' : (ITEMS.find((i) => i.name === name)?.title ?? name));
-const ICON = { foundation: Palette, primitive: Box, pattern: LayoutTemplate } as const;
+const ICON = { foundation: Palette, primitive: Box, pattern: LayoutTemplate, motion: Wind } as const;
 
 function CopyButton({ text, label }: { text: string; label: string }) {
   const [done, setDone] = useState(false);
@@ -81,9 +83,9 @@ function Overview({ go }: { go(name: string): void }) {
         <SectionLabel>Tell your AI</SectionLabel>
         <Code label="Copy prompt">{`Build the UI with sparse-ui. Run \`pnpm dlx sparse-ui docs --rules\` and follow the rules exactly,\nthen \`pnpm dlx sparse-ui list\` and add only the components you need with \`pnpm dlx sparse-ui add <names>\`.\nKeep the app's own layout; use patterns only when their "Use when" is true.`}</Code>
       </div>
-      {(['foundation', 'primitive', 'pattern'] as const).map((cat) => (
+      {CATEGORIES.map((cat) => (
         <div key={cat} className="space-y-1">
-          <SectionLabel>{cat === 'foundation' ? 'Foundation' : cat === 'primitive' ? 'Primitives' : 'Patterns, only when the app needs them'}</SectionLabel>
+          <SectionLabel>{cat === 'pattern' ? 'Patterns, only when the app needs them' : cat === 'motion' ? 'Motion, needs the motion package' : GROUP[cat]}</SectionLabel>
           <div className="grid grid-cols-2 gap-2">
             {ITEMS.filter((i) => i.category === cat).map((i) => (
               <button key={i.name} type="button" onClick={() => go(i.name)} className="flex flex-col gap-1 rounded-lg border border-border bg-card p-3 text-left hover:bg-hover">
@@ -150,7 +152,7 @@ function PrevNext({ at, go, compact }: { at: string; go(name: string): void; com
 }
 
 function ItemPage({ item, go }: { item: Item; go(name: string): void }) {
-  const Demo = demos[item.name] ?? dataDemos[item.name] ?? moreDemos[item.name] ?? primDemos[item.name];
+  const Demo = demos[item.name] ?? dataDemos[item.name] ?? moreDemos[item.name] ?? primDemos[item.name] ?? motionDemos[item.name];
   const install = item.category === 'foundation' ? 'pnpm dlx sparse-ui init' : `pnpm dlx sparse-ui add ${item.name}`;
   return (
     <div className="mx-auto max-w-4xl space-y-5 px-6 py-6">
@@ -213,10 +215,10 @@ export function App() {
         }
         onSearch={() => setPalette(true)}
         nav={<NavItem icon={<BookOpen />} label="Overview" active={page === 'overview'} onClick={() => go('overview')} />}
-        sections={(['foundation', 'primitive', 'pattern'] as const).map((cat) => {
+        sections={CATEGORIES.map((cat) => {
           const Icon = ICON[cat];
           return (
-            <NavSection key={cat} title={cat === 'foundation' ? 'Foundation' : cat === 'primitive' ? 'Primitives' : 'Patterns'}>
+            <NavSection key={cat} title={GROUP[cat]}>
               {ITEMS.filter((i) => i.category === cat).map((i) => (
                 <NavItem key={i.name} icon={<Icon className="text-faint" />} label={i.title} active={page === i.name} onClick={() => go(i.name)} />
               ))}

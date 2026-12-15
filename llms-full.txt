@@ -69,6 +69,13 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog â
 - editor: PATTERN: a Markdown editor on CodeMirror 6 with live preview (marks hide away from the cursor), Markdoc callouts and columns, coloured code with copy, SVG/HTML previews, resizable images, a / block menu, [[page links]], a format bar and shortcuts. MarkdownView renders the same Markdown read-only.
 - tree: PATTERN: a sidebar tree (pages, folders, files) with expand, select, hover actions, and drag a row before, inside or after another. Cycles are refused. You own the data; onMove reports (id, parentId, index).
 
+## Motion (needs the `motion` package; calm, and off under reduced motion)
+
+- animated-number: A number that counts to its new value when it changes: totals, stats, counts. Shows the real value on first render; jumps under reduced motion.
+- motion-list: A list whose rows fade in when added, fade out when removed and slide to their new place on a sort or filter, so the eye can follow the change.
+- animated-height: Animates its height when its content changes size: a section that opens, an error under a field, a panel whose content switches.
+- animated-tabs: Tabs whose underline or raised segment slides to the chosen tab. Same props as Tabs; use it where the switch is the main control of a view.
+
 ---
 
 # sparse-ui design rules
@@ -173,8 +180,22 @@ for titles, IDs, numbers in tiles and code. Fixed steps only:
 
 ## Motion
 
-`tw-animate-css` only: `animate-in fade-in`, plus `zoom-in-95` for floating layers and `slide-in-from-right-4` for
-side panels. Fast, no bounce. `prefers-reduced-motion` turns it off (already in `sparse.css`).
+Motion shows what changed; it never decorates. `tw-animate-css` for layers: `animate-in fade-in`, plus `zoom-in-95`
+for floating layers and `slide-in-from-right-4` for side panels, with a 100 ms `animate-out` on close (the kit's
+layers already have both). Fast (100â€“300 ms), no bounce, no loops. `prefers-reduced-motion` turns it off
+(already in `sparse.css`; the motion items check it too).
+
+The **motion** items need the `motion` package; add them only where the change is the point:
+
+| Item | Use when | Not for |
+| --- | --- | --- |
+| `animated-number` | A total or count changes while the user watches (filters, live data) | Numbers that only load once |
+| `motion-list` | Rows are added, removed or reordered by the user and they should see where things went | Virtualized or long lists (over ~200 rows) |
+| `animated-height` | Content under other content opens, closes or switches, and the jump would lose the user's place | Layers (they float) |
+| `animated-tabs` | The tab switch is the main control of the view | Every tab strip (plain `Tabs` is fine) |
+
+Never: entrance animations on page load, staggered reveals, parallax, shimmer, glow, gradients, marquees, or motion
+that loops.
 
 ## Words
 
@@ -971,4 +992,54 @@ import { Callout } from '@/components/ui/callout';
 
 <Callout tone="warning" title="This deletes 12 rows">They go to the trash for 30 days.</Callout>
 <Callout tone="danger" title="Sync stopped" action={<Button size="sm" onClick={retry}>Retry</Button>}>The server did not answer.</Callout>
+```
+
+## AnimatedNumber (`animated-number`)
+
+A number that counts to its new value when it changes: totals, stats, counts. Shows the real value on first render; jumps under reduced motion.
+
+```tsx
+import { AnimatedNumber } from '@/components/ui/animated-number';
+
+<AnimatedNumber value={total} />
+<AnimatedNumber value={ratio} format={(n) => `${(n * 100).toFixed(1)}%`} />
+// Inside a Stat tile: <Stat icon={CircleDot} label="Open" value={<AnimatedNumber value={open} />} />
+```
+
+## MotionList (`motion-list`)
+
+A list whose rows fade in when added, fade out when removed and slide to their new place on a sort or filter, so the eye can follow the change.
+
+```tsx
+import { MotionList } from '@/components/ui/motion-list';
+
+<MotionList
+  items={visible}
+  getId={(t) => t.id}
+  className="gap-1"
+  renderItem={(t) => <TaskRow task={t} />}
+/>
+// Animates changes only; the first render shows the list as it is. Not for virtualized lists.
+```
+
+## AnimatedHeight (`animated-height`)
+
+Animates its height when its content changes size: a section that opens, an error under a field, a panel whose content switches.
+
+```tsx
+import { AnimatedHeight } from '@/components/ui/animated-height';
+
+<AnimatedHeight>{open && <Details />}</AnimatedHeight>
+<AnimatedHeight>{error && <p className="text-[12px] text-red">{error}</p>}</AnimatedHeight>
+```
+
+## AnimatedTabs (`animated-tabs`)
+
+Tabs whose underline or raised segment slides to the chosen tab. Same props as Tabs; use it where the switch is the main control of a view.
+
+```tsx
+import { AnimatedTabs } from '@/components/ui/animated-tabs';
+
+<AnimatedTabs value={tab} onValueChange={setTab} items={[{ value: 'all', label: 'All', count: 12 }, { value: 'mine', label: 'Mine', count: 3 }]} />
+<AnimatedTabs variant="segmented" value={view} onValueChange={setView} items={[{ value: 'list', label: 'List', icon: <List /> }, { value: 'board', label: 'Board', icon: <Columns3 /> }]} />
 ```

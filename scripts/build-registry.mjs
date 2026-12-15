@@ -49,6 +49,7 @@ const groups = [
   ['foundation', 'Foundation (installed by `init`)'],
   ['primitive', 'Primitives (use in every app)'],
   ['pattern', 'Patterns (only when the app needs that structure)'],
+  ['motion', 'Motion (needs the `motion` package; calm, and off under reduced motion)'],
 ];
 const line = (i) => `- ${i.name}: ${i.description}`;
 const short = [

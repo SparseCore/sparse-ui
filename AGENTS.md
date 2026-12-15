@@ -61,6 +61,7 @@ paths; keep them together in the ui folder. `editor.tsx` imports `editor.css` it
   `h-7` small buttons, `h-5` pills, `h-12` headers. Never bigger "for readability".
 - One `variant="primary"` button per view. Colour only for status, groups, AI (purple) or the primary action.
 - Lucide icons only, `size-4` / `size-3.5` / `size-3`.
+- Motion only to show a change (100–300 ms, no bounce, no loops); the `motion` items need the `motion` package.
 - No native date input, `<select>` or checkbox: use `DateField`/`DatePicker`, `Select`, `Checkbox`.
 - Every empty list renders `<Empty>`; errors are `toast(text, 'error')` that say what to do next.
 - Dates as `day(iso)` → "14 Mar 2031"; numbers `tabular-nums`; long text `truncate` + `title`.

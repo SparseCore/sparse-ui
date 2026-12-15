@@ -100,8 +100,22 @@ for titles, IDs, numbers in tiles and code. Fixed steps only:
 
 ## Motion
 
-`tw-animate-css` only: `animate-in fade-in`, plus `zoom-in-95` for floating layers and `slide-in-from-right-4` for
-side panels. Fast, no bounce. `prefers-reduced-motion` turns it off (already in `sparse.css`).
+Motion shows what changed; it never decorates. `tw-animate-css` for layers: `animate-in fade-in`, plus `zoom-in-95`
+for floating layers and `slide-in-from-right-4` for side panels, with a 100 ms `animate-out` on close (the kit's
+layers already have both). Fast (100–300 ms), no bounce, no loops. `prefers-reduced-motion` turns it off
+(already in `sparse.css`; the motion items check it too).
+
+The **motion** items need the `motion` package; add them only where the change is the point:
+
+| Item | Use when | Not for |
+| --- | --- | --- |
+| `animated-number` | A total or count changes while the user watches (filters, live data) | Numbers that only load once |
+| `motion-list` | Rows are added, removed or reordered by the user and they should see where things went | Virtualized or long lists (over ~200 rows) |
+| `animated-height` | Content under other content opens, closes or switches, and the jump would lose the user's place | Layers (they float) |
+| `animated-tabs` | The tab switch is the main control of the view | Every tab strip (plain `Tabs` is fine) |
+
+Never: entrance animations on page load, staggered reveals, parallax, shimmer, glow, gradients, marquees, or motion
+that loops.
 
 ## Words
 

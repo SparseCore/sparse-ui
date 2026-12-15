@@ -281,6 +281,7 @@ async function list() {
     ['foundation', 'Foundation (init installs these)'],
     ['primitive', 'Primitives'],
     ['pattern', 'Patterns (only when the app needs that structure)'],
+    ['motion', 'Motion (adds the motion package)'],
   ]) {
     log(`\n${c.bold(title)}`);
     for (const i of items.filter((x) => x.categories?.[0] === cat)) log(`  ${c.orange(i.name.padEnd(16))} ${c.dim(i.description)}`);

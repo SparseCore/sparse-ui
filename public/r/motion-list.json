@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "motion-list",
+  "type": "registry:ui",
+  "title": "MotionList",
+  "description": "A list whose rows fade in when added, fade out when removed and slide to their new place on a sort or filter, so the eye can follow the change.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@sparse/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/motion-list.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\nimport { AnimatePresence, motion, useReducedMotion } from 'motion/react';\nimport type { ReactNode } from 'react';\nimport { cn } from '@/lib/utils';\n\n/* A list whose rows fade in when added, fade out when removed, and slide to their new place when the\n   order changes (a sort, a filter, a drag elsewhere), so the eye can follow what moved. Short and quiet:\n   150–200 ms, no bounce; with reduced motion the rows just appear and disappear.\n   <MotionList items={tasks} getId={(t) => t.id} renderItem={(t) => <TaskRow task={t} />} />\n   Rows animate on change only: the first render shows the list as it is. */\n\nconst ease = [0.2, 0, 0, 1] as const;\n\nexport function MotionList<T>({ items, getId, renderItem, className, itemClassName }: { items: T[]; getId(item: T): string; renderItem(item: T, index: number): ReactNode; className?: string; itemClassName?: string }) {\n  const reduce = useReducedMotion() ?? false;\n  return (\n    <div className={cn('relative flex flex-col', className)}>\n      <AnimatePresence initial={false} mode=\"popLayout\">\n        {items.map((item, i) => (\n          <motion.div\n            key={getId(item)}\n            layout={reduce ? false : 'position'}\n            initial={reduce ? false : { opacity: 0, y: -4 }}\n            animate={{ opacity: 1, y: 0 }}\n            exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: 0.98 }}\n            transition={{ duration: 0.18, ease }}\n            className={itemClassName}\n          >\n            {renderItem(item, i)}\n          </motion.div>\n        ))}\n      </AnimatePresence>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "docs": "import { MotionList } from '@/components/ui/motion-list';\n\n<MotionList\n  items={visible}\n  getId={(t) => t.id}\n  className=\"gap-1\"\n  renderItem={(t) => <TaskRow task={t} />}\n/>\n// Animates changes only; the first render shows the list as it is. Not for virtualized lists.",
+  "categories": [
+    "motion"
+  ]
+}

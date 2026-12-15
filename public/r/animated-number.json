@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-number",
+  "type": "registry:ui",
+  "title": "AnimatedNumber",
+  "description": "A number that counts to its new value when it changes: totals, stats, counts. Shows the real value on first render; jumps under reduced motion.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "@sparse/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/animated-number.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\nimport { animate, useReducedMotion } from 'motion/react';\nimport { useEffect, useRef } from 'react';\nimport { cn } from '@/lib/utils';\n\n/* A number that counts to its new value when it changes (a total, a stat, a progress count). It shows\n   the real value on first render, so a page never opens with numbers spinning up from zero, and it jumps\n   straight to the value when the user asks for reduced motion.\n   <AnimatedNumber value={total} />   <AnimatedNumber value={0.643} format={(n) => `${(n * 100).toFixed(1)}%`} /> */\n\nconst plain = (n: number) => Math.round(n).toLocaleString();\n\nexport function AnimatedNumber({ value, format = plain, duration = 0.45, className }: { value: number; /** Text for a value in between; default: rounded, with thousands separators. */ format?(n: number): string; /** Seconds. */ duration?: number; className?: string }) {\n  const el = useRef<HTMLSpanElement>(null);\n  const shown = useRef(value);\n  const reduce = useReducedMotion();\n  // `format` is often an inline function: read the latest without restarting the animation.\n  const fmt = useRef(format);\n  fmt.current = format;\n\n  useEffect(() => {\n    const node = el.current;\n    if (!node) return;\n    if (reduce || shown.current === value) {\n      shown.current = value;\n      node.textContent = fmt.current(value);\n      return;\n    }\n    const controls = animate(shown.current, value, {\n      duration,\n      ease: [0.2, 0, 0, 1],\n      onUpdate: (v) => {\n        shown.current = v;\n        node.textContent = fmt.current(v);\n      },\n    });\n    return () => controls.stop();\n  }, [value, duration, reduce]);\n\n  return (\n    <span ref={el} className={cn('tabular-nums', className)} aria-live=\"polite\">\n      {format(value)}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "docs": "import { AnimatedNumber } from '@/components/ui/animated-number';\n\n<AnimatedNumber value={total} />\n<AnimatedNumber value={ratio} format={(n) => `${(n * 100).toFixed(1)}%`} />\n// Inside a Stat tile: <Stat icon={CircleDot} label=\"Open\" value={<AnimatedNumber value={open} />} />",
+  "categories": [
+    "motion"
+  ]
+}

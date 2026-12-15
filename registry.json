@@ -1160,6 +1160,88 @@
         }
       ],
       "docs": "import { Callout } from '@/components/ui/callout';\n\n<Callout tone=\"warning\" title=\"This deletes 12 rows\">They go to the trash for 30 days.</Callout>\n<Callout tone=\"danger\" title=\"Sync stopped\" action={<Button size=\"sm\" onClick={retry}>Retry</Button>}>The server did not answer.</Callout>"
+    },
+    {
+      "name": "animated-number",
+      "type": "registry:ui",
+      "category": "motion",
+      "title": "AnimatedNumber",
+      "description": "A number that counts to its new value when it changes: totals, stats, counts. Shows the real value on first render; jumps under reduced motion.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/animated-number.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { AnimatedNumber } from '@/components/ui/animated-number';\n\n<AnimatedNumber value={total} />\n<AnimatedNumber value={ratio} format={(n) => `${(n * 100).toFixed(1)}%`} />\n// Inside a Stat tile: <Stat icon={CircleDot} label=\"Open\" value={<AnimatedNumber value={open} />} />"
+    },
+    {
+      "name": "motion-list",
+      "type": "registry:ui",
+      "category": "motion",
+      "title": "MotionList",
+      "description": "A list whose rows fade in when added, fade out when removed and slide to their new place on a sort or filter, so the eye can follow the change.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/motion-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { MotionList } from '@/components/ui/motion-list';\n\n<MotionList\n  items={visible}\n  getId={(t) => t.id}\n  className=\"gap-1\"\n  renderItem={(t) => <TaskRow task={t} />}\n/>\n// Animates changes only; the first render shows the list as it is. Not for virtualized lists."
+    },
+    {
+      "name": "animated-height",
+      "type": "registry:ui",
+      "category": "motion",
+      "title": "AnimatedHeight",
+      "description": "Animates its height when its content changes size: a section that opens, an error under a field, a panel whose content switches.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/animated-height.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { AnimatedHeight } from '@/components/ui/animated-height';\n\n<AnimatedHeight>{open && <Details />}</AnimatedHeight>\n<AnimatedHeight>{error && <p className=\"text-[12px] text-red\">{error}</p>}</AnimatedHeight>"
+    },
+    {
+      "name": "animated-tabs",
+      "type": "registry:ui",
+      "category": "motion",
+      "title": "AnimatedTabs",
+      "description": "Tabs whose underline or raised segment slides to the chosen tab. Same props as Tabs; use it where the switch is the main control of a view.",
+      "dependencies": [
+        "motion",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "tabs",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/animated-tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { AnimatedTabs } from '@/components/ui/animated-tabs';\n\n<AnimatedTabs value={tab} onValueChange={setTab} items={[{ value: 'all', label: 'All', count: 12 }, { value: 'mine', label: 'Mine', count: 3 }]} />\n<AnimatedTabs variant=\"segmented\" value={view} onValueChange={setView} items={[{ value: 'list', label: 'List', icon: <List /> }, { value: 'board', label: 'Board', icon: <Columns3 /> }]} />"
     }
   ]
 }

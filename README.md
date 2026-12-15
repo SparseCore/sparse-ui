@@ -37,13 +37,14 @@ the AI agents that will use it.
 
 ## What's in it
 
-56 items, most of them one file you can read in a minute.
+60 items, most of them one file you can read in a minute.
 
 | Group | Items |
 | --- | --- |
 | **Foundation** (added by `init`) | `style` (oklch tokens for light and dark), `utils`, `theme` |
 | **Primitives** | button, input, field, select, combobox, checkbox, radio-group, switch, toggle-group, slider, kbd, tooltip, pill, highlight, prop, avatar, empty, skeleton, progress, callout, section-label, breadcrumb, collapsible, dialog, sheet, menu, context-menu, popover, tabs, calendar, date-picker, toast, error-boundary, theme-switch, confirm, action-menu, table, tag-editor, icon-picker, sortable-list, drop-zone, virtual-rows |
 | **Patterns** (add only when the app needs that structure) | command-palette, sidebar, page-frame, hover-preview, stat, data-table, peek-panel, month-calendar, tree, **database**, **editor** |
+| **Motion** (adds [`motion`](https://motion.dev); calm, off under reduced motion) | animated-number, motion-list, animated-height, animated-tabs |
 
 **`database`** is the largest item: a Notion-like database with typed columns (text, number, select,
 multi-select, status, date, checkbox, person, URL); table, board, list and calendar layouts; inline editing,
