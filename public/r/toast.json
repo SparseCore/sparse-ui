@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "type": "registry:ui",
+  "title": "Toast",
+  "description": "Bottom-right toasts. Success vanishes after 3.5s; errors stay until dismissed.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/toast.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\nimport { CheckCircle2, CircleAlert, X } from 'lucide-react';\nimport { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from 'react';\n\ntype ToastKind = 'success' | 'error';\ninterface ToastItem {\n  id: number;\n  text: string;\n  kind: ToastKind;\n}\n\nconst ToastContext = createContext<(text: string, kind?: ToastKind) => void>(() => {});\n\n/** `const toast = useToast(); toast('Saved'); toast('Could not save: disk full. Free some space and try again.', 'error')` */\nexport const useToast = () => useContext(ToastContext);\n\n/** Bottom-right stack. Success vanishes after 3.5s; errors stay until dismissed. */\nexport function ToastProvider({ children }: { children: ReactNode }) {\n  const [items, setItems] = useState<ToastItem[]>([]);\n  const next = useRef(1);\n  const dismiss = useCallback((id: number) => setItems((all) => all.filter((t) => t.id !== id)), []);\n  const push = useCallback(\n    (text: string, kind: ToastKind = 'success') => {\n      const id = next.current++;\n      setItems((all) => [...all.slice(-3), { id, text, kind }]);\n      // Errors stay until read, because they explain why something did not happen.\n      if (kind === 'success') setTimeout(() => dismiss(id), 3500);\n    },\n    [dismiss],\n  );\n  const value = useMemo(() => push, [push]);\n  return (\n    <ToastContext.Provider value={value}>\n      {children}\n      <div className=\"pointer-events-none fixed bottom-4 right-4 z-[60] flex w-[420px] max-w-[calc(100vw-32px)] flex-col gap-2\" aria-live=\"polite\">\n        {items.map((t) => (\n          <div key={t.id} role=\"status\" className=\"pointer-events-auto flex items-start gap-2 rounded-lg border border-border bg-popover p-2.5 text-[13px] shadow-lg animate-in fade-in slide-in-from-bottom-1\">\n            {t.kind === 'success' ? <CheckCircle2 className=\"mt-px size-4 shrink-0 text-green\" /> : <CircleAlert className=\"mt-px size-4 shrink-0 text-red\" />}\n            <div className=\"max-h-40 min-w-0 flex-1 overflow-auto whitespace-pre-wrap break-words\">{t.text}</div>\n            <button type=\"button\" aria-label=\"Dismiss\" onClick={() => dismiss(t.id)} className=\"rounded p-0.5 text-faint hover:bg-hover hover:text-foreground\">\n              <X className=\"size-3.5\" />\n            </button>\n          </div>\n        ))}\n      </div>\n    </ToastContext.Provider>\n  );\n}\n"
+    }
+  ],
+  "docs": "import { ToastProvider, useToast } from '@/components/ui/toast';\n\n// root: <ToastProvider><App /></ToastProvider>\nconst toast = useToast();\ntoast('Saved 3 files');\ntoast(`Could not save: ${message(e)}. Check the folder is writable and try again.`, 'error');",
+  "categories": [
+    "primitive"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pill",
+  "type": "registry:ui",
+  "title": "Pill / TagPill",
+  "description": "h-5 soft status pill in a meaningful tone, plus #tag pills with a stable hashed colour.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@sparse/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/pill.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\nimport { X, type LucideIcon } from 'lucide-react';\nimport type { ReactNode } from 'react';\nimport { cn } from '@/lib/utils';\n\n/** Colour means something: green ok, amber warning, red error, blue info, purple AI, signal = selection/brand. */\nexport type Tone = 'gray' | 'green' | 'amber' | 'red' | 'blue' | 'purple' | 'pink' | 'teal' | 'signal';\n\nexport const toneClass: Record<Tone, string> = {\n  gray: 'bg-gray-soft text-muted-foreground',\n  green: 'bg-green-soft text-green',\n  amber: 'bg-amber-soft text-amber',\n  red: 'bg-red-soft text-red',\n  blue: 'bg-blue-soft text-blue',\n  purple: 'bg-purple-soft text-purple',\n  pink: 'bg-pink-soft text-pink',\n  teal: 'bg-teal-soft text-teal',\n  signal: 'bg-signal-soft text-signal',\n};\n\nexport const toneText: Record<Tone, string> = {\n  gray: 'text-muted-foreground',\n  green: 'text-green',\n  amber: 'text-amber',\n  red: 'text-red',\n  blue: 'text-blue',\n  purple: 'text-purple',\n  pink: 'text-pink',\n  teal: 'text-teal',\n  signal: 'text-signal',\n};\n\n/** h-5 soft status pill. Give a status an icon too, not colour alone. */\nexport function Pill({ tone = 'gray', icon: Icon, children, className, title, spin }: { tone?: Tone; icon?: LucideIcon; children: ReactNode; className?: string; title?: string; spin?: boolean }) {\n  return (\n    <span title={title} className={cn('inline-flex h-5 max-w-full shrink-0 items-center gap-1 truncate rounded px-1.5 text-[12px] font-medium leading-none', toneClass[tone], className)}>\n      {Icon && <Icon className={cn('size-3 shrink-0', spin && 'animate-spin')} />}\n      <span className=\"truncate\">{children}</span>\n    </span>\n  );\n}\n\nconst TAG_TONES: Tone[] = ['blue', 'green', 'purple', 'amber', 'teal', 'pink', 'red', 'gray'];\n\n/** A stable colour for a user-made tag, from a hash of its name. */\nexport function tagTone(tag: string): Tone {\n  let h = 0;\n  for (const c of tag) h = (h * 31 + c.charCodeAt(0)) | 0;\n  return TAG_TONES[Math.abs(h) % TAG_TONES.length]!;\n}\n\n/** `#tag` pill. `onClick` filters by the tag, `onRemove` shows an ×. */\nexport function TagPill({ tag, onClick, onRemove, active }: { tag: string; onClick?: () => void; onRemove?: () => void; active?: boolean }) {\n  const pill = (\n    <Pill tone={tagTone(tag)} className={cn(onClick && 'cursor-pointer transition hover:brightness-110', active && 'ring-1 ring-current/50', onRemove && 'pr-0.5')}>\n      <span className=\"opacity-60\">#</span>\n      {tag}\n      {onRemove && (\n        <span\n          role=\"button\"\n          aria-label={`Remove ${tag}`}\n          onClick={(e) => {\n            e.stopPropagation();\n            onRemove();\n          }}\n          className=\"ml-0.5 inline-flex rounded-sm p-px opacity-60 hover:bg-current/15 hover:opacity-100\"\n        >\n          <X className=\"size-3\" />\n        </span>\n      )}\n    </Pill>\n  );\n  if (!onClick) return pill;\n  return (\n    <button\n      type=\"button\"\n      title={`Show everything tagged ${tag}`}\n      onClick={(e) => {\n        e.stopPropagation();\n        onClick();\n      }}\n      className=\"inline-flex max-w-full\"\n    >\n      {pill}\n    </button>\n  );\n}\n"
+    }
+  ],
+  "docs": "import { Pill, TagPill, tagTone, type Tone } from '@/components/ui/pill';\n\n<Pill tone=\"green\" icon={CircleCheck}>Valid</Pill>\n<Pill tone=\"amber\" icon={CalendarClock}>Expiring</Pill>\n<Pill tone=\"blue\" icon={Loader2} spin>Indexing</Pill>\n<TagPill tag=\"travel\" onClick={() => filterBy('travel')} />\n\nTones: green ok, amber warning, red error, blue info, purple AI, teal/pink groups, gray neutral, signal selection.",
+  "categories": [
+    "primitive"
+  ]
+}

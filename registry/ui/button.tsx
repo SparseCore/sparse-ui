@@ -1,0 +1,33 @@
+import { cva, type VariantProps } from 'class-variance-authority';
+import { forwardRef, type ButtonHTMLAttributes } from 'react';
+import { cn } from '@/lib/utils';
+
+/** One `primary` per view. `default` is the bordered workhorse, `ghost` for toolbars and icons. */
+export const buttonVariants = cva(
+  'inline-flex shrink-0 select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-md font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',
+  {
+    variants: {
+      variant: {
+        primary: 'bg-signal text-white shadow-xs hover:brightness-95 dark:text-[oklch(0.18_0.01_60)]',
+        default: 'border border-input bg-card text-foreground shadow-xs hover:bg-hover',
+        ghost: 'text-muted-foreground hover:bg-hover hover:text-foreground',
+        subtle: 'bg-hover text-foreground hover:bg-accent',
+        danger: 'text-red hover:bg-red-soft',
+      },
+      size: {
+        sm: 'h-7 px-2 text-[13px]',
+        md: 'h-8 px-3 text-[13px]',
+        icon: 'size-7',
+        'icon-sm': 'size-6 [&_svg]:size-3.5',
+      },
+    },
+    defaultVariants: { variant: 'default', size: 'sm' },
+  },
+);
+
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {}
+
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(({ className, variant, size, type = 'button', ...props }, ref) => (
+  <button ref={ref} type={type} className={cn(buttonVariants({ variant, size }), className)} {...props} />
+));
+Button.displayName = 'Button';

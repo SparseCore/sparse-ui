@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "type": "registry:ui",
+  "title": "Field",
+  "description": "Form field wrapper: 12px label above, 11.5px faint hint below.",
+  "files": [
+    {
+      "path": "registry/ui/field.tsx",
+      "type": "registry:ui",
+      "content": "import type { ReactNode } from 'react';\n\n/** 12px label above the control, an 11.5px faint hint below. */\nexport function Field({ label, hint, children }: { label: string; hint?: ReactNode; children: ReactNode }) {\n  return (\n    <label className=\"block space-y-1\">\n      <span className=\"text-[12px] font-medium text-muted-foreground\">{label}</span>\n      {children}\n      {hint && <span className=\"block text-[11.5px] text-faint\">{hint}</span>}\n    </label>\n  );\n}\n"
+    }
+  ],
+  "docs": "import { Field } from '@/components/ui/field';\n\n<Field label=\"Name\" hint=\"Shown in the sidebar.\"><Input /></Field>",
+  "categories": [
+    "primitive"
+  ]
+}

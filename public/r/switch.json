@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "Switch",
+  "description": "32×18 toggle, signal when on. label is the accessible name.",
+  "registryDependencies": [
+    "@sparse/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/switch.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\nimport { cn } from '@/lib/utils';\n\n/** 32×18 track, signal when on. `label` is required: it is the accessible name. */\nexport function Switch({ checked, onChange, label, disabled }: { checked: boolean; onChange(v: boolean): void; label: string; disabled?: boolean }) {\n  return (\n    <button\n      type=\"button\"\n      role=\"switch\"\n      aria-checked={checked}\n      aria-label={label}\n      disabled={disabled}\n      onClick={() => onChange(!checked)}\n      className={cn('relative inline-flex h-[18px] w-8 shrink-0 items-center rounded-full transition-colors disabled:opacity-50', checked ? 'bg-signal' : 'bg-input')}\n    >\n      <span className={cn('size-3.5 rounded-full bg-white shadow transition-transform', checked ? 'translate-x-[16px]' : 'translate-x-[2px]')} />\n    </button>\n  );\n}\n"
+    }
+  ],
+  "docs": "import { Switch } from '@/components/ui/switch';\n\n<Switch label=\"Sync on start\" checked={sync} onChange={setSync} />",
+  "categories": [
+    "primitive"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confirm",
+  "type": "registry:ui",
+  "title": "Confirm",
+  "description": "One app-wide \"are you sure\" dialog behind a promise. Every delete or remove asks first; focus starts on Cancel.",
+  "registryDependencies": [
+    "@sparse/button",
+    "@sparse/dialog"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/confirm.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\nimport { createContext, useCallback, useContext, useRef, useState, type ReactNode } from 'react';\nimport { Button } from '@/components/ui/button';\nimport { Dialog } from '@/components/ui/dialog';\n\n/* One confirmation dialog for the whole app. Every action that deletes or removes something asks\n   first, even when it goes to a trash or can be undone: a misclick must never delete.\n     const confirm = useConfirm();\n     if (!(await confirm({ title: 'Delete \"Lease\"?', body: 'It goes to the trash.', action: 'Move to trash' }))) return;\n   Focus starts on Cancel, never on the red button, so Enter does not confirm. */\n\nexport interface ConfirmOptions {\n  title: string;\n  /** What happens, and whether it can be undone. */\n  body: ReactNode;\n  /** The confirm button's label, a verb: \"Move to trash\", \"Delete for good\". */\n  action: string;\n}\n\nexport type Confirm = (o: ConfirmOptions) => Promise<boolean>;\n\nconst Ctx = createContext<Confirm | null>(null);\n\nexport function ConfirmProvider({ children }: { children: ReactNode }) {\n  const [asked, setAsked] = useState<ConfirmOptions | null>(null);\n  const answer = useRef<((yes: boolean) => void) | null>(null);\n  const confirm = useCallback<Confirm>(\n    (o) =>\n      new Promise((resolve) => {\n        // A second question while one is open: the first one counts as cancelled.\n        answer.current?.(false);\n        answer.current = resolve;\n        setAsked(o);\n      }),\n    [],\n  );\n  const close = (yes: boolean) => {\n    answer.current?.(yes);\n    answer.current = null;\n    setAsked(null);\n  };\n  return (\n    <Ctx.Provider value={confirm}>\n      {children}\n      <Dialog open={asked !== null} onOpenChange={(o) => !o && close(false)} title={asked?.title ?? ''} width={420}>\n        <div className=\"mb-4 text-[13px] text-muted-foreground\">{asked?.body}</div>\n        <div className=\"flex justify-end gap-2\">\n          <Button size=\"md\" autoFocus onClick={() => close(false)}>\n            Cancel\n          </Button>\n          <Button size=\"md\" className=\"border-transparent bg-red text-white hover:bg-red hover:brightness-95 dark:text-[oklch(0.18_0.01_60)]\" onClick={() => close(true)}>\n            {asked?.action}\n          </Button>\n        </div>\n      </Dialog>\n    </Ctx.Provider>\n  );\n}\n\nexport function useConfirm(): Confirm {\n  const c = useContext(Ctx);\n  if (!c) throw new Error('useConfirm needs a <ConfirmProvider> near the app root.');\n  return c;\n}\n"
+    }
+  ],
+  "docs": "import { ConfirmProvider, useConfirm } from '@/components/ui/confirm';\n\n// root: <ConfirmProvider><App /></ConfirmProvider>\nconst confirm = useConfirm();\nif (!(await confirm({ title: 'Delete \"Lease\"?', body: 'It goes to the trash. You can restore it from there.', action: 'Move to trash' }))) return;",
+  "categories": [
+    "primitive"
+  ]
+}

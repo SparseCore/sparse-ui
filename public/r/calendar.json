@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar",
+  "type": "registry:ui",
+  "title": "Calendar",
+  "description": "react-day-picker v9 in the tokens: 32px days, Space Mono month, today ringed in signal, Monday first.",
+  "dependencies": [
+    "react-day-picker@^9",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@sparse/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/calendar.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\nimport { ChevronLeft, ChevronRight } from 'lucide-react';\nimport type { ComponentProps } from 'react';\nimport { DayPicker } from 'react-day-picker';\nimport { cn } from '@/lib/utils';\n\n/** react-day-picker v9 in our tokens: 32px days, Space Mono month title, today ringed, Monday first. */\nexport function Calendar({ className, classNames, showOutsideDays = true, ...props }: ComponentProps<typeof DayPicker>) {\n  return (\n    <DayPicker\n      showOutsideDays={showOutsideDays}\n      weekStartsOn={1}\n      className={cn('p-2 text-[13px]', className)}\n      classNames={{\n        months: 'relative flex flex-col gap-3',\n        month: 'flex w-full flex-col gap-2',\n        nav: 'absolute inset-x-0 top-0 flex h-8 items-center justify-between',\n        button_previous: 'flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-hover hover:text-foreground disabled:opacity-40',\n        button_next: 'flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-hover hover:text-foreground disabled:opacity-40',\n        month_caption: 'flex h-8 items-center justify-center',\n        caption_label: 'font-heading text-[13px] font-bold tabular-nums',\n        month_grid: 'w-full border-collapse',\n        weekdays: 'flex',\n        weekday: 'flex h-7 w-8 items-center justify-center text-[11px] font-medium text-faint',\n        week: 'mt-0.5 flex w-full',\n        day: 'relative size-8 p-0 text-center',\n        day_button:\n          'flex size-8 items-center justify-center rounded-md tabular-nums outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring/40 aria-selected:hover:bg-signal',\n        selected: '[&>button]:bg-signal [&>button]:font-semibold [&>button]:text-white dark:[&>button]:text-[oklch(0.18_0.01_60)]',\n        today: '[&>button]:font-semibold [&>button]:text-signal [&>button]:ring-1 [&>button]:ring-signal/40 aria-selected:[&>button]:text-white',\n        outside: 'text-faint',\n        disabled: 'text-faint opacity-50',\n        hidden: 'invisible',\n        ...classNames,\n      }}\n      components={{\n        Chevron: ({ orientation }) => (orientation === 'left' ? <ChevronLeft className=\"size-4\" /> : <ChevronRight className=\"size-4\" />),\n      }}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ],
+  "docs": "import { Calendar } from '@/components/ui/calendar';\n\n<Calendar mode=\"single\" selected={date} onSelect={setDate} />",
+  "categories": [
+    "primitive"
+  ]
+}

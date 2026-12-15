@@ -1,0 +1,7 @@
+node_modules
+dist
+packages/cli/registry
+packages/cli/AGENTS.md
+packages/cli/README.md
+*.log
+.DS_Store

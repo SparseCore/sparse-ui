@@ -1,0 +1,23 @@
+{
+  "name": "sparse-ui",
+  "version": "0.1.0",
+  "description": "Copy SparseCore-styled React components into your app, like shadcn: dense, calm, exact.",
+  "type": "module",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "bin": {
+    "sparse-ui": "./bin/sparse-ui.mjs"
+  },
+  "files": [
+    "bin",
+    "registry",
+    "AGENTS.md",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/build-registry.mjs && node -e \"require('fs').copyFileSync('../../AGENTS.md','AGENTS.md');require('fs').copyFileSync('../../README.md','README.md')\""
+  },
+  "keywords": ["ui", "components", "react", "tailwind", "shadcn", "registry", "cli"]
+}

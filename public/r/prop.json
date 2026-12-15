@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prop",
+  "type": "registry:ui",
+  "title": "Prop",
+  "description": "Notion-style property row: icon + 128px label, then value chips or an inline editor.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/prop.tsx",
+      "type": "registry:ui",
+      "content": "import type { LucideIcon } from 'lucide-react';\nimport type { ReactNode } from 'react';\n\n/** Notion-style property row: 14px icon + 128px muted label, then the value. */\nexport function Prop({ icon: Icon, label, children }: { icon: LucideIcon; label: string; children: ReactNode }) {\n  return (\n    <div className=\"flex min-h-8 items-start gap-2 text-[13px]\">\n      <div className=\"flex h-8 w-32 shrink-0 items-center gap-1.5 text-muted-foreground\" title={label}>\n        <Icon className=\"size-3.5 shrink-0\" />\n        <span className=\"truncate\">{label.replace(/_/g, ' ')}</span>\n      </div>\n      <div className=\"flex min-h-8 min-w-0 flex-1 flex-wrap items-center gap-1\">{children}</div>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "docs": "import { Prop } from '@/components/ui/prop';\n\n<Prop icon={User} label=\"Owner\">Mara Quill</Prop>\n<Prop icon={Hash} label=\"Tags\">{tags.map((t) => <TagPill key={t} tag={t} />)}</Prop>",
+  "categories": [
+    "primitive"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "highlight",
+  "type": "registry:ui",
+  "title": "Highlight",
+  "description": "Marks search terms in text with an amber tint.",
+  "files": [
+    {
+      "path": "registry/ui/highlight.tsx",
+      "type": "registry:ui",
+      "content": "/** Text with the search words marked in amber. Words shorter than 2 letters are ignored. */\nexport function Highlight({ text, terms, className }: { text: string; terms: readonly string[]; className?: string }) {\n  const words = terms.filter((w) => w.length > 1);\n  if (!words.length || !text) return <span className={className}>{text}</span>;\n  const re = new RegExp(`(${words.map((w) => w.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')).join('|')})`, 'gi');\n  const parts = text.split(re);\n  return (\n    <span className={className}>\n      {parts.map((p, i) =>\n        i % 2 === 1 ? (\n          <mark key={i} className=\"rounded-[3px] bg-amber-soft px-px text-foreground\">\n            {p}\n          </mark>\n        ) : (\n          p\n        ),\n      )}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "docs": "import { Highlight } from '@/components/ui/highlight';\n\n<Highlight text={row.title} terms={query.split(/\\s+/)} className=\"truncate\" />",
+  "categories": [
+    "primitive"
+  ]
+}

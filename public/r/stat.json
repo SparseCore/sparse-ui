@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat",
+  "type": "registry:ui",
+  "title": "Stat",
+  "description": "PATTERN: dashboard tile with a 12px label and a 20px Space Mono tabular value.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@sparse/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/stat.tsx",
+      "type": "registry:ui",
+      "content": "import type { LucideIcon } from 'lucide-react';\nimport type { ReactNode } from 'react';\nimport { cn } from '@/lib/utils';\n\n/* PATTERN. Use when the user's first question is \"how much / how many\". */\n\n/** Bordered tile: 12px label with a 14px icon (tone = a text-* class), then a 20px Space Mono tabular value. */\nexport function Stat({ icon: Icon, label, value, tone = 'text-muted-foreground', onClick }: { icon: LucideIcon; label: string; value: ReactNode; tone?: string; onClick?(): void }) {\n  return (\n    <button type=\"button\" onClick={onClick} className=\"flex flex-col gap-2 rounded-lg border border-border bg-card p-3 text-left hover:bg-hover\">\n      <span className=\"flex items-center gap-1.5 text-[12px] text-muted-foreground\">\n        <Icon className={cn('size-3.5', tone)} /> {label}\n      </span>\n      <span className=\"font-heading text-[20px] font-bold tabular-nums leading-none\">{value}</span>\n    </button>\n  );\n}\n"
+    }
+  ],
+  "docs": "import { Stat } from '@/components/ui/stat';\n\n<div className=\"grid grid-cols-4 gap-2\">\n  <Stat icon={FileText} label=\"Documents\" value={128} />\n  <Stat icon={CalendarClock} label=\"Expiring\" value={3} tone=\"text-amber\" onClick={showExpiring} />\n</div>",
+  "categories": [
+    "pattern"
+  ]
+}

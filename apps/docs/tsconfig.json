@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "paths": {
+      "@/components/ui/*": ["../../registry/ui/*"],
+      "@/lib/*": ["../../registry/lib/*"]
+    }
+  },
+  "include": ["src", "../../registry"]
+}

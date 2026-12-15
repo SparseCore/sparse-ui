@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hover-preview",
+  "type": "registry:ui",
+  "title": "HoverPreview",
+  "description": "PATTERN: 320px hover card for names of records in text or lists.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/hover-preview.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\nimport { HoverCard } from 'radix-ui';\nimport { useRef, useState, type ReactNode } from 'react';\n\n/* PATTERN. Use when names of records appear in text or lists and a glance helps. */\n\n/** Hover anything that names an object to see a 320px card. A click closes it until the pointer leaves.\n    Card anatomy: a 144px preview strip on `bg-muted`, then a 14px title, pills, and a 64px/1fr fact grid. */\nexport function HoverPreview({ children, card, side = 'right' }: { children: ReactNode; card: () => ReactNode; side?: 'top' | 'right' | 'bottom' | 'left' }) {\n  const [open, setOpen] = useState(false);\n  const clicked = useRef(false);\n  return (\n    <HoverCard.Root openDelay={450} closeDelay={80} open={open} onOpenChange={(o) => setOpen(o && !clicked.current)}>\n      <HoverCard.Trigger\n        asChild\n        onPointerDown={() => {\n          clicked.current = true;\n          setOpen(false);\n        }}\n        onPointerLeave={() => (clicked.current = false)}\n      >\n        {children}\n      </HoverCard.Trigger>\n      <HoverCard.Portal>\n        <HoverCard.Content side={side} align=\"start\" sideOffset={8} collisionPadding={12} className=\"z-50 w-[320px] overflow-hidden rounded-lg border border-border bg-popover text-[12.5px] shadow-xl animate-in fade-in zoom-in-95\">\n          {open && card()}\n        </HoverCard.Content>\n      </HoverCard.Portal>\n    </HoverCard.Root>\n  );\n}\n"
+    }
+  ],
+  "docs": "import { HoverPreview } from '@/components/ui/hover-preview';\n\n<HoverPreview card={() => (\n  <>\n    <div className=\"h-36 bg-muted\" />\n    <div className=\"space-y-2 p-3\"><div className=\"font-heading text-[14px] font-bold\">{doc.title}</div><Pill tone=\"green\">Valid</Pill></div>\n  </>\n)}>\n  <button className=\"truncate hover:underline\">{doc.title}</button>\n</HoverPreview>",
+  "categories": [
+    "pattern"
+  ]
+}

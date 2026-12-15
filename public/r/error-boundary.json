@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "error-boundary",
+  "type": "registry:ui",
+  "title": "ErrorBoundary",
+  "description": "A broken screen shows the error and a way back instead of a blank window. Resets when resetKey changes.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@sparse/button"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/error-boundary.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\nimport { CircleAlert } from 'lucide-react';\nimport { Component, type ReactNode } from 'react';\nimport { Button } from '@/components/ui/button';\n\n/** One broken screen must not blank the whole window: show the error and a way back. Change `resetKey` (e.g. the route) to clear it. */\nexport class ErrorBoundary extends Component<{ children: ReactNode; onHome(): void; resetKey: string }, { error: Error | null }> {\n  state = { error: null as Error | null };\n\n  static getDerivedStateFromError(error: Error) {\n    return { error };\n  }\n\n  componentDidUpdate(prev: { resetKey: string }) {\n    if (prev.resetKey !== this.props.resetKey && this.state.error) this.setState({ error: null });\n  }\n\n  render() {\n    if (!this.state.error) return this.props.children;\n    return (\n      <div className=\"flex h-full flex-col items-center justify-center gap-3 p-8 text-center\">\n        <CircleAlert className=\"size-8 text-red\" strokeWidth={1.5} />\n        <div className=\"text-[14px] font-medium\">This screen hit an error</div>\n        <pre className=\"max-w-xl whitespace-pre-wrap rounded-md bg-muted p-3 text-left font-mono text-[11.5px] text-muted-foreground\">{this.state.error.message}</pre>\n        <Button onClick={this.props.onHome}>Go home</Button>\n      </div>\n    );\n  }\n}\n"
+    }
+  ],
+  "docs": "import { ErrorBoundary } from '@/components/ui/error-boundary';\n\n<ErrorBoundary resetKey={route} onHome={() => navigate('/')}><Screen /></ErrorBoundary>",
+  "categories": [
+    "primitive"
+  ]
+}

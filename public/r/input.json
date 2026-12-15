@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "type": "registry:ui",
+  "title": "Input / Textarea",
+  "description": "h-8 13px field on card background with a ring focus. Exports fieldClass for custom triggers.",
+  "registryDependencies": [
+    "@sparse/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/input.tsx",
+      "type": "registry:ui",
+      "content": "import { forwardRef, type InputHTMLAttributes, type TextareaHTMLAttributes } from 'react';\nimport { cn } from '@/lib/utils';\n\n/** The one field look: h-8, 13px, card background, ring border on focus. Reuse it for custom triggers. */\nexport const fieldClass =\n  'w-full rounded-md border border-input bg-card px-2 text-[13px] text-foreground shadow-xs placeholder:text-faint focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/25 disabled:opacity-60';\n\nexport const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(({ className, ...props }, ref) => (\n  <input ref={ref} className={cn(fieldClass, 'h-8', className)} {...props} />\n));\nInput.displayName = 'Input';\n\nexport const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(({ className, ...props }, ref) => (\n  <textarea ref={ref} className={cn(fieldClass, 'min-h-16 py-1.5 leading-relaxed', className)} {...props} />\n));\nTextarea.displayName = 'Textarea';\n"
+    }
+  ],
+  "docs": "import { Input, Textarea } from '@/components/ui/input';\n\n<Input placeholder=\"Filter…\" className=\"w-56\" value={q} onChange={(e) => setQ(e.target.value)} />\n<Textarea rows={4} />",
+  "categories": [
+    "primitive"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "type": "registry:ui",
+  "title": "Checkbox",
+  "description": "16px Radix checkbox, signal fill when checked, minus for indeterminate.",
+  "dependencies": [
+    "radix-ui",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@sparse/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/checkbox.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\nimport { Check, Minus } from 'lucide-react';\nimport { Checkbox as CB } from 'radix-ui';\nimport { cn } from '@/lib/utils';\n\n/** 16px box, signal when checked, a minus for \"some selected\". Never the native checkbox. */\nexport function Checkbox({\n  checked,\n  onCheckedChange,\n  className,\n  disabled,\n  id,\n  'aria-label': ariaLabel,\n}: {\n  checked: boolean | 'indeterminate';\n  onCheckedChange(v: boolean): void;\n  className?: string;\n  disabled?: boolean;\n  id?: string;\n  'aria-label'?: string;\n}) {\n  return (\n    <CB.Root\n      id={id}\n      aria-label={ariaLabel}\n      checked={checked}\n      disabled={disabled}\n      onCheckedChange={(v) => onCheckedChange(v === true)}\n      onClick={(e) => e.stopPropagation()}\n      className={cn(\n        'peer flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input bg-card shadow-xs outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-50',\n        'data-[state=checked]:border-signal data-[state=checked]:bg-signal data-[state=checked]:text-white data-[state=indeterminate]:border-signal data-[state=indeterminate]:bg-signal data-[state=indeterminate]:text-white dark:data-[state=checked]:text-[oklch(0.18_0.01_60)] dark:data-[state=indeterminate]:text-[oklch(0.18_0.01_60)]',\n        className,\n      )}\n    >\n      <CB.Indicator className=\"flex items-center justify-center\">{checked === 'indeterminate' ? <Minus className=\"size-3\" strokeWidth={3} /> : <Check className=\"size-3\" strokeWidth={3} />}</CB.Indicator>\n    </CB.Root>\n  );\n}\n"
+    }
+  ],
+  "docs": "import { Checkbox } from '@/components/ui/checkbox';\n\n<label className=\"flex items-center gap-2 text-[13px]\">\n  <Checkbox checked={remind} onCheckedChange={setRemind} /> Remind me\n</label>\n<Checkbox aria-label=\"Select all\" checked={some ? 'indeterminate' : all} onCheckedChange={toggleAll} />",
+  "categories": [
+    "primitive"
+  ]
+}

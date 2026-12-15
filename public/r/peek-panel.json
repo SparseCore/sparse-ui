@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "peek-panel",
+  "type": "registry:ui",
+  "title": "PeekPanel",
+  "description": "PATTERN: resizable side preview (h-9 toolbar, saved width, leaves the list ≥ 440px).",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@sparse/button",
+    "@sparse/tooltip"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/peek-panel.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\nimport { X } from 'lucide-react';\nimport { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';\nimport { Button } from '@/components/ui/button';\nimport { Tip } from '@/components/ui/tooltip';\n\n/* PATTERN. Use when records must be inspected without leaving the list. Resizable side preview; width is saved.\n   Render it as the last child of a flex row (PageFrame's `side` does this): it measures that row and always\n   leaves the main surface at least MIN_MAIN px. */\n\nconst PEEK_KEY = 'peek-width';\nconst MIN_MAIN = 440;\nconst MIN_PANEL = 340;\n\nexport function PeekPanel({ label, onClose, toolbar, children }: { label: string; onClose(): void; toolbar?: ReactNode; children: ReactNode }) {\n  const ref = useRef<HTMLElement>(null);\n  const [width, setWidth] = useState(() => (typeof localStorage === 'undefined' ? 0 : Number(localStorage.getItem(PEEK_KEY))) || 560);\n  const [room, setRoom] = useState(Infinity);\n  useEffect(() => {\n    const row = ref.current?.parentElement;\n    if (!row) return;\n    const ro = new ResizeObserver(() => setRoom(row.clientWidth));\n    ro.observe(row);\n    return () => ro.disconnect();\n  }, []);\n  const max = Math.max(MIN_PANEL, room - MIN_MAIN);\n  const shown = Math.min(width, max);\n  const drag = (e: ReactPointerEvent) => {\n    const startX = e.clientX;\n    const startW = shown;\n    const next = (ev: PointerEvent) => Math.min(max, Math.max(MIN_PANEL, startW + (startX - ev.clientX)));\n    const move = (ev: PointerEvent) => setWidth(next(ev));\n    const up = (ev: PointerEvent) => {\n      window.removeEventListener('pointermove', move);\n      window.removeEventListener('pointerup', up);\n      localStorage.setItem(PEEK_KEY, String(next(ev)));\n    };\n    window.addEventListener('pointermove', move);\n    window.addEventListener('pointerup', up);\n  };\n  return (\n    <aside ref={ref} style={{ width: shown }} className=\"relative flex shrink-0 flex-col border-l border-border bg-background animate-in slide-in-from-right-4 fade-in\" aria-label={label}>\n      <div\n        role=\"separator\"\n        aria-orientation=\"vertical\"\n        aria-label=\"Resize the preview\"\n        onPointerDown={drag}\n        onDoubleClick={() => setWidth(560)}\n        className=\"absolute inset-y-0 -left-1 z-20 w-2 cursor-col-resize hover:bg-signal/30\"\n      />\n      <div className=\"flex h-9 shrink-0 items-center gap-1 border-b border-border px-2\">\n        <Tip label=\"Close (Esc)\">\n          <Button variant=\"ghost\" size=\"icon\" onClick={onClose} aria-label=\"Close preview\">\n            <X />\n          </Button>\n        </Tip>\n        <span className=\"ml-1 truncate text-[12px] text-faint\">{label}</span>\n        <div className=\"ml-auto flex items-center gap-1\">{toolbar}</div>\n      </div>\n      <div className=\"min-h-0 flex-1 overflow-y-auto\">{children}</div>\n    </aside>\n  );\n}\n"
+    }
+  ],
+  "docs": "import { PeekPanel } from '@/components/ui/peek-panel';\n\n<PeekPanel label={cur.title} onClose={() => setPeek(undefined)} toolbar={<Button variant=\"ghost\" size=\"icon\" aria-label=\"Open\"><ExternalLink /></Button>}>\n  <div className=\"space-y-3 p-4\">…<Prop …/></div>\n</PeekPanel>",
+  "categories": [
+    "pattern"
+  ]
+}

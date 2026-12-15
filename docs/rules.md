@@ -1,0 +1,110 @@
+# sparse-ui design rules
+
+sparse-ui gives an app the SparseCore **look and feel**, not a layout. The look is **dense, calm, exact**:
+a well-kept Notion workspace with Linear's precision. Small type, hairline borders, warm paper neutrals,
+colour only where it says something. Never generic, glossy or "AI made"; never too big, too bright or too round.
+
+## Philosophy (decides every case the rules do not cover)
+
+1. **Density with calm.** A lot fits on one screen, with no noise. Hairlines instead of boxes; whitespace only where it groups things.
+2. **Colour carries meaning.** Neutrals do the layout. A hue appears only for status, a type or group, AI, or the single primary action.
+3. **Show it, do not tell it.** Previews, pills and hover cards before paragraphs. Empty states show an icon and the next step.
+4. **Keyboard first, mouse friendly.** Ctrl/⌘K palette, Esc closes the top layer, shortcuts shown as `<Kbd>`.
+5. **Stable and exact.** Nothing jumps, wraps or overlaps. Numbers are `tabular-nums`. Dates are unambiguous.
+6. **Local, quiet, trustworthy.** No marketing tone. Errors say what happened and what to do.
+
+## The app keeps its own layout
+
+A canvas stays a canvas, an editor stays an editor, a single window stays one window. Restyle what exists.
+Add a **pattern** (`sidebar`, `page-frame`, `data-table`, `database`, `month-calendar`, `peek-panel`, `hover-preview`, `stat`) only when the
+product needs that structure anyway:
+
+| Pattern | Use when | Not for |
+| --- | --- | --- |
+| `sidebar` | Several top-level views or collections | Canvas, editor, tool window |
+| `page-frame` | A screen needs a title and page actions | Full-bleed surfaces (use a floating toolbar) |
+| `data-table` | Main content is many records with fields | Free-form or spatial content |
+| `database` | Users define their own records and typed fields (Notion-like) | A fixed list with known fields (use `data-table`) |
+| `month-calendar` | Records have dates and the month is the question | Time-of-day scheduling |
+| `peek-panel` | Records are inspected without leaving the list | Apps with inline detail views |
+| `hover-preview` | Record names appear in text and a glance helps | Everything else |
+| `stat` | The first question is "how much / how many" | Tools that open straight into work |
+| `command-palette` | Almost every app (costs no layout space) | — |
+
+## Deleting
+
+Every delete or remove asks first with `useConfirm()` (from `confirm`): title names the thing in quotes, body says
+what happens, the red button repeats the verb ("Delete row"). Never `window.confirm`.
+
+## Type
+
+Root 14px. Inter for UI (`font-sans`, `cv11` + `ss01` on globally). Space Mono (`font-heading`, `font-mono`)
+for titles, IDs, numbers in tiles and code. Fixed steps only:
+
+| Role | Class |
+| --- | --- |
+| Hero title | `font-heading text-[22px] font-bold` |
+| Stat value | `font-heading text-[20px] font-bold tabular-nums leading-none` |
+| Panel / detail title | `font-heading text-[16px] font-bold` |
+| Page / dialog title | `font-heading text-[14px] font-bold` |
+| Body, rows, buttons, inputs | `text-[13px]` |
+| Cards, descriptions | `text-[12.5px]` |
+| Table headers, pills, tooltips, field labels | `text-[12px]` |
+| Section labels, counts, hints | `text-[11.5px] text-faint` |
+| IDs, codes | `font-mono text-[11.5px]` |
+
+## Size and shape
+
+- Rows, inputs, default buttons `h-8`; list items and small buttons `h-7`; icon buttons `size-7` / `size-6`;
+  pills `h-5`; section labels `h-6`; page and panel headers `h-12`; panel toolbars `h-9`.
+- Gaps `gap-1`…`gap-3`. Icons: `size-4` in nav and buttons, `size-3.5` in headers, rows and dense controls,
+  `size-3` in pills, `size-8 strokeWidth={1.5}` for empty states. **Lucide only.**
+- Radius: `rounded` 4px, `rounded-md` 6px controls, `rounded-lg` 8px cards and menus, `rounded-xl` 12px dialogs.
+- `border-border` hairlines everywhere. Shadows: `shadow-xs` on controls, `shadow-lg`/`shadow-xl` on floating layers only.
+
+## Colour (token classes only, never raw hex)
+
+- Surfaces: `bg-background` page, `bg-card` cards/inputs, `bg-popover` floating layers, `bg-sidebar` side and
+  tool panels, `bg-muted` wells/code, `bg-hover` every hover and active row.
+- Text: `text-foreground`, `text-muted-foreground` secondary, `text-faint` labels/counts/placeholders.
+- `signal` (orange) is the brand: the one primary button per view, selection (`bg-signal-soft`), focus ring, switches, the logo square.
+- Status: text `text-<hue>` on `bg-<hue>-soft`. green ok/done, amber warning/soon, red error/delete,
+  blue info/links, purple AI, teal and pink for groups, `bg-gray-soft` neutral. Use `<Pill tone=…>`.
+- Groups (types, projects) get a stable hue; user tags use `tagTone(name)`.
+
+## Motion
+
+`tw-animate-css` only: `animate-in fade-in`, plus `zoom-in-95` for floating layers and `slide-in-from-right-4` for
+side panels. Fast, no bounce. `prefers-reduced-motion` turns it off (already in `sparse.css`).
+
+## Words
+
+Plain, short, sentence case. No exclamation marks, no "Oops". Buttons name the action ("Add files", "Lock now").
+`…` on labels that open a dialog. Dates "14 Mar 2031" (`day()`), relative "3 min ago" (`relative()`).
+
+## States
+
+- Every list or panel that can be empty renders `<Empty icon title>` with the next step.
+- Loading keeps the box size and says "Loading…".
+- Errors: a toast that stays (`toast(text, 'error')`) and says what to do. Success toasts vanish.
+- A broken screen shows `<ErrorBoundary>`, never a blank window.
+
+## Layout stability
+
+Popups, tabs, cards and panels never change size when data loads. Nothing overlaps, wraps a row, or is cut off
+at 1280×800 and at 1024 wide: truncate with `truncate` + `title`. A side panel leaves the main surface ≥ 440px.
+
+## Do not
+
+- Add a sidebar, table, side preview or dashboard because a reference has one.
+- Use native `<input type="date">`, bare `<select>` or `<input type="checkbox">`: use `DatePicker`/`DateField`, `Select`, `Checkbox`.
+- Use shadcn defaults (zinc greys, 10px radius, 14–16px body, big padding), gradients, glass, glow, emoji icons,
+  coloured section backgrounds, or more than one accent per element.
+- Make it bigger "for readability". Density is the point; contrast is checked instead.
+- Invent tokens. A truly new hue goes in both `:root` and `.dark` with a `-soft` pair (chroma 0.09–0.22, soft 15–28%), text contrast ≥ 4.5:1.
+
+## Done checklist
+
+Screenshot at 1280×800 in light and dark, then check: 13px Inter body and Space Mono titles; h-8 rows; one
+primary button; every status is a pill with an icon; Lucide only; hairlines; no native pickers; nothing
+overlaps or wraps; empty/loading/error states exist; Ctrl/⌘K and Esc work; focus rings visible; console clean.

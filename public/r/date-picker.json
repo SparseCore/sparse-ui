@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker",
+  "type": "registry:ui",
+  "title": "DatePicker / DateField",
+  "description": "Popover calendar with Today / Tomorrow / Clear. Values are YYYY-MM-DD or null; shown as \"14 Mar 2031\". Never <input type=\"date\">.",
+  "dependencies": [
+    "radix-ui",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@sparse/button",
+    "@sparse/calendar",
+    "@sparse/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/date-picker.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\nimport { CalendarDays, X } from 'lucide-react';\nimport { Popover } from 'radix-ui';\nimport { useState, type ReactNode } from 'react';\nimport { Button } from '@/components/ui/button';\nimport { Calendar } from '@/components/ui/calendar';\nimport { cn, day } from '@/lib/utils';\n\n/** A local date → `YYYY-MM-DD`. */\nexport const toIso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;\n\n/** `YYYY-MM-DD` → a local date (no time-zone shift). */\nexport function fromIso(iso: string | null | undefined): Date | undefined {\n  const m = /^(\\d{4})-(\\d{2})-(\\d{2})/.exec(iso ?? '');\n  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : undefined;\n}\n\n/** Pick one day. `value`/`onChange` are `YYYY-MM-DD` or null. `children` is the trigger. Never <input type=\"date\">. */\nexport function DatePicker({ value, onChange, children, align = 'start' }: { value: string | null; onChange(v: string | null): void; children: ReactNode; align?: 'start' | 'center' | 'end' }) {\n  const [open, setOpen] = useState(false);\n  const selected = fromIso(value);\n  const [month, setMonth] = useState<Date>(selected ?? new Date());\n  const pick = (v: string | null) => {\n    onChange(v);\n    setOpen(false);\n  };\n  return (\n    <Popover.Root\n      open={open}\n      onOpenChange={(o) => {\n        setOpen(o);\n        if (o) setMonth(fromIso(value) ?? new Date());\n      }}\n    >\n      <Popover.Trigger asChild>{children}</Popover.Trigger>\n      <Popover.Portal>\n        <Popover.Content align={align} sideOffset={4} collisionPadding={8} className=\"z-50 rounded-lg border border-border bg-popover shadow-lg animate-in fade-in zoom-in-95\" aria-label=\"Choose a date\">\n          <Calendar mode=\"single\" selected={selected} month={month} onMonthChange={setMonth} onSelect={(d) => d && pick(toIso(d))} autoFocus />\n          <div className=\"flex items-center gap-1 border-t border-border p-1.5\">\n            <Button variant=\"ghost\" size=\"sm\" onClick={() => pick(toIso(new Date()))}>\n              <CalendarDays /> Today\n            </Button>\n            <Button\n              variant=\"ghost\"\n              size=\"sm\"\n              onClick={() => {\n                const d = new Date();\n                d.setDate(d.getDate() + 1);\n                pick(toIso(d));\n              }}\n            >\n              Tomorrow\n            </Button>\n            {value && (\n              <Button variant=\"ghost\" size=\"sm\" className=\"ml-auto\" onClick={() => pick(null)}>\n                <X /> Clear\n              </Button>\n            )}\n          </div>\n        </Popover.Content>\n      </Popover.Portal>\n    </Popover.Root>\n  );\n}\n\n/** A field-looking button that opens the DatePicker, for forms and filters. Shows \"14 Mar 2031\". */\nexport function DateField({ value, onChange, className, placeholder = 'Pick a date', label }: { value: string | null; onChange(v: string | null): void; className?: string; placeholder?: string; label?: string }) {\n  return (\n    <DatePicker value={value} onChange={onChange}>\n      <button\n        type=\"button\"\n        aria-label={label ?? placeholder}\n        className={cn('flex h-8 items-center gap-1.5 rounded-md border border-input bg-card px-2 text-left text-[13px] shadow-xs outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25', className)}\n      >\n        <CalendarDays className=\"size-3.5 shrink-0 text-muted-foreground\" />\n        <span className={cn('truncate tabular-nums', !value && 'text-faint')}>{value ? day(value) : placeholder}</span>\n      </button>\n    </DatePicker>\n  );\n}\n"
+    }
+  ],
+  "docs": "import { DateField, DatePicker } from '@/components/ui/date-picker';\n\n<DateField value={due} onChange={setDue} className=\"w-44\" />\n<DatePicker value={due} onChange={setDue}><button className=\"h-7 rounded-md px-1.5 hover:bg-hover\">{due ? day(due) : 'Empty'}</button></DatePicker>",
+  "categories": [
+    "primitive"
+  ]
+}

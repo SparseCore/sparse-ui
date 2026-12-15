@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "Inverted 12px tooltip after 350ms. Wrap the app once in TooltipProvider.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/tooltip.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\nimport { Tooltip as T } from 'radix-ui';\nimport type { ReactNode } from 'react';\n\n/** Inverted 12px tooltip after 350ms. Needs <TooltipProvider> once at the app root. */\nexport function Tip({ label, children, side = 'bottom' }: { label: ReactNode; children: ReactNode; side?: 'top' | 'bottom' | 'left' | 'right' }) {\n  return (\n    <T.Root delayDuration={350}>\n      <T.Trigger asChild>{children}</T.Trigger>\n      <T.Portal>\n        <T.Content side={side} sideOffset={6} className=\"z-50 max-w-xs rounded-md bg-primary px-2 py-1 text-[12px] text-primary-foreground shadow-md animate-in fade-in\">\n          {label}\n        </T.Content>\n      </T.Portal>\n    </T.Root>\n  );\n}\n\nexport const TooltipProvider = T.Provider;\n"
+    }
+  ],
+  "docs": "import { Tip, TooltipProvider } from '@/components/ui/tooltip';\n\n// root: <TooltipProvider><App /></TooltipProvider>\n<Tip label=\"Close (Esc)\"><Button variant=\"ghost\" size=\"icon\" aria-label=\"Close\"><X /></Button></Tip>",
+  "categories": [
+    "primitive"
+  ]
+}

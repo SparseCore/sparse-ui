@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme",
+  "type": "registry:lib",
+  "title": "Theme",
+  "description": "Light / dark / system theme kept in localStorage and applied as .dark on <html>.",
+  "files": [
+    {
+      "path": "registry/lib/theme.ts",
+      "type": "registry:lib",
+      "content": "export type Theme = 'system' | 'light' | 'dark';\n\nconst STORAGE_KEY = 'theme';\n\nexport function storedTheme(): Theme {\n  const value = localStorage.getItem(STORAGE_KEY);\n  return value === 'light' || value === 'dark' ? value : 'system';\n}\n\nexport function applyTheme(theme: Theme) {\n  const dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);\n  document.documentElement.classList.toggle('dark', dark);\n}\n\nexport function setTheme(theme: Theme) {\n  localStorage.setItem(STORAGE_KEY, theme);\n  applyTheme(theme);\n}\n"
+    }
+  ],
+  "docs": "// main.tsx\nimport { applyTheme, storedTheme } from '@/lib/theme';\napplyTheme(storedTheme());\nmatchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(storedTheme()));\n\n// index.html <head>, to avoid a light flash:\n<script>const t=localStorage.getItem('theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')</script>",
+  "categories": [
+    "foundation"
+  ]
+}

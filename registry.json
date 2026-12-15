@@ -1,0 +1,798 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "sparse",
+  "homepage": "https://github.com/sparsecore/sparse-ui",
+  "items": [
+    {
+      "name": "style",
+      "type": "registry:file",
+      "category": "foundation",
+      "title": "Style tokens",
+      "description": "SparseCore tokens: Tailwind 4 @theme names, oklch colours for light and .dark, Inter + Space Mono, 14px root, hairlines, thin scrollbars, reduced motion. `init` installs it.",
+      "devDependencies": [
+        "tailwindcss",
+        "tw-animate-css"
+      ],
+      "dependencies": [
+        "@fontsource-variable/inter",
+        "@fontsource/space-mono"
+      ],
+      "files": [
+        {
+          "path": "registry/styles/sparse.css",
+          "type": "registry:file",
+          "target": "~/src/styles/sparse.css"
+        }
+      ],
+      "docs": "Import once from the main stylesheet: `@import \"./sparse.css\";` (it imports tailwindcss itself). Use token classes only: bg-background, bg-card, bg-popover, bg-sidebar, bg-muted, bg-hover, text-foreground, text-muted-foreground, text-faint, border-border, border-input, ring-ring, bg-signal / bg-signal-soft / text-signal, and status pairs text-<hue> + bg-<hue>-soft for green, amber, red, blue, purple, teal, pink (gray-soft). Fonts: font-sans (Inter), font-heading and font-mono (Space Mono). Never raw hex."
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "category": "foundation",
+      "title": "Utils",
+      "description": "cn() class merge, plus day() \"14 Mar 2031\", relative() \"3 min ago\", plural(), message(), shortPath(), modKey.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "import { cn, day, relative, plural, modKey } from '@/lib/utils';\n\ncn('h-8 px-2', active && 'bg-hover')\nday('2031-03-14')          // \"14 Mar 2031\"\nrelative(updatedAt)        // \"3 min ago\"\nplural(n, 'file')          // \"1 file\" / \"3 files\"\n<Kbd>{modKey}</Kbd><Kbd>K</Kbd>"
+    },
+    {
+      "name": "theme",
+      "type": "registry:lib",
+      "category": "foundation",
+      "title": "Theme",
+      "description": "Light / dark / system theme kept in localStorage and applied as .dark on <html>.",
+      "files": [
+        {
+          "path": "registry/lib/theme.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "// main.tsx\nimport { applyTheme, storedTheme } from '@/lib/theme';\napplyTheme(storedTheme());\nmatchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(storedTheme()));\n\n// index.html <head>, to avoid a light flash:\n<script>const t=localStorage.getItem('theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')</script>"
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Button",
+      "description": "Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Button } from '@/components/ui/button';\n\n<Button variant=\"primary\"><Plus /> Add files</Button>\n<Button>Cancel</Button>\n<Button variant=\"ghost\" size=\"icon\" aria-label=\"More\"><MoreHorizontal /></Button>\n<Button variant=\"danger\"><Trash2 /> Delete</Button>\n\nIcons go inside as children (Lucide, auto-sized). Label by the action; add … when it opens a dialog."
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Input / Textarea",
+      "description": "h-8 13px field on card background with a ring focus. Exports fieldClass for custom triggers.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Input, Textarea } from '@/components/ui/input';\n\n<Input placeholder=\"Filter…\" className=\"w-56\" value={q} onChange={(e) => setQ(e.target.value)} />\n<Textarea rows={4} />"
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Field",
+      "description": "Form field wrapper: 12px label above, 11.5px faint hint below.",
+      "files": [
+        {
+          "path": "registry/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Field } from '@/components/ui/field';\n\n<Field label=\"Name\" hint=\"Shown in the sidebar.\"><Input /></Field>"
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Select",
+      "description": "Themed popover select with the API of a native <select> (value, onChange(e), <option> children). Never the OS list.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Select } from '@/components/ui/select';\n\n<Select aria-label=\"Owner\" className=\"w-40\" value={owner} onChange={(e) => setOwner(e.target.value)}>\n  <option value=\"\">Nobody</option>\n  <option value=\"mara\">Mara Quill</option>\n</Select>"
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Checkbox",
+      "description": "16px Radix checkbox, signal fill when checked, minus for indeterminate.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Checkbox } from '@/components/ui/checkbox';\n\n<label className=\"flex items-center gap-2 text-[13px]\">\n  <Checkbox checked={remind} onCheckedChange={setRemind} /> Remind me\n</label>\n<Checkbox aria-label=\"Select all\" checked={some ? 'indeterminate' : all} onCheckedChange={toggleAll} />"
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Switch",
+      "description": "32×18 toggle, signal when on. label is the accessible name.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Switch } from '@/components/ui/switch';\n\n<Switch label=\"Sync on start\" checked={sync} onChange={setSync} />"
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Kbd",
+      "description": "10.5px key hint. One key per Kbd.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Kbd } from '@/components/ui/kbd';\nimport { modKey } from '@/lib/utils';\n\n<Kbd>{modKey}</Kbd><Kbd>K</Kbd>"
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Tooltip",
+      "description": "Inverted 12px tooltip after 350ms. Wrap the app once in TooltipProvider.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Tip, TooltipProvider } from '@/components/ui/tooltip';\n\n// root: <TooltipProvider><App /></TooltipProvider>\n<Tip label=\"Close (Esc)\"><Button variant=\"ghost\" size=\"icon\" aria-label=\"Close\"><X /></Button></Tip>"
+    },
+    {
+      "name": "pill",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Pill / TagPill",
+      "description": "h-5 soft status pill in a meaningful tone, plus #tag pills with a stable hashed colour.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/pill.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Pill, TagPill, tagTone, type Tone } from '@/components/ui/pill';\n\n<Pill tone=\"green\" icon={CircleCheck}>Valid</Pill>\n<Pill tone=\"amber\" icon={CalendarClock}>Expiring</Pill>\n<Pill tone=\"blue\" icon={Loader2} spin>Indexing</Pill>\n<TagPill tag=\"travel\" onClick={() => filterBy('travel')} />\n\nTones: green ok, amber warning, red error, blue info, purple AI, teal/pink groups, gray neutral, signal selection."
+    },
+    {
+      "name": "highlight",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Highlight",
+      "description": "Marks search terms in text with an amber tint.",
+      "files": [
+        {
+          "path": "registry/ui/highlight.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Highlight } from '@/components/ui/highlight';\n\n<Highlight text={row.title} terms={query.split(/\\s+/)} className=\"truncate\" />"
+    },
+    {
+      "name": "prop",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Prop",
+      "description": "Notion-style property row: icon + 128px label, then value chips or an inline editor.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/prop.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Prop } from '@/components/ui/prop';\n\n<Prop icon={User} label=\"Owner\">Mara Quill</Prop>\n<Prop icon={Hash} label=\"Tags\">{tags.map((t) => <TagPill key={t} tag={t} />)}</Prop>"
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Empty",
+      "description": "Empty state: 32px faint icon, title, one sentence saying what to do next.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Empty } from '@/components/ui/empty';\n\n<Empty icon={FileText} title=\"No documents yet\">Drop files here or press Add files.</Empty>"
+    },
+    {
+      "name": "section-label",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "SectionLabel",
+      "description": "h-6 11.5px faint group label with an optional right-side action.",
+      "files": [
+        {
+          "path": "registry/ui/section-label.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { SectionLabel } from '@/components/ui/section-label';\n\n<SectionLabel right={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Add\"><Plus /></Button>}>Properties</SectionLabel>"
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Dialog",
+      "description": "Modal at top 12%, rounded-xl, 14px Space Mono title, ghost close button. DialogActions for the button row.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Dialog, DialogActions } from '@/components/ui/dialog';\n\n<Dialog open={open} onOpenChange={setOpen} title=\"Rename page\" description=\"Links to it keep working.\" width={420}>\n  <Field label=\"Name\"><Input autoFocus value={name} onChange={(e) => setName(e.target.value)} /></Field>\n  <DialogActions>\n    <Button onClick={() => setOpen(false)}>Cancel</Button>\n    <Button variant=\"primary\" onClick={save}>Rename</Button>\n  </DialogActions>\n</Dialog>"
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Menu",
+      "description": "Dropdown menu: h-8 items with muted icons, shortcuts, check items, labels, separators, submenus, danger items.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Menu, MenuItem, MenuCheckItem, MenuLabel, MenuSeparator, MenuSub } from '@/components/ui/menu';\n\n<Menu align=\"end\" trigger={<Button variant=\"ghost\" size=\"icon\" aria-label=\"More\"><MoreHorizontal /></Button>}>\n  <MenuItem icon={<Pencil />} shortcut=\"F2\" onSelect={rename}>Rename…</MenuItem>\n  <MenuCheckItem checked={pinned} onCheckedChange={setPinned}>Pinned</MenuCheckItem>\n  <MenuSeparator />\n  <MenuItem icon={<Trash2 />} danger onSelect={remove}>Delete</MenuItem>\n</Menu>"
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Popover",
+      "description": "Floating card on a trigger (288px default width), popover background, hairline border.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Popover, PopoverClose } from '@/components/ui/popover';\n\n<Popover trigger={<Button><Filter /> Filter</Button>} className=\"w-80\">\n  <SectionLabel>Status</SectionLabel>\n  …\n</Popover>"
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Tabs",
+      "description": "Tab strip: `line` (h-9 toolbar with underline) or `segmented` (h-8 view switch). Optional icon and count.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Tabs } from '@/components/ui/tabs';\n\n<Tabs value={tab} onValueChange={setTab} items={[{ value: 'all', label: 'All', count: 12 }, { value: 'mine', label: 'Mine', count: 3 }]} />\n<Tabs variant=\"segmented\" value={view} onValueChange={setView} items={[{ value: 'list', label: 'List', icon: <List /> }, { value: 'board', label: 'Board', icon: <Columns3 /> }]} />\n{tab === 'all' && <AllPanel />}"
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Calendar",
+      "description": "react-day-picker v9 in the tokens: 32px days, Space Mono month, today ringed in signal, Monday first.",
+      "dependencies": [
+        "react-day-picker@^9",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Calendar } from '@/components/ui/calendar';\n\n<Calendar mode=\"single\" selected={date} onSelect={setDate} />"
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "DatePicker / DateField",
+      "description": "Popover calendar with Today / Tomorrow / Clear. Values are YYYY-MM-DD or null; shown as \"14 Mar 2031\". Never <input type=\"date\">.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { DateField, DatePicker } from '@/components/ui/date-picker';\n\n<DateField value={due} onChange={setDue} className=\"w-44\" />\n<DatePicker value={due} onChange={setDue}><button className=\"h-7 rounded-md px-1.5 hover:bg-hover\">{due ? day(due) : 'Empty'}</button></DatePicker>"
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Toast",
+      "description": "Bottom-right toasts. Success vanishes after 3.5s; errors stay until dismissed.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { ToastProvider, useToast } from '@/components/ui/toast';\n\n// root: <ToastProvider><App /></ToastProvider>\nconst toast = useToast();\ntoast('Saved 3 files');\ntoast(`Could not save: ${message(e)}. Check the folder is writable and try again.`, 'error');"
+    },
+    {
+      "name": "error-boundary",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "ErrorBoundary",
+      "description": "A broken screen shows the error and a way back instead of a blank window. Resets when resetKey changes.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/error-boundary.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { ErrorBoundary } from '@/components/ui/error-boundary';\n\n<ErrorBoundary resetKey={route} onHome={() => navigate('/')}><Screen /></ErrorBoundary>"
+    },
+    {
+      "name": "theme-switch",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "ThemeSwitch / ThemeToggle",
+      "description": "System / Light / Dark segmented switch for settings, and a 28px light/dark icon toggle for tight chrome.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/theme-switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { ThemeSwitch, ThemeToggle } from '@/components/ui/theme-switch';\n\n<Field label=\"Theme\"><ThemeSwitch /></Field>\n<ThemeToggle />"
+    },
+    {
+      "name": "confirm",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Confirm",
+      "description": "One app-wide \"are you sure\" dialog behind a promise. Every delete or remove asks first; focus starts on Cancel.",
+      "registryDependencies": [
+        "button",
+        "dialog"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/confirm.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { ConfirmProvider, useConfirm } from '@/components/ui/confirm';\n\n// root: <ConfirmProvider><App /></ConfirmProvider>\nconst confirm = useConfirm();\nif (!(await confirm({ title: 'Delete \"Lease\"?', body: 'It goes to the trash. You can restore it from there.', action: 'Move to trash' }))) return;"
+    },
+    {
+      "name": "action-menu",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "ActionDropdown / ActionContextMenu",
+      "description": "One list of actions shown as a \"⋯\" dropdown and as a right-click menu, so both always offer the same things. Danger items are red with a separator.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/action-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { ActionContextMenu, ActionDropdown, type MenuAction } from '@/components/ui/action-menu';\n\nconst actions: MenuAction[] = [\n  { label: 'Rename…', icon: Pencil, run: rename },\n  { label: 'Duplicate', icon: Copy, run: duplicate },\n  { label: 'Delete', icon: Trash2, danger: true, run: remove },\n];\n<ActionContextMenu actions={actions}>\n  <div className=\"group flex h-8 items-center gap-2 px-2 hover:bg-hover\">\n    {name}\n    <ActionDropdown actions={actions} label=\"More\" className=\"ml-auto opacity-0 group-hover:opacity-100\"><MoreHorizontal className=\"size-3.5\" /></ActionDropdown>\n  </div>\n</ActionContextMenu>"
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Table / EditableTable",
+      "description": "Simple tables like Notion's: a read-only Table, and an EditableTable where you type in cells and add or delete rows and columns. Markdown (GFM) read/write helpers included.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "action-menu",
+        "confirm",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { EditableTable, Table, parseMarkdownTable, writeMarkdownTable, type Grid } from '@/components/ui/table';\n\n<Table header={['Plan', 'Seats', 'Price']} rows={[['Team', 5, '€40']]} align={['start', 'end', 'end']} />\n\nconst [grid, setGrid] = useState<Grid>({ header: ['Item', 'Owner'], rows: [['Lamp', 'Mara']] });\n<EditableTable value={grid} onChange={setGrid} onDelete={() => setGrid(null)} />\n// needs <ConfirmProvider> (row and column deletes ask first)"
+    },
+    {
+      "name": "tag-editor",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "TagEditor",
+      "description": "#tag pills with × to remove and an \"Add tag\" picker that suggests existing tags or creates a new one (normalized to lower-case-dashes).",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "pill",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tag-editor.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { TagEditor, normalizeTag } from '@/components/ui/tag-editor';\n\n<TagEditor\n  tags={doc.tags}\n  onChange={(tags) => save({ tags })}\n  suggestions={allTags.map((t) => ({ name: t.name, count: t.count }))}\n  onTagClick={(t) => showTag(t)}\n  onRemove={(t) => confirm({ title: `Remove #${t}?`, body: 'Only this page loses the tag.', action: 'Remove tag' })}\n/>"
+    },
+    {
+      "name": "icon-picker",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "IconPicker / NamedIcon",
+      "description": "Record icons stored as a string (\"rocket:blue\"): a popover with 9 hues and 46 Lucide icons, and NamedIcon to draw one.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "pill",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/icon-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { IconPicker, NamedIcon } from '@/components/ui/icon-picker';\n\n<IconPicker value={page.icon} onChange={(icon) => save({ icon })}>\n  <Button variant=\"ghost\" size=\"icon\" aria-label=\"Change icon\"><NamedIcon icon={page.icon} /></Button>\n</IconPicker>"
+    },
+    {
+      "name": "virtual-rows",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "useVirtualRows",
+      "description": "Renders only the rows near the view for lists over 150 rows, with spacers, so sticky headers and frozen rows keep working.",
+      "dependencies": [
+        "@tanstack/react-virtual"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/virtual-rows.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { renderRows, useVirtualRows } from '@/components/ui/virtual-rows';\n\nconst scroll = useRef<HTMLDivElement>(null);\nconst v = useVirtualRows({ count: rows.length, scroll, estimate: () => 33, margin: 32 });\n<div ref={scroll} className=\"overflow-auto\">\n  <Header className=\"sticky top-0 h-8\" />\n  {renderRows(v, (i) => <div key={rows[i].id} ref={v.measure} data-index={i} className=\"h-8\">…</div>)}\n</div>"
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "category": "pattern",
+      "title": "CommandPalette",
+      "description": "Ctrl/⌘K palette (600px at top 14%). Binds the shortcut itself. Fits almost every app.",
+      "dependencies": [
+        "cmdk",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/command-palette.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { CommandPalette, type PaletteCommand } from '@/components/ui/command-palette';\n\nconst [palette, setPalette] = useState(false);\nconst commands: PaletteCommand[] = [{ id: 'new', keywords: 'create add', label: 'New page', icon: Plus, run: newPage }];\n<CommandPalette open={palette} setOpen={setPalette} commands={commands} />"
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "category": "pattern",
+      "title": "Sidebar",
+      "description": "PATTERN, only for apps with several top-level views: 248px sidebar with workspace header, search row, h-7 nav, collapsible sections, footer with theme toggle.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "kbd",
+        "theme-switch",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { NavItem, NavSection, Sidebar, WorkspaceHeader } from '@/components/ui/sidebar';\n\n<div className=\"flex h-full\">\n  <Sidebar\n    header={<WorkspaceHeader name=\"Acme\" detail=\"4 documents\" icon={FolderKanban} menu={[{ label: 'Settings', icon: Settings, onSelect: openSettings }]} />}\n    onSearch={() => setPalette(true)}\n    nav={<><NavItem icon={<Home />} label=\"Home\" active onClick={goHome} /><NavItem icon={<Inbox />} label=\"Inbox\" count={3} onClick={goInbox} /></>}\n    sections={<NavSection title=\"Status\"><NavItem icon={<CalendarX2 className=\"text-red\" />} label=\"Expired\" count={1} onClick={…} /></NavSection>}\n  />\n  <main className=\"min-w-0 flex-1\">…</main>\n</div>"
+    },
+    {
+      "name": "page-frame",
+      "type": "registry:ui",
+      "category": "pattern",
+      "title": "PageFrame / PageHeader",
+      "description": "PATTERN: h-12 page header with Space Mono title and actions, scrolling body, optional side preview.",
+      "files": [
+        {
+          "path": "registry/ui/page-frame.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { PageFrame, PageHeader } from '@/components/ui/page-frame';\n\n<PageFrame title=\"Documents\" actions={<><Input placeholder=\"Filter…\" className=\"w-56\" /><Button variant=\"primary\"><Plus /> Add</Button></>} side={peek && <PeekPanel …/>}>\n  <DataTable … />\n</PageFrame>"
+    },
+    {
+      "name": "hover-preview",
+      "type": "registry:ui",
+      "category": "pattern",
+      "title": "HoverPreview",
+      "description": "PATTERN: 320px hover card for names of records in text or lists.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/hover-preview.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { HoverPreview } from '@/components/ui/hover-preview';\n\n<HoverPreview card={() => (\n  <>\n    <div className=\"h-36 bg-muted\" />\n    <div className=\"space-y-2 p-3\"><div className=\"font-heading text-[14px] font-bold\">{doc.title}</div><Pill tone=\"green\">Valid</Pill></div>\n  </>\n)}>\n  <button className=\"truncate hover:underline\">{doc.title}</button>\n</HoverPreview>"
+    },
+    {
+      "name": "stat",
+      "type": "registry:ui",
+      "category": "pattern",
+      "title": "Stat",
+      "description": "PATTERN: dashboard tile with a 12px label and a 20px Space Mono tabular value.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/stat.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Stat } from '@/components/ui/stat';\n\n<div className=\"grid grid-cols-4 gap-2\">\n  <Stat icon={FileText} label=\"Documents\" value={128} />\n  <Stat icon={CalendarClock} label=\"Expiring\" value={3} tone=\"text-amber\" onClick={showExpiring} />\n</div>"
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "category": "pattern",
+      "title": "DataTable",
+      "description": "PATTERN: Notion-like grid table with sticky header, sortable columns, groups, selection, J/K/X/'/' keys and empty state.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "checkbox",
+        "empty",
+        "kbd",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { DataTable, type Column } from '@/components/ui/data-table';\n\nconst columns: Column<Row>[] = [\n  { id: 'title', label: 'Name', icon: <Type />, width: 'minmax(240px,1fr)', render: (r) => <><FileText className=\"size-4 text-blue\" /><span className=\"truncate\">{r.title}</span></> },\n  { id: 'status', label: 'Status', icon: <CircleCheck />, width: '110px', render: (r) => <Pill tone=\"green\">Valid</Pill> },\n  { id: 'owner', label: 'Owner', icon: <User />, width: '140px', wide: true, render: (r) => r.owner },\n];\n<DataTable label=\"Documents\" rows={rows} columns={columns} peek={peek} onPeek={setPeek} searchRef={search}\n  emptyIcon={FileText} emptyTitle=\"No documents yet\" emptyText=\"Drop files here or press Add.\" />"
+    },
+    {
+      "name": "peek-panel",
+      "type": "registry:ui",
+      "category": "pattern",
+      "title": "PeekPanel",
+      "description": "PATTERN: resizable side preview (h-9 toolbar, saved width, leaves the list ≥ 440px).",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/peek-panel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { PeekPanel } from '@/components/ui/peek-panel';\n\n<PeekPanel label={cur.title} onClose={() => setPeek(undefined)} toolbar={<Button variant=\"ghost\" size=\"icon\" aria-label=\"Open\"><ExternalLink /></Button>}>\n  <div className=\"space-y-3 p-4\">…<Prop …/></div>\n</PeekPanel>"
+    },
+    {
+      "name": "month-calendar",
+      "type": "registry:ui",
+      "category": "pattern",
+      "title": "MonthCalendar",
+      "description": "PATTERN: a month grid (Monday first) with items on their dates. Drag an item to another day, + adds one, \"+N more\" folds busy days.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/month-calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { MonthCalendar, type CalItem } from '@/components/ui/month-calendar';\n\nconst items: CalItem[] = tasks.map((t) => ({ id: t.id, date: t.due, title: t.title, done: t.done, tone: 'bg-blue-soft text-blue' }));\n<MonthCalendar items={items} onOpen={(it) => open(it.id)} onMove={(it, date) => move(it.id, date)} onAdd={(date) => create({ due: date })} />"
+    },
+    {
+      "name": "database",
+      "type": "registry:ui",
+      "category": "pattern",
+      "title": "Database",
+      "description": "PATTERN: a Notion-like database. Typed columns (text, number, select, multi-select, status, date, checkbox, person, URL); table, board, list and calendar layouts; inline editing, search, filters, sort, hidden columns, totals, resize, freeze, selection and paging.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "action-menu",
+        "button",
+        "checkbox",
+        "confirm",
+        "date-picker",
+        "empty",
+        "icon-picker",
+        "input",
+        "month-calendar",
+        "pill",
+        "select",
+        "virtual-rows",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/database.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/database-values.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/database-tools.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/database-column.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Database, useDatabaseState } from '@/components/ui/database';\nimport type { DbRow, PropDef } from '@/components/ui/database-values';\n\nconst schema: PropDef[] = [\n  { id: 'status', name: 'Status', kind: 'status', options: [{ name: 'Todo', color: 'gray' }, { name: 'Doing', color: 'blue' }, { name: 'Done', color: 'green' }] },\n  { id: 'due', name: 'Due', kind: 'date', options: [] },\n  { id: 'points', name: 'Points', kind: 'number', options: [] },\n];\nconst rows: DbRow[] = [{ id: '1', title: 'Write the brief', props: { status: 'Doing', due: '2027-01-20', points: 3 } }];\n\n// Local state (spread it in):\nconst db = useDatabaseState({ schema, rows, view: { layout: 'table' } });\n<Database {...db} title=\"Tasks\" onOpen={(id) => setPeek(id)} />\n\n// Your own store: pass schema/rows/view and handle onSchemaChange, onViewChange,\n// onRowsChange(changes), onAddRow(props) → id, onDeleteRows(ids). Needs <ConfirmProvider>."
+    }
+  ]
+}

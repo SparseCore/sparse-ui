@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "utils",
+  "type": "registry:lib",
+  "title": "Utils",
+  "description": "cn() class merge, plus day() \"14 Mar 2031\", relative() \"3 min ago\", plural(), message(), shortPath(), modKey.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "registry/lib/utils.ts",
+      "type": "registry:lib",
+      "content": "import { clsx, type ClassValue } from 'clsx';\nimport { twMerge } from 'tailwind-merge';\n\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\n/** \"3 files\", \"1 file\". */\nexport function plural(n: number, one: string, many = `${one}s`) {\n  return `${n.toLocaleString()} ${n === 1 ? one : many}`;\n}\n\n/** A readable message from anything thrown. */\nexport function message(error: unknown) {\n  return error instanceof Error ? error.message : String(error);\n}\n\nconst MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];\n\n/** \"14 Mar 2031\" for an ISO date: unambiguous in every country. */\nexport function day(iso: string | null | undefined) {\n  if (!iso) return '';\n  const [y, m, d] = iso.slice(0, 10).split('-').map(Number);\n  if (!y || !m || !d) return iso;\n  return `${d} ${MONTHS[m - 1]} ${y}`;\n}\n\n/** \"just now\", \"3 min ago\", \"5 h ago\", \"12 d ago\", then the day. */\nexport function relative(iso: string | null | undefined) {\n  if (!iso) return '';\n  const s = (Date.now() - new Date(iso).getTime()) / 1000;\n  if (s < 60) return 'just now';\n  if (s < 3600) return `${Math.floor(s / 60)} min ago`;\n  if (s < 86400) return `${Math.floor(s / 3600)} h ago`;\n  if (s < 86400 * 30) return `${Math.floor(s / 86400)} d ago`;\n  return day(iso);\n}\n\n/** Shows the last `parts` folders of a path, with either separator. */\nexport function shortPath(path: string, parts = 3) {\n  const p = path.split(/[\\\\/]/).filter(Boolean);\n  const sep = path.includes('\\\\') ? '\\\\' : '/';\n  return p.length <= parts ? path : `…${sep}${p.slice(-parts).join(sep)}`;\n}\n\n/** \"⌘\" on a Mac, \"Ctrl\" elsewhere. Use inside <Kbd>. */\nexport const modKey = typeof navigator !== 'undefined' && navigator.userAgent.includes('Mac') ? '⌘' : 'Ctrl';\n"
+    }
+  ],
+  "docs": "import { cn, day, relative, plural, modKey } from '@/lib/utils';\n\ncn('h-8 px-2', active && 'bg-hover')\nday('2031-03-14')          // \"14 Mar 2031\"\nrelative(updatedAt)        // \"3 min ago\"\nplural(n, 'file')          // \"1 file\" / \"3 files\"\n<Kbd>{modKey}</Kbd><Kbd>K</Kbd>",
+  "categories": [
+    "foundation"
+  ]
+}
