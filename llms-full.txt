@@ -12,7 +12,7 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog �
 
 ## Primitives (use in every app)
 
-- button: Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px.
+- button: Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px. `loading` keeps the label, shows a spinner and disables it.
 - input: h-8 13px field on card background with a ring focus. Exports fieldClass for custom triggers.
 - field: Form field wrapper: 12px label above, 11.5px faint hint below.
 - select: Themed popover select with the API of a native <select> (value, onChange(e), <option> children). Never the OS list.
@@ -40,7 +40,7 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog �
 - tag-editor: #tag pills with × to remove and an "Add tag" picker that suggests existing tags or creates a new one (normalized to lower-case-dashes).
 - icon-picker: Record icons stored as a string ("rocket:blue"): a popover with 9 hues and 46 Lucide icons, and NamedIcon to draw one.
 - virtual-rows: Renders only the rows near the view for lists over 150 rows, with spacers, so sticky headers and frozen rows keep working.
-- combobox: A select you type into: one value or several (as pills), groups, details, keywords, and "Create …" with onCreate. Use it instead of Select past about 10 options.
+- combobox: A select you type into: one value or several (as pills), groups, details, keywords, and Create "<typed text>" with onCreate. Use it instead of Select past about 10 options.
 - context-menu: Right-click menu with the parts and look of Menu (icons, shortcuts, check items, labels, submenus, danger). For a plain action list shown both as ⋯ and right-click, use action-menu.
 - sortable-list: A list reordered by dragging a grip, or with ArrowUp/ArrowDown on the focused grip. A signal line shows the landing slot. Native drag and drop, no library.
 - drop-zone: DropZone: a dashed area for files that also opens the picker on click or Enter. FileDrop: wraps any area and shows an overlay only while files are dragged over it. Both check accept and maxSize.
@@ -200,12 +200,13 @@ that loops.
 ## Words
 
 Plain, short, sentence case. No exclamation marks, no "Oops". Buttons name the action ("Add files", "Lock now").
-`…` on labels that open a dialog. Dates "14 Mar 2031" (`day()`), relative "3 min ago" (`relative()`).
+No `…` in labels, menu items or placeholders ("Rename", "Filter", not "Rename…"). Dates "14 Mar 2031" (`day()`), relative "3 min ago" (`relative()`).
 
 ## States
 
 - Every list or panel that can be empty renders `<Empty icon title>` with the next step.
-- Loading keeps the box size and says "Loading…".
+- Loading keeps the box size and says "Loading". A button that waits on the server keeps its label and gets
+  `loading` (spinner, `aria-busy`, disabled); never swap the label for "Saving…".
 - Errors: a toast that stays (`toast(text, 'error')`) and says what to do. Success toasts vanish.
 - A broken screen shows `<ErrorBoundary>`, never a blank window.
 
@@ -271,7 +272,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => appl
 
 ## Button (`button`)
 
-Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px.
+Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px. `loading` keeps the label, shows a spinner and disables it.
 
 ```tsx
 import { Button } from '@/components/ui/button';
@@ -281,7 +282,7 @@ import { Button } from '@/components/ui/button';
 <Button variant="ghost" size="icon" aria-label="More"><MoreHorizontal /></Button>
 <Button variant="danger"><Trash2 /> Delete</Button>
 
-Icons go inside as children (Lucide, auto-sized). Label by the action; add … when it opens a dialog.
+Icons go inside as children (Lucide, auto-sized). Label by the action, with no `…`. While a form submits: <Button variant="primary" type="submit" loading={form.processing}>Save</Button>.
 ```
 
 ## Input / Textarea (`input`)
@@ -291,7 +292,7 @@ h-8 13px field on card background with a ring focus. Exports fieldClass for cust
 ```tsx
 import { Input, Textarea } from '@/components/ui/input';
 
-<Input placeholder="Filter…" className="w-56" value={q} onChange={(e) => setQ(e.target.value)} />
+<Input placeholder="Filter" className="w-56" value={q} onChange={(e) => setQ(e.target.value)} />
 <Textarea rows={4} />
 ```
 
@@ -443,7 +444,7 @@ Dropdown menu: h-8 items with muted icons, shortcuts, check items, labels, separ
 import { Menu, MenuItem, MenuCheckItem, MenuLabel, MenuSeparator, MenuSub } from '@/components/ui/menu';
 
 <Menu align="end" trigger={<Button variant="ghost" size="icon" aria-label="More"><MoreHorizontal /></Button>}>
-  <MenuItem icon={<Pencil />} shortcut="F2" onSelect={rename}>Rename…</MenuItem>
+  <MenuItem icon={<Pencil />} shortcut="F2" onSelect={rename}>Rename</MenuItem>
   <MenuCheckItem checked={pinned} onCheckedChange={setPinned}>Pinned</MenuCheckItem>
   <MenuSeparator />
   <MenuItem icon={<Trash2 />} danger onSelect={remove}>Delete</MenuItem>
@@ -550,7 +551,7 @@ One list of actions shown as a "⋯" dropdown and as a right-click menu, so both
 import { ActionContextMenu, ActionDropdown, type MenuAction } from '@/components/ui/action-menu';
 
 const actions: MenuAction[] = [
-  { label: 'Rename…', icon: Pencil, run: rename },
+  { label: 'Rename', icon: Pencil, run: rename },
   { label: 'Duplicate', icon: Copy, run: duplicate },
   { label: 'Delete', icon: Trash2, danger: true, run: remove },
 ];
@@ -656,7 +657,7 @@ PATTERN: h-12 page header with Space Mono title and actions, scrolling body, opt
 ```tsx
 import { PageFrame, PageHeader } from '@/components/ui/page-frame';
 
-<PageFrame title="Documents" actions={<><Input placeholder="Filter…" className="w-56" /><Button variant="primary"><Plus /> Add</Button></>} side={peek && <PeekPanel …/>}>
+<PageFrame title="Documents" actions={<><Input placeholder="Filter" className="w-56" /><Button variant="primary"><Plus /> Add</Button></>} side={peek && <PeekPanel …/>}>
   <DataTable … />
 </PageFrame>
 ```
@@ -781,7 +782,7 @@ const ref = useRef<EditorHandle>(null);
 
 ## Combobox (`combobox`)
 
-A select you type into: one value or several (as pills), groups, details, keywords, and "Create …" with onCreate. Use it instead of Select past about 10 options.
+A select you type into: one value or several (as pills), groups, details, keywords, and Create "<typed text>" with onCreate. Use it instead of Select past about 10 options.
 
 ```tsx
 import { Combobox, type ComboOption } from '@/components/ui/combobox';
@@ -804,7 +805,7 @@ Right-click menu with the parts and look of Menu (icons, shortcuts, check items,
 import { ContextMenu, ContextMenuItem, ContextMenuSeparator, ContextMenuSub, ContextMenuCheckItem } from '@/components/ui/context-menu';
 
 <ContextMenu content={<>
-  <ContextMenuItem icon={<Pencil />} shortcut="F2" onSelect={rename}>Rename…</ContextMenuItem>
+  <ContextMenuItem icon={<Pencil />} shortcut="F2" onSelect={rename}>Rename</ContextMenuItem>
   <ContextMenuSub icon={<FolderInput />} label="Move to">…</ContextMenuSub>
   <ContextMenuCheckItem checked={pinned} onCheckedChange={setPinned}>Pinned</ContextMenuCheckItem>
   <ContextMenuSeparator />

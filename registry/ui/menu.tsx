@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 
 /* Dropdown menu: rounded-lg popover, h-8 items, 16px muted icons, Kbd/shortcut on the right.
    <Menu trigger={<Button variant="ghost" size="icon" aria-label="More"><MoreHorizontal /></Button>}>
-     <MenuItem icon={<Pencil />} onSelect={rename}>Rename…</MenuItem>
+     <MenuItem icon={<Pencil />} onSelect={rename}>Rename</MenuItem>
      <MenuSeparator />
      <MenuItem icon={<Trash2 />} danger onSelect={remove}>Delete</MenuItem>
    </Menu> */

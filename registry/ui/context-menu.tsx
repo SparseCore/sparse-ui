@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 
 /* Right-click menu with the same look and parts as Menu. Wrap the thing it belongs to:
    <ContextMenu content={<>
-     <ContextMenuItem icon={<Pencil />} shortcut="F2" onSelect={rename}>Rename…</ContextMenuItem>
+     <ContextMenuItem icon={<Pencil />} shortcut="F2" onSelect={rename}>Rename</ContextMenuItem>
      <ContextMenuSeparator />
      <ContextMenuItem icon={<Trash2 />} danger onSelect={remove}>Delete</ContextMenuItem>
    </>}>

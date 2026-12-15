@@ -96,7 +96,7 @@ function ProgressDemo() {
         { name: 'Storage', note: '3.2 of 5 GB', v: 0.64, tone: 'signal' as const },
         { name: 'Seats', note: '5 of 5 · full', v: 1, tone: 'red' as const },
         { name: 'Uploading brief.pdf', note: `${Math.round(up * 100)}%`, v: up, tone: 'green' as const },
-        { name: 'Syncing', note: 'counting changes…', v: null, tone: 'signal' as const },
+        { name: 'Syncing', note: 'counting changes', v: null, tone: 'signal' as const },
       ].map((r) => (
         <div key={r.name}>
           <div className="mb-1.5 flex justify-between">

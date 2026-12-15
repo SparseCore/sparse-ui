@@ -65,7 +65,7 @@ paths; keep them together in the ui folder. `editor.tsx` imports `editor.css` it
 - No native date input, `<select>` or checkbox: use `DateField`/`DatePicker`, `Select`, `Checkbox`.
 - Every empty list renders `<Empty>`; errors are `toast(text, 'error')` that say what to do next.
 - Dates as `day(iso)` → "14 Mar 2031"; numbers `tabular-nums`; long text `truncate` + `title`.
-- Sentence case, plain words, buttons named by their action, `…` when a label opens a dialog.
+- Sentence case, plain words, buttons named by their action, no `…` in labels; a pending submit uses `<Button loading>`.
 
 ## Editing components
 

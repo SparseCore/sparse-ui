@@ -121,6 +121,9 @@ function ButtonDemo() {
           <Trash2 /> Delete
         </Button>
         <Button disabled>Disabled</Button>
+        <Button variant="primary" loading>
+          Save
+        </Button>
       </Row>
       <Row>
         <Button size="md">Size md (h-8)</Button>
@@ -139,7 +142,7 @@ function ButtonDemo() {
 function InputDemo() {
   return (
     <div className="grid max-w-md gap-2">
-      <Input placeholder="Filter…" />
+      <Input placeholder="Filter" />
       <Input defaultValue="Disabled" disabled />
       <Textarea placeholder="Notes" rows={3} />
     </div>
@@ -247,7 +250,7 @@ function DialogDemo() {
   const toast = useToast();
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Rename page…</Button>
+      <Button onClick={() => setOpen(true)}>Rename page</Button>
       <Dialog open={open} onOpenChange={setOpen} title="Rename page" description="Links to this page keep working." width={420}>
         <Field label="Name">
           <Input autoFocus defaultValue="Quarterly plan" />
@@ -281,7 +284,7 @@ function MenuDemo() {
     >
       <MenuLabel>Page</MenuLabel>
       <MenuItem icon={<Pencil />} shortcut="F2">
-        Rename…
+        Rename
       </MenuItem>
       <MenuItem icon={<Copy />} shortcut={`${modKey}+D`}>
         Duplicate
@@ -520,7 +523,7 @@ function PeekDemo() {
     <div className="h-[420px] overflow-hidden rounded-md border border-border bg-background">
       <PageFrame
         title="All documents"
-        actions={<Input ref={search} placeholder="Filter…" className="w-40" />}
+        actions={<Input ref={search} placeholder="Filter" className="w-40" />}
         side={
           cur && (
             <PeekPanel label={cur.title} onClose={() => setPeek(undefined)}>
@@ -558,7 +561,7 @@ function PageFrameDemo() {
         title="Documents"
         actions={
           <>
-            <Input placeholder="Filter…" className="w-48" />
+            <Input placeholder="Filter" className="w-48" />
             <Button variant="primary">
               <Plus /> Add files
             </Button>

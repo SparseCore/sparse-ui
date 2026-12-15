@@ -63,9 +63,10 @@
       "type": "registry:ui",
       "category": "primitive",
       "title": "Button",
-      "description": "Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px.",
+      "description": "Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px. `loading` keeps the label, shows a spinner and disables it.",
       "dependencies": [
-        "class-variance-authority"
+        "class-variance-authority",
+        "lucide-react"
       ],
       "registryDependencies": [
         "utils"
@@ -76,7 +77,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "import { Button } from '@/components/ui/button';\n\n<Button variant=\"primary\"><Plus /> Add files</Button>\n<Button>Cancel</Button>\n<Button variant=\"ghost\" size=\"icon\" aria-label=\"More\"><MoreHorizontal /></Button>\n<Button variant=\"danger\"><Trash2 /> Delete</Button>\n\nIcons go inside as children (Lucide, auto-sized). Label by the action; add … when it opens a dialog."
+      "docs": "import { Button } from '@/components/ui/button';\n\n<Button variant=\"primary\"><Plus /> Add files</Button>\n<Button>Cancel</Button>\n<Button variant=\"ghost\" size=\"icon\" aria-label=\"More\"><MoreHorizontal /></Button>\n<Button variant=\"danger\"><Trash2 /> Delete</Button>\n\nIcons go inside as children (Lucide, auto-sized). Label by the action, with no `…`. While a form submits: <Button variant=\"primary\" type=\"submit\" loading={form.processing}>Save</Button>."
     },
     {
       "name": "input",
@@ -93,7 +94,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "import { Input, Textarea } from '@/components/ui/input';\n\n<Input placeholder=\"Filter…\" className=\"w-56\" value={q} onChange={(e) => setQ(e.target.value)} />\n<Textarea rows={4} />"
+      "docs": "import { Input, Textarea } from '@/components/ui/input';\n\n<Input placeholder=\"Filter\" className=\"w-56\" value={q} onChange={(e) => setQ(e.target.value)} />\n<Textarea rows={4} />"
     },
     {
       "name": "field",
@@ -325,7 +326,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "import { Menu, MenuItem, MenuCheckItem, MenuLabel, MenuSeparator, MenuSub } from '@/components/ui/menu';\n\n<Menu align=\"end\" trigger={<Button variant=\"ghost\" size=\"icon\" aria-label=\"More\"><MoreHorizontal /></Button>}>\n  <MenuItem icon={<Pencil />} shortcut=\"F2\" onSelect={rename}>Rename…</MenuItem>\n  <MenuCheckItem checked={pinned} onCheckedChange={setPinned}>Pinned</MenuCheckItem>\n  <MenuSeparator />\n  <MenuItem icon={<Trash2 />} danger onSelect={remove}>Delete</MenuItem>\n</Menu>"
+      "docs": "import { Menu, MenuItem, MenuCheckItem, MenuLabel, MenuSeparator, MenuSub } from '@/components/ui/menu';\n\n<Menu align=\"end\" trigger={<Button variant=\"ghost\" size=\"icon\" aria-label=\"More\"><MoreHorizontal /></Button>}>\n  <MenuItem icon={<Pencil />} shortcut=\"F2\" onSelect={rename}>Rename</MenuItem>\n  <MenuCheckItem checked={pinned} onCheckedChange={setPinned}>Pinned</MenuCheckItem>\n  <MenuSeparator />\n  <MenuItem icon={<Trash2 />} danger onSelect={remove}>Delete</MenuItem>\n</Menu>"
     },
     {
       "name": "popover",
@@ -506,7 +507,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "import { ActionContextMenu, ActionDropdown, type MenuAction } from '@/components/ui/action-menu';\n\nconst actions: MenuAction[] = [\n  { label: 'Rename…', icon: Pencil, run: rename },\n  { label: 'Duplicate', icon: Copy, run: duplicate },\n  { label: 'Delete', icon: Trash2, danger: true, run: remove },\n];\n<ActionContextMenu actions={actions}>\n  <div className=\"group flex h-8 items-center gap-2 px-2 hover:bg-hover\">\n    {name}\n    <ActionDropdown actions={actions} label=\"More\" className=\"ml-auto opacity-0 group-hover:opacity-100\"><MoreHorizontal className=\"size-3.5\" /></ActionDropdown>\n  </div>\n</ActionContextMenu>"
+      "docs": "import { ActionContextMenu, ActionDropdown, type MenuAction } from '@/components/ui/action-menu';\n\nconst actions: MenuAction[] = [\n  { label: 'Rename', icon: Pencil, run: rename },\n  { label: 'Duplicate', icon: Copy, run: duplicate },\n  { label: 'Delete', icon: Trash2, danger: true, run: remove },\n];\n<ActionContextMenu actions={actions}>\n  <div className=\"group flex h-8 items-center gap-2 px-2 hover:bg-hover\">\n    {name}\n    <ActionDropdown actions={actions} label=\"More\" className=\"ml-auto opacity-0 group-hover:opacity-100\"><MoreHorizontal className=\"size-3.5\" /></ActionDropdown>\n  </div>\n</ActionContextMenu>"
     },
     {
       "name": "table",
@@ -645,7 +646,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "import { PageFrame, PageHeader } from '@/components/ui/page-frame';\n\n<PageFrame title=\"Documents\" actions={<><Input placeholder=\"Filter…\" className=\"w-56\" /><Button variant=\"primary\"><Plus /> Add</Button></>} side={peek && <PeekPanel …/>}>\n  <DataTable … />\n</PageFrame>"
+      "docs": "import { PageFrame, PageHeader } from '@/components/ui/page-frame';\n\n<PageFrame title=\"Documents\" actions={<><Input placeholder=\"Filter\" className=\"w-56\" /><Button variant=\"primary\"><Plus /> Add</Button></>} side={peek && <PeekPanel …/>}>\n  <DataTable … />\n</PageFrame>"
     },
     {
       "name": "hover-preview",
@@ -860,7 +861,7 @@
       "type": "registry:ui",
       "category": "primitive",
       "title": "Combobox",
-      "description": "A select you type into: one value or several (as pills), groups, details, keywords, and \"Create …\" with onCreate. Use it instead of Select past about 10 options.",
+      "description": "A select you type into: one value or several (as pills), groups, details, keywords, and Create \"<typed text>\" with onCreate. Use it instead of Select past about 10 options.",
       "dependencies": [
         "cmdk",
         "radix-ui",
@@ -898,7 +899,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "import { ContextMenu, ContextMenuItem, ContextMenuSeparator, ContextMenuSub, ContextMenuCheckItem } from '@/components/ui/context-menu';\n\n<ContextMenu content={<>\n  <ContextMenuItem icon={<Pencil />} shortcut=\"F2\" onSelect={rename}>Rename…</ContextMenuItem>\n  <ContextMenuSub icon={<FolderInput />} label=\"Move to\">…</ContextMenuSub>\n  <ContextMenuCheckItem checked={pinned} onCheckedChange={setPinned}>Pinned</ContextMenuCheckItem>\n  <ContextMenuSeparator />\n  <ContextMenuItem icon={<Trash2 />} danger onSelect={() => confirmDelete(file)}>Delete</ContextMenuItem>\n</>}>\n  <div className=\"flex h-8 items-center …\">{file.name}</div>\n</ContextMenu>\n\n// Right-click is invisible: offer the same actions in a visible ⋯ Menu too."
+      "docs": "import { ContextMenu, ContextMenuItem, ContextMenuSeparator, ContextMenuSub, ContextMenuCheckItem } from '@/components/ui/context-menu';\n\n<ContextMenu content={<>\n  <ContextMenuItem icon={<Pencil />} shortcut=\"F2\" onSelect={rename}>Rename</ContextMenuItem>\n  <ContextMenuSub icon={<FolderInput />} label=\"Move to\">…</ContextMenuSub>\n  <ContextMenuCheckItem checked={pinned} onCheckedChange={setPinned}>Pinned</ContextMenuCheckItem>\n  <ContextMenuSeparator />\n  <ContextMenuItem icon={<Trash2 />} danger onSelect={() => confirmDelete(file)}>Delete</ContextMenuItem>\n</>}>\n  <div className=\"flex h-8 items-center …\">{file.name}</div>\n</ContextMenu>\n\n// Right-click is invisible: offer the same actions in a visible ⋯ Menu too."
     },
     {
       "name": "sortable-list",

@@ -129,7 +129,7 @@ function ComboboxDemo() {
     <div className="grid max-w-md gap-4">
       <label className="grid gap-1.5">
         <span className="text-[12px] text-muted-foreground">Owner · one value</span>
-        <Combobox options={PEOPLE} value={owner} onChange={setOwner} placeholder="Choose an owner" searchPlaceholder="Search people…" />
+        <Combobox options={PEOPLE} value={owner} onChange={setOwner} placeholder="Choose an owner" searchPlaceholder="Search people" />
       </label>
       <label className="grid gap-1.5">
         <span className="text-[12px] text-muted-foreground">Tags · several values, type a new one to create it</span>
@@ -139,7 +139,7 @@ function ComboboxDemo() {
           value={chosen}
           onChange={setChosen}
           placeholder="Add tags"
-          searchPlaceholder="Find or create a tag…"
+          searchPlaceholder="Find or create a tag"
           onCreate={(q) => {
             const t = { value: q.toLowerCase(), label: q.toLowerCase() };
             setTags((all) => [...all, t]);
@@ -168,7 +168,7 @@ function ContextMenuDemo() {
               <>
                 <ContextMenuLabel>{f}</ContextMenuLabel>
                 <ContextMenuItem icon={<Pencil />} shortcut="F2" onSelect={() => toast(`Rename ${f}`)}>
-                  Rename…
+                  Rename
                 </ContextMenuItem>
                 <ContextMenuItem icon={<Copy />} shortcut="Ctrl D" onSelect={() => toast(`Duplicated ${f}`)}>
                   Duplicate
@@ -259,7 +259,7 @@ function TreeDemo() {
   const [sel, setSel] = useState<string | null>('n2');
   const view = nodes.map((n) => ({ ...n, icon: ICON[n.kind], canHaveChildren: n.kind !== 'database' }));
   const actionsFor = (n: TreeNode): MenuAction[] => [
-    { label: 'Rename…', icon: Pencil, run: () => toast(`Rename ${n.title}`) },
+    { label: 'Rename', icon: Pencil, run: () => toast(`Rename ${n.title}`) },
     { label: 'Duplicate', icon: Copy, run: () => toast(`Duplicated ${n.title}`) },
     {
       label: 'Delete',

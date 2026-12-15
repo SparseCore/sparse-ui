@@ -7,7 +7,7 @@ import { fieldClass } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 
 /* A select you can type into: one value, or several (shown as pills). Filters as you type, groups
-   options, and with `onCreate` offers "Create …" for a new value. Use it instead of Select when
+   options, and with `onCreate` offers Create "<typed text>" for a new value. Use it instead of Select when
    there are more than about 10 options, or when users add their own. */
 
 export interface ComboOption {
@@ -43,7 +43,7 @@ const groupClass = '[&_[cmdk-group-heading]]:flex [&_[cmdk-group-heading]]:h-6 [
 const itemClass = 'flex h-8 cursor-default select-none items-center gap-2 rounded-md px-2 outline-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-hover [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground';
 
 export function Combobox(props: ComboboxProps) {
-  const { options, placeholder = 'Choose…', searchPlaceholder = 'Search…', emptyText = 'No matches.', onCreate, disabled, className } = props;
+  const { options, placeholder = 'Choose', searchPlaceholder = 'Search', emptyText = 'No matches.', onCreate, disabled, className } = props;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const chosen = props.multiple ? props.value : props.value ? [props.value] : [];

@@ -184,7 +184,7 @@ export function FilterButton({ schema, view, setView }: { schema: PropDef[]; vie
                     <span className="flex-1" />
                   ) : col && isChoice(col.kind) ? (
                     <Select aria-label="Value" className="h-7 min-w-0 flex-1" value={f.value ?? ''} onChange={(e) => update(i, { value: e.target.value })}>
-                      <option value="">Choose…</option>
+                      <option value="">Choose</option>
                       {col.options.map((o) => (
                         <option key={o.name} value={o.name}>
                           {o.name}

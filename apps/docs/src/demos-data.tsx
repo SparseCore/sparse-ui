@@ -123,7 +123,7 @@ function ConfirmDemo() {
         if (await confirm({ title: 'Delete "Lease agreement"?', body: 'It goes to the trash. You can restore it from there for 30 days.', action: 'Move to trash' })) toast('Moved to the trash');
       }}
     >
-      <Trash2 /> Delete…
+      <Trash2 /> Delete
     </Button>
   );
 }
@@ -131,7 +131,7 @@ function ConfirmDemo() {
 function ActionMenuDemo() {
   const toast = useToast();
   const actions: MenuAction[] = [
-    { label: 'Rename…', icon: Pencil, run: () => toast('Rename') },
+    { label: 'Rename', icon: Pencil, run: () => toast('Rename') },
     { label: 'Duplicate', icon: Copy, run: () => toast('Duplicated') },
     { label: 'Delete', icon: Trash2, danger: true, run: () => toast('Deleted') },
   ];

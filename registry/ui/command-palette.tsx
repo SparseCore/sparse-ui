@@ -46,7 +46,7 @@ export function CommandPalette({ open, setOpen, commands, results }: { open: boo
         <Dialog.Content aria-describedby={undefined} className="fixed left-1/2 top-[14%] z-50 w-[600px] max-w-[calc(100vw-32px)] -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-popover shadow-xl">
           <Dialog.Title className="sr-only">Search</Dialog.Title>
           <Command loop shouldFilter={false}>
-            <Command.Input value={q} onValueChange={setQ} autoFocus placeholder="Search, or type a command…" className="h-11 w-full border-b border-border bg-transparent px-3 text-[14px] outline-none placeholder:text-faint" />
+            <Command.Input value={q} onValueChange={setQ} autoFocus placeholder="Search or run a command" className="h-11 w-full border-b border-border bg-transparent px-3 text-[14px] outline-none placeholder:text-faint" />
             <Command.List className="max-h-[420px] overflow-auto p-1">
               <Command.Empty className="py-6 text-center text-[13px] text-muted-foreground">No results.</Command.Empty>
               {results?.(q)}

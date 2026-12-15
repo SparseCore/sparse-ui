@@ -297,7 +297,7 @@ function OptionsEditor({ col, onChange, onRename, onRemove }: { col: PropDef; on
           value={adding}
           onChange={(e) => setAdding(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), add())}
-          placeholder="Add an option…"
+          placeholder="Add an option"
           className="h-7 min-w-0 flex-1 rounded-md border border-input bg-card px-2 outline-none placeholder:text-faint focus:border-ring"
         />
         <button type="button" aria-label="Add option" onClick={add} className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-hover hover:text-foreground">

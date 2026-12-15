@@ -99,7 +99,7 @@ export function TagEditor({
                     if (it) add(it.name);
                   } else if (e.key === 'Backspace' && !q && tags.length) void remove(tags[tags.length - 1]!);
                 }}
-                placeholder="Find or create a tag…"
+                placeholder="Find or create a tag"
                 className="mb-1 h-8 w-full rounded-md border border-input bg-card px-2 outline-none placeholder:text-faint focus:border-ring"
               />
               <div className="max-h-64 overflow-auto">

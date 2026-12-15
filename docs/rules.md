@@ -120,12 +120,13 @@ that loops.
 ## Words
 
 Plain, short, sentence case. No exclamation marks, no "Oops". Buttons name the action ("Add files", "Lock now").
-`…` on labels that open a dialog. Dates "14 Mar 2031" (`day()`), relative "3 min ago" (`relative()`).
+No `…` in labels, menu items or placeholders ("Rename", "Filter", not "Rename…"). Dates "14 Mar 2031" (`day()`), relative "3 min ago" (`relative()`).
 
 ## States
 
 - Every list or panel that can be empty renders `<Empty icon title>` with the next step.
-- Loading keeps the box size and says "Loading…".
+- Loading keeps the box size and says "Loading". A button that waits on the server keeps its label and gets
+  `loading` (spinner, `aria-busy`, disabled); never swap the label for "Saving…".
 - Errors: a toast that stays (`toast(text, 'error')`) and says what to do. Success toasts vanish.
 - A broken screen shows `<ErrorBoundary>`, never a blank window.
 

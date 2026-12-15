@@ -105,7 +105,7 @@ export function Database(props: DatabaseProps) {
           {layout === 'table' && <PropertiesButton schema={schema} view={view} setView={setView} />}
           <div className="relative">
             <Search className="pointer-events-none absolute left-2 top-1.5 size-4 text-faint" />
-            <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search…" className="h-7 w-36 pl-7" aria-label="Search rows" />
+            <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search" className="h-7 w-36 pl-7" aria-label="Search rows" />
           </div>
         </div>
         <Button variant="primary" size="sm" onClick={() => void add()}>

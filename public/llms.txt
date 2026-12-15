@@ -12,7 +12,7 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog â
 
 ## Primitives (use in every app)
 
-- button: Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px.
+- button: Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px. `loading` keeps the label, shows a spinner and disables it.
 - input: h-8 13px field on card background with a ring focus. Exports fieldClass for custom triggers.
 - field: Form field wrapper: 12px label above, 11.5px faint hint below.
 - select: Themed popover select with the API of a native <select> (value, onChange(e), <option> children). Never the OS list.
@@ -40,7 +40,7 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog â
 - tag-editor: #tag pills with Ã— to remove and an "Add tag" picker that suggests existing tags or creates a new one (normalized to lower-case-dashes).
 - icon-picker: Record icons stored as a string ("rocket:blue"): a popover with 9 hues and 46 Lucide icons, and NamedIcon to draw one.
 - virtual-rows: Renders only the rows near the view for lists over 150 rows, with spacers, so sticky headers and frozen rows keep working.
-- combobox: A select you type into: one value or several (as pills), groups, details, keywords, and "Create â€¦" with onCreate. Use it instead of Select past about 10 options.
+- combobox: A select you type into: one value or several (as pills), groups, details, keywords, and Create "<typed text>" with onCreate. Use it instead of Select past about 10 options.
 - context-menu: Right-click menu with the parts and look of Menu (icons, shortcuts, check items, labels, submenus, danger). For a plain action list shown both as â‹¯ and right-click, use action-menu.
 - sortable-list: A list reordered by dragging a grip, or with ArrowUp/ArrowDown on the focused grip. A signal line shows the landing slot. Native drag and drop, no library.
 - drop-zone: DropZone: a dashed area for files that also opens the picker on click or Enter. FileDrop: wraps any area and shows an overlay only while files are dragged over it. Both check accept and maxSize.

@@ -284,7 +284,7 @@ function OptionPicker({ def, value, onChange, onOptions, className }: { def: Pro
                 else if (first) pick(first.name);
               }
             }}
-            placeholder={def.kind === 'status' ? 'Find a status…' : 'Find or create an option…'}
+            placeholder={def.kind === 'status' ? 'Find a status' : 'Find or create an option'}
             className="mb-1 h-8 w-full rounded-md border border-input bg-card px-2 outline-none placeholder:text-faint focus:border-ring"
           />
           <div className="max-h-64 overflow-auto">

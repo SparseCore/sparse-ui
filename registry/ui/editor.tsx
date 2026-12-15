@@ -485,7 +485,7 @@ const SLASH: SlashItem[] = [
   { label: 'Due date', detail: '@today', glyph: '@', insert: '' },
   { label: 'Link to page', detail: '[[', glyph: '↗', insert: '[[', then: 'link' },
   { label: 'New page', detail: 'page', glyph: '+', then: 'new-page' },
-  { label: 'Attach file…', detail: 'file', glyph: '⎘', then: 'attach' },
+  { label: 'Attach file', detail: 'file', glyph: '⎘', then: 'attach' },
 ];
 
 function slashSource(getCtx: () => Ctx) {
