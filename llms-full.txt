@@ -40,6 +40,8 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog �
 - tag-editor: #tag pills with × to remove and an "Add tag" picker that suggests existing tags or creates a new one (normalized to lower-case-dashes).
 - icon-picker: Record icons stored as a string ("rocket:blue"): a popover with 9 hues and 46 Lucide icons, and NamedIcon to draw one.
 - virtual-rows: Renders only the rows near the view for lists over 150 rows, with spacers, so sticky headers and frozen rows keep working.
+- combobox: A select you type into: one value or several (as pills), groups, details, keywords, and "Create …" with onCreate. Use it instead of Select past about 10 options.
+- context-menu: Right-click menu with the parts and look of Menu (icons, shortcuts, check items, labels, submenus, danger). For a plain action list shown both as ⋯ and right-click, use action-menu.
 
 ## Patterns (only when the app needs that structure)
 
@@ -715,4 +717,41 @@ const ref = useRef<EditorHandle>(null);
 
 // Syntax: Markdown + GFM tables/tasks, `{% callout type="tip" %}…{% /callout %}`,
 // `{% grid %}{% column %}…{% /column %}{% /grid %}`, ```svg / ```html previews, ![alt|300](src).
+```
+
+## Combobox (`combobox`)
+
+A select you type into: one value or several (as pills), groups, details, keywords, and "Create …" with onCreate. Use it instead of Select past about 10 options.
+
+```tsx
+import { Combobox, type ComboOption } from '@/components/ui/combobox';
+
+const people: ComboOption[] = [{ value: 'u1', label: 'Mara Quist', detail: 'Design', group: 'Team' }, …];
+
+// One value (null when cleared; picking the chosen option again clears it).
+<Combobox options={people} value={owner} onChange={setOwner} placeholder="Owner" />
+
+// Several values, shown as pills. Backspace in the search removes the last one.
+<Combobox multiple options={tags} value={chosen} onChange={setChosen}
+  onCreate={async (q) => { const t = await api.addTag(q); return { value: t.id, label: t.name }; }} />
+```
+
+## ContextMenu (`context-menu`)
+
+Right-click menu with the parts and look of Menu (icons, shortcuts, check items, labels, submenus, danger). For a plain action list shown both as ⋯ and right-click, use action-menu.
+
+```tsx
+import { ContextMenu, ContextMenuItem, ContextMenuSeparator, ContextMenuSub, ContextMenuCheckItem } from '@/components/ui/context-menu';
+
+<ContextMenu content={<>
+  <ContextMenuItem icon={<Pencil />} shortcut="F2" onSelect={rename}>Rename…</ContextMenuItem>
+  <ContextMenuSub icon={<FolderInput />} label="Move to">…</ContextMenuSub>
+  <ContextMenuCheckItem checked={pinned} onCheckedChange={setPinned}>Pinned</ContextMenuCheckItem>
+  <ContextMenuSeparator />
+  <ContextMenuItem icon={<Trash2 />} danger onSelect={() => confirmDelete(file)}>Delete</ContextMenuItem>
+</>}>
+  <div className="flex h-8 items-center …">{file.name}</div>
+</ContextMenu>
+
+// Right-click is invisible: offer the same actions in a visible ⋯ Menu too.
 ```

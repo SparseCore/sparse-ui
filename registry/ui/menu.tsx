@@ -11,8 +11,9 @@ import { cn } from '@/lib/utils';
      <MenuItem icon={<Trash2 />} danger onSelect={remove}>Delete</MenuItem>
    </Menu> */
 
-const content = 'z-50 min-w-48 rounded-lg border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95';
-const item =
+/** Shared with context-menu.tsx, so both menus look the same. */
+export const menuContentClass = 'z-50 min-w-48 rounded-lg border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95';
+export const menuItemClass =
   'flex h-8 cursor-default select-none items-center gap-2 rounded-md px-2 outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-hover [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground';
 
 export function Menu({ trigger, children, align = 'start', side = 'bottom', className }: { trigger: ReactNode; children: ReactNode; align?: 'start' | 'center' | 'end'; side?: 'top' | 'bottom' | 'left' | 'right'; className?: string }) {
@@ -20,7 +21,7 @@ export function Menu({ trigger, children, align = 'start', side = 'bottom', clas
     <M.Root>
       <M.Trigger asChild>{trigger}</M.Trigger>
       <M.Portal>
-        <M.Content align={align} side={side} sideOffset={4} collisionPadding={8} className={cn(content, className)}>
+        <M.Content align={align} side={side} sideOffset={4} collisionPadding={8} className={cn(menuContentClass, className)}>
           {children}
         </M.Content>
       </M.Portal>
@@ -30,7 +31,7 @@ export function Menu({ trigger, children, align = 'start', side = 'bottom', clas
 
 export function MenuItem({ icon, shortcut, danger, className, children, ...props }: ComponentProps<typeof M.Item> & { icon?: ReactNode; shortcut?: ReactNode; danger?: boolean }) {
   return (
-    <M.Item className={cn(item, danger && 'text-red data-[highlighted]:bg-red-soft [&_svg]:text-red', className)} {...props}>
+    <M.Item className={cn(menuItemClass, danger && 'text-red data-[highlighted]:bg-red-soft [&_svg]:text-red', className)} {...props}>
       {icon}
       <span className="min-w-0 flex-1 truncate">{children}</span>
       {shortcut && <span className="text-[11.5px] text-faint">{shortcut}</span>}
@@ -38,9 +39,10 @@ export function MenuItem({ icon, shortcut, danger, className, children, ...props
   );
 }
 
-export function MenuCheckItem({ checked, onCheckedChange, children }: { checked: boolean; onCheckedChange(v: boolean): void; children: ReactNode }) {
+export function MenuCheckItem({ icon, checked, onCheckedChange, children }: { icon?: ReactNode; checked: boolean; onCheckedChange(v: boolean): void; children: ReactNode }) {
   return (
-    <M.CheckboxItem checked={checked} onCheckedChange={onCheckedChange} onSelect={(e) => e.preventDefault()} className={cn(item, 'pr-7 relative')}>
+    <M.CheckboxItem checked={checked} onCheckedChange={onCheckedChange} onSelect={(e) => e.preventDefault()} className={cn(menuItemClass, 'pr-7 relative')}>
+      {icon}
       <span className="min-w-0 flex-1 truncate">{children}</span>
       <M.ItemIndicator className="absolute right-2 flex items-center">
         <Check className="size-3.5 !text-signal" />
@@ -60,13 +62,13 @@ export function MenuSeparator() {
 export function MenuSub({ icon, label, children }: { icon?: ReactNode; label: ReactNode; children: ReactNode }) {
   return (
     <M.Sub>
-      <M.SubTrigger className={cn(item, 'data-[state=open]:bg-hover')}>
+      <M.SubTrigger className={cn(menuItemClass, 'data-[state=open]:bg-hover')}>
         {icon}
         <span className="min-w-0 flex-1 truncate">{label}</span>
         <ChevronRight className="!size-3.5" />
       </M.SubTrigger>
       <M.Portal>
-        <M.SubContent sideOffset={4} collisionPadding={8} className={content}>
+        <M.SubContent sideOffset={4} collisionPadding={8} className={menuContentClass}>
           {children}
         </M.SubContent>
       </M.Portal>

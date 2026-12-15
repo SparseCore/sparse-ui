@@ -40,6 +40,8 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog �
 - tag-editor: #tag pills with × to remove and an "Add tag" picker that suggests existing tags or creates a new one (normalized to lower-case-dashes).
 - icon-picker: Record icons stored as a string ("rocket:blue"): a popover with 9 hues and 46 Lucide icons, and NamedIcon to draw one.
 - virtual-rows: Renders only the rows near the view for lists over 150 rows, with spacers, so sticky headers and frozen rows keep working.
+- combobox: A select you type into: one value or several (as pills), groups, details, keywords, and "Create …" with onCreate. Use it instead of Select past about 10 options.
+- context-menu: Right-click menu with the parts and look of Menu (icons, shortcuts, check items, labels, submenus, danger). For a plain action list shown both as ⋯ and right-click, use action-menu.
 
 ## Patterns (only when the app needs that structure)
 

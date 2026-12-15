@@ -854,6 +854,51 @@
         }
       ],
       "docs": "import { Editor, type EditorHandle } from '@/components/ui/editor';\nimport { MarkdownView } from '@/components/ui/markdown-view';\n\nconst ref = useRef<EditorHandle>(null);\n<Editor\n  ref={ref}\n  value={page.body}                       // the text at mount; later outside changes: ref.current.setValue(text)\n  onChange={(text) => save(page.id, text)}\n  placeholder=\"Type / for blocks\"\n  searchPages={(q) => api.search(q)}       // optional: [[ picker → [{ id, title, detail? }]\n  onOpenLink={(kind, id) => open(id)}      // 'page' | 'file' | 'title'\n  onFiles={async (files) => `![${files[0].name}](asset:${await upload(files[0])})`}\n  assetUrl={(id) => `/files/${id}`}\n/>\n\n<MarkdownView source={comment.body} onOpenLink={(kind, id) => open(id)} />\n\n// Syntax: Markdown + GFM tables/tasks, `{% callout type=\"tip\" %}…{% /callout %}`,\n// `{% grid %}{% column %}…{% /column %}{% /grid %}`, ```svg / ```html previews, ![alt|300](src)."
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Combobox",
+      "description": "A select you type into: one value or several (as pills), groups, details, keywords, and \"Create …\" with onCreate. Use it instead of Select past about 10 options.",
+      "dependencies": [
+        "cmdk",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Combobox, type ComboOption } from '@/components/ui/combobox';\n\nconst people: ComboOption[] = [{ value: 'u1', label: 'Mara Quist', detail: 'Design', group: 'Team' }, …];\n\n// One value (null when cleared; picking the chosen option again clears it).\n<Combobox options={people} value={owner} onChange={setOwner} placeholder=\"Owner\" />\n\n// Several values, shown as pills. Backspace in the search removes the last one.\n<Combobox multiple options={tags} value={chosen} onChange={setChosen}\n  onCreate={async (q) => { const t = await api.addTag(q); return { value: t.id, label: t.name }; }} />"
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "ContextMenu",
+      "description": "Right-click menu with the parts and look of Menu (icons, shortcuts, check items, labels, submenus, danger). For a plain action list shown both as ⋯ and right-click, use action-menu.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "menu",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { ContextMenu, ContextMenuItem, ContextMenuSeparator, ContextMenuSub, ContextMenuCheckItem } from '@/components/ui/context-menu';\n\n<ContextMenu content={<>\n  <ContextMenuItem icon={<Pencil />} shortcut=\"F2\" onSelect={rename}>Rename…</ContextMenuItem>\n  <ContextMenuSub icon={<FolderInput />} label=\"Move to\">…</ContextMenuSub>\n  <ContextMenuCheckItem checked={pinned} onCheckedChange={setPinned}>Pinned</ContextMenuCheckItem>\n  <ContextMenuSeparator />\n  <ContextMenuItem icon={<Trash2 />} danger onSelect={() => confirmDelete(file)}>Delete</ContextMenuItem>\n</>}>\n  <div className=\"flex h-8 items-center …\">{file.name}</div>\n</ContextMenu>\n\n// Right-click is invisible: offer the same actions in a visible ⋯ Menu too."
     }
   ]
 }
