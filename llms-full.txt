@@ -42,6 +42,8 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog â
 - virtual-rows: Renders only the rows near the view for lists over 150 rows, with spacers, so sticky headers and frozen rows keep working.
 - combobox: A select you type into: one value or several (as pills), groups, details, keywords, and "Create â€¦" with onCreate. Use it instead of Select past about 10 options.
 - context-menu: Right-click menu with the parts and look of Menu (icons, shortcuts, check items, labels, submenus, danger). For a plain action list shown both as â‹¯ and right-click, use action-menu.
+- sortable-list: A list reordered by dragging a grip, or with ArrowUp/ArrowDown on the focused grip. A signal line shows the landing slot. Native drag and drop, no library.
+- drop-zone: DropZone: a dashed area for files that also opens the picker on click or Enter. FileDrop: wraps any area and shows an overlay only while files are dragged over it. Both check accept and maxSize.
 
 ## Patterns (only when the app needs that structure)
 
@@ -55,6 +57,7 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog â
 - month-calendar: PATTERN: a month grid (Monday first) with items on their dates. Drag an item to another day, + adds one, "+N more" folds busy days.
 - database: PATTERN: a Notion-like database. Typed columns (text, number, select, multi-select, status, date, checkbox, person, URL); table, board, list and calendar layouts; inline editing, search, filters, sort, hidden columns, totals, resize, freeze, selection and paging.
 - editor: PATTERN: a Markdown editor on CodeMirror 6 with live preview (marks hide away from the cursor), Markdoc callouts and columns, coloured code with copy, SVG/HTML previews, resizable images, a / block menu, [[page links]], a format bar and shortcuts. MarkdownView renders the same Markdown read-only.
+- tree: PATTERN: a sidebar tree (pages, folders, files) with expand, select, hover actions, and drag a row before, inside or after another. Cycles are refused. You own the data; onMove reports (id, parentId, index).
 
 ---
 
@@ -754,4 +757,57 @@ import { ContextMenu, ContextMenuItem, ContextMenuSeparator, ContextMenuSub, Con
 </ContextMenu>
 
 // Right-click is invisible: offer the same actions in a visible â‹¯ Menu too.
+```
+
+## SortableList (`sortable-list`)
+
+A list reordered by dragging a grip, or with ArrowUp/ArrowDown on the focused grip. A signal line shows the landing slot. Native drag and drop, no library.
+
+```tsx
+import { SortableList, moveItem } from '@/components/ui/sortable-list';
+
+<SortableList
+  items={steps}
+  getId={(s) => s.id}
+  onReorder={(next, { id, to }) => { setSteps(next); api.reorder(id, to); }}
+  handleLabel={(s) => `Move ${s.title}`}
+  renderItem={(s) => <div className="flex h-8 items-center">{s.title}</div>}
+/>
+
+// moveItem(list, from, to) returns a reordered copy.
+```
+
+## Tree (`tree`)
+
+PATTERN: a sidebar tree (pages, folders, files) with expand, select, hover actions, and drag a row before, inside or after another. Cycles are refused. You own the data; onMove reports (id, parentId, index).
+
+```tsx
+import { Tree, moveNode, type TreeNode } from '@/components/ui/tree';
+import { ActionContextMenu, ActionDropdown } from '@/components/ui/action-menu';
+
+// nodes: flat and in sibling order. canHaveChildren: false for leaves.
+<Tree
+  nodes={nodes}
+  selectedId={current}
+  onSelect={(n) => open(n.id)}
+  onMove={(id, parentId, index) => setNodes((all) => moveNode(all, id, parentId, index))}
+  actions={(n) => <ActionDropdown actions={actionsFor(n)} label={`More for ${n.title}`}><MoreHorizontal /></ActionDropdown>}
+  wrapRow={(n, row) => <ActionContextMenu actions={actionsFor(n)}>{row}</ActionContextMenu>}
+/>
+```
+
+## DropZone / FileDrop (`drop-zone`)
+
+DropZone: a dashed area for files that also opens the picker on click or Enter. FileDrop: wraps any area and shows an overlay only while files are dragged over it. Both check accept and maxSize.
+
+```tsx
+import { DropZone, FileDrop, MB } from '@/components/ui/drop-zone';
+
+<DropZone accept="image/*,.pdf" maxSize={10 * MB} multiple onFiles={upload}
+  onReject={(r) => toast(r.map((x) => x.reason).join(' '), 'error')} />
+
+// Drop files anywhere on a page; nothing shows until a drag with files enters it.
+<FileDrop multiple onFiles={attach} label="Drop to attach">
+  <PageBody />
+</FileDrop>
 ```

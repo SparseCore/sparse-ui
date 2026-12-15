@@ -985,6 +985,72 @@
       "categories": [
         "primitive"
       ]
+    },
+    {
+      "name": "sortable-list",
+      "type": "registry:ui",
+      "title": "SortableList",
+      "description": "A list reordered by dragging a grip, or with ArrowUp/ArrowDown on the focused grip. A signal line shows the landing slot. Native drag and drop, no library.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/sortable-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { SortableList, moveItem } from '@/components/ui/sortable-list';\n\n<SortableList\n  items={steps}\n  getId={(s) => s.id}\n  onReorder={(next, { id, to }) => { setSteps(next); api.reorder(id, to); }}\n  handleLabel={(s) => `Move ${s.title}`}\n  renderItem={(s) => <div className=\"flex h-8 items-center\">{s.title}</div>}\n/>\n\n// moveItem(list, from, to) returns a reordered copy.",
+      "categories": [
+        "primitive"
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "description": "PATTERN: a sidebar tree (pages, folders, files) with expand, select, hover actions, and drag a row before, inside or after another. Cycles are refused. You own the data; onMove reports (id, parentId, index).",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tree.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Tree, moveNode, type TreeNode } from '@/components/ui/tree';\nimport { ActionContextMenu, ActionDropdown } from '@/components/ui/action-menu';\n\n// nodes: flat and in sibling order. canHaveChildren: false for leaves.\n<Tree\n  nodes={nodes}\n  selectedId={current}\n  onSelect={(n) => open(n.id)}\n  onMove={(id, parentId, index) => setNodes((all) => moveNode(all, id, parentId, index))}\n  actions={(n) => <ActionDropdown actions={actionsFor(n)} label={`More for ${n.title}`}><MoreHorizontal /></ActionDropdown>}\n  wrapRow={(n, row) => <ActionContextMenu actions={actionsFor(n)}>{row}</ActionContextMenu>}\n/>",
+      "categories": [
+        "pattern"
+      ]
+    },
+    {
+      "name": "drop-zone",
+      "type": "registry:ui",
+      "title": "DropZone / FileDrop",
+      "description": "DropZone: a dashed area for files that also opens the picker on click or Enter. FileDrop: wraps any area and shows an overlay only while files are dragged over it. Both check accept and maxSize.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/drop-zone.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { DropZone, FileDrop, MB } from '@/components/ui/drop-zone';\n\n<DropZone accept=\"image/*,.pdf\" maxSize={10 * MB} multiple onFiles={upload}\n  onReject={(r) => toast(r.map((x) => x.reason).join(' '), 'error')} />\n\n// Drop files anywhere on a page; nothing shows until a drag with files enters it.\n<FileDrop multiple onFiles={attach} label=\"Drop to attach\">\n  <PageBody />\n</FileDrop>",
+      "categories": [
+        "primitive"
+      ]
     }
   ]
 }
