@@ -23,11 +23,11 @@ export function Dialog({
   return (
     <D.Root open={open} onOpenChange={onOpenChange}>
       <D.Portal>
-        <D.Overlay className="fixed inset-0 z-40 bg-black/35 animate-in fade-in" />
+        <D.Overlay className="fixed inset-0 z-40 bg-black/35 animate-in fade-in data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:duration-100" />
         <D.Content
           aria-describedby={undefined}
           style={{ width }}
-          className="fixed left-1/2 top-[12%] z-50 max-h-[80vh] max-w-[calc(100vw-32px)] -translate-x-1/2 overflow-auto rounded-xl border border-border bg-popover p-4 shadow-xl animate-in fade-in zoom-in-95"
+          className="fixed left-1/2 top-[12%] z-50 max-h-[80vh] max-w-[calc(100vw-32px)] -translate-x-1/2 overflow-auto rounded-xl border border-border bg-popover p-4 shadow-xl animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100"
         >
           <div className="mb-3 flex items-start gap-2">
             <div className="min-w-0 flex-1">

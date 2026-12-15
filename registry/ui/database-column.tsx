@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils';
 
 const KINDS: PropKind[] = ['text', 'number', 'select', 'multi_select', 'status', 'date', 'checkbox', 'person', 'url'];
 const item = 'flex h-8 cursor-default select-none items-center gap-2 rounded-md px-2 outline-none data-[highlighted]:bg-hover data-[disabled]:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground';
-const panel = 'z-50 rounded-lg border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95';
+const panel = 'z-50 rounded-lg border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100';
 
 export const newColumnId = () => `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
 

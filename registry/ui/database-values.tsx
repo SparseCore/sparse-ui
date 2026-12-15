@@ -271,7 +271,7 @@ function OptionPicker({ def, value, onChange, onOptions, className }: { def: Pro
         {chosen.length ? <PropValueView def={def} value={multi ? chosen : chosen[0]} /> : <span className="text-faint">Empty</span>}
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align="start" sideOffset={4} collisionPadding={8} className="z-50 w-60 rounded-lg border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95">
+        <Popover.Content align="start" sideOffset={4} collisionPadding={8} className="z-50 w-60 rounded-lg border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
           <input
             autoFocus
             value={q}

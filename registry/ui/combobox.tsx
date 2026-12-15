@@ -109,7 +109,7 @@ export function Combobox(props: ComboboxProps) {
         <ChevronsUpDown className="size-3.5 shrink-0 text-muted-foreground" />
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align="start" sideOffset={4} collisionPadding={8} className="z-50 w-[max(var(--radix-popover-trigger-width),240px)] rounded-lg border border-border bg-popover text-[13px] shadow-lg animate-in fade-in zoom-in-95">
+        <Popover.Content align="start" sideOffset={4} collisionPadding={8} className="z-50 w-[max(var(--radix-popover-trigger-width),240px)] rounded-lg border border-border bg-popover text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
           <Command loop>
             <Command.Input
               value={query}

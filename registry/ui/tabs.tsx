@@ -28,7 +28,7 @@ export function Tabs({ value, onValueChange, items, variant = 'line', className,
             value={t.value}
             disabled={t.disabled}
             className={cn(
-              'inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] text-muted-foreground outline-none transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5 [&_svg]:shrink-0',
+              'inline-flex items-center gap-1.5 whitespace-nowrap rounded-[5px] text-[13px] text-muted-foreground outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/40 hover:text-foreground disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5 [&_svg]:shrink-0',
               seg
                 ? 'h-7 rounded-[5px] px-2.5 data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-xs'
                 : '-mb-px border-b-2 border-transparent px-0.5 data-[state=active]:border-foreground data-[state=active]:font-medium data-[state=active]:text-foreground',

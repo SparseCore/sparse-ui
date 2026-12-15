@@ -34,7 +34,7 @@ export function DatePicker({ value, onChange, children, align = 'start' }: { val
     >
       <Popover.Trigger asChild>{children}</Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align={align} sideOffset={4} collisionPadding={8} className="z-50 rounded-lg border border-border bg-popover shadow-lg animate-in fade-in zoom-in-95" aria-label="Choose a date">
+        <Popover.Content align={align} sideOffset={4} collisionPadding={8} className="z-50 rounded-lg border border-border bg-popover shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100" aria-label="Choose a date">
           <Calendar mode="single" selected={selected} month={month} onMonthChange={setMonth} onSelect={(d) => d && pick(toIso(d))} autoFocus />
           <div className="flex items-center gap-1 border-t border-border p-1.5">
             <Button variant="ghost" size="sm" onClick={() => pick(toIso(new Date()))}>

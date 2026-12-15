@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils';
    </Menu> */
 
 /** Shared with context-menu.tsx, so both menus look the same. */
-export const menuContentClass = 'z-50 min-w-48 rounded-lg border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95';
+export const menuContentClass = 'z-50 min-w-48 rounded-lg border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100';
 export const menuItemClass =
   'flex h-8 cursor-default select-none items-center gap-2 rounded-md px-2 outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-hover [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground';
 

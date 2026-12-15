@@ -84,7 +84,7 @@ export function TagEditor({
             <Plus className="size-3.5" /> {tags.length ? 'Tag' : 'Add tag'}
           </Popover.Trigger>
           <Popover.Portal>
-            <Popover.Content align="start" sideOffset={4} collisionPadding={8} className="z-50 w-64 rounded-lg border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95">
+            <Popover.Content align="start" sideOffset={4} collisionPadding={8} className="z-50 w-64 rounded-lg border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
               <input
                 autoFocus
                 aria-label="Tag name"

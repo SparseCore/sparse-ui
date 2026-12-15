@@ -8,7 +8,7 @@ export function Tip({ label, children, side = 'bottom' }: { label: ReactNode; ch
     <T.Root delayDuration={350}>
       <T.Trigger asChild>{children}</T.Trigger>
       <T.Portal>
-        <T.Content side={side} sideOffset={6} className="z-50 max-w-xs rounded-md bg-primary px-2 py-1 text-[12px] text-primary-foreground shadow-md animate-in fade-in">
+        <T.Content side={side} sideOffset={6} className="z-50 max-w-xs rounded-md bg-primary px-2 py-1 text-[12px] text-primary-foreground shadow-md animate-in fade-in data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:duration-100">
           {label}
         </T.Content>
       </T.Portal>

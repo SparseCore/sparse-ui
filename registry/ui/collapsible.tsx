@@ -21,7 +21,7 @@ export function Collapsible({ title, count, actions, defaultOpen = true, open: o
         </C.Trigger>
         {actions && <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 has-[:focus-visible]:opacity-100">{actions}</div>}
       </div>
-      <C.Content className="overflow-hidden pl-5 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=open]:animate-in data-[state=open]:fade-in">{children}</C.Content>
+      <C.Content className="overflow-hidden pl-5 data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">{children}</C.Content>
     </C.Root>
   );
 }

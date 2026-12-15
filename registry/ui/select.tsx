@@ -41,7 +41,7 @@ export function Select({ value, onChange, children, className, disabled, id, 'ar
         </S.Icon>
       </S.Trigger>
       <S.Portal>
-        <S.Content position="popper" sideOffset={4} className="z-[60] max-h-[min(var(--radix-select-content-available-height),320px)] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-lg border border-border bg-popover text-[13px] shadow-lg animate-in fade-in zoom-in-95">
+        <S.Content position="popper" sideOffset={4} className="z-[60] max-h-[min(var(--radix-select-content-available-height),320px)] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-lg border border-border bg-popover text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
           <S.Viewport className="p-1">
             {opts.map((o) => (
               <S.Item

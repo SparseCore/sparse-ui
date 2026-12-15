@@ -10,20 +10,20 @@ import { cn } from '@/lib/utils';
    <Sheet open={open} onOpenChange={setOpen} title="Settings" side="right" footer={<Button variant="primary">Save</Button>}>…</Sheet> */
 
 const SIDE = {
-  right: 'inset-y-0 right-0 h-full border-l data-[state=open]:slide-in-from-right',
-  left: 'inset-y-0 left-0 h-full border-r data-[state=open]:slide-in-from-left',
-  bottom: 'inset-x-0 bottom-0 max-h-[85vh] w-full rounded-t-xl border-t data-[state=open]:slide-in-from-bottom',
+  right: 'inset-y-0 right-0 h-full border-l data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right',
+  left: 'inset-y-0 left-0 h-full border-r data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left',
+  bottom: 'inset-x-0 bottom-0 max-h-[85vh] w-full rounded-t-xl border-t data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom',
 };
 
 export function Sheet({ open, onOpenChange, title, description, children, footer, side = 'right', width = 400 }: { open: boolean; onOpenChange(v: boolean): void; title: string; description?: ReactNode; children: ReactNode; /** Right-aligned actions pinned to the bottom. */ footer?: ReactNode; side?: keyof typeof SIDE; /** px, for left/right. */ width?: number }) {
   return (
     <D.Root open={open} onOpenChange={onOpenChange}>
       <D.Portal>
-        <D.Overlay className="fixed inset-0 z-40 bg-black/35 animate-in fade-in" />
+        <D.Overlay className="fixed inset-0 z-40 bg-black/35 animate-in fade-in data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:duration-100" />
         <D.Content
           aria-describedby={undefined}
           style={side === 'bottom' ? undefined : { width, maxWidth: 'calc(100vw - 32px)' }}
-          className={cn('fixed z-50 flex flex-col border-border bg-popover shadow-xl animate-in duration-200', SIDE[side])}
+          className={cn('fixed z-50 flex flex-col border-border bg-popover shadow-xl animate-in duration-200 data-[state=closed]:animate-out data-[state=closed]:duration-150', SIDE[side])}
         >
           <div className="flex items-start gap-2 border-b border-border px-4 py-3">
             <div className="min-w-0 flex-1">
