@@ -1,0 +1,913 @@
+/* Markdown editor (CodeMirror live preview, .md-editor) and the Markdoc read view (.md-prose).
+   Optional overrides: --editor-size, and --pg-h1..h4, --pg-bold, --pg-italic, --pg-strike, --pg-link,
+   --pg-quote, --pg-quote-bar, --pg-code, --pg-code-bg, --pg-hl for text colours.
+   Colours come from the app tokens, so light and dark both work. */
+
+.md-editor .cm-editor {
+  font-size: var(--editor-size, 15px);
+  background: transparent;
+}
+.md-editor .cm-editor.cm-focused {
+  outline: none;
+}
+.md-editor .cm-scroller {
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  overflow: visible;
+}
+.md-editor .cm-content {
+  padding: 4px 0 12vh;
+  caret-color: var(--signal);
+}
+.md-editor .cm-line {
+  padding: 1px 2px;
+}
+.md-editor .cm-activeLine {
+  background: transparent;
+}
+.md-editor .cm-placeholder {
+  color: var(--faint);
+}
+.md-editor .cm-selectionBackground,
+.md-editor .cm-focused .cm-selectionBackground {
+  background: var(--signal-soft) !important;
+}
+.md-editor .cm-cursor {
+  border-left-color: var(--signal) !important;
+  border-left-width: 2px !important;
+}
+
+/* Headings: Space Mono, like Runbook. */
+.md-editor .pg-h1 {
+  color: var(--pg-h1, inherit);
+  font-family: var(--font-heading);
+  font-size: 1.75em;
+  font-weight: 700;
+  line-height: 1.3;
+  padding-top: 0.8em !important;
+}
+.md-editor .pg-h2 {
+  color: var(--pg-h2, inherit);
+  font-family: var(--font-heading);
+  font-size: 1.35em;
+  font-weight: 700;
+  line-height: 1.35;
+  padding-top: 0.7em !important;
+}
+.md-editor .pg-h3 {
+  color: var(--pg-h3, inherit);
+  font-family: var(--font-heading);
+  font-size: 1.1em;
+  font-weight: 700;
+  padding-top: 0.5em !important;
+}
+.md-editor .pg-quote {
+  color: var(--pg-quote, inherit);
+  border-left: 3px solid var(--pg-quote-bar, var(--foreground));
+  padding-left: 14px !important;
+}
+.md-editor .pg-h4,
+.md-editor .pg-h5,
+.md-editor .pg-h6 {
+  color: var(--pg-h4, inherit);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  padding-top: 0.4em !important;
+}
+.md-editor .pg-h4 {
+  font-size: 1em;
+}
+.md-editor .pg-h5 {
+  font-size: 0.92em;
+}
+.md-editor .pg-h6 {
+  font-size: 0.86em;
+  color: var(--pg-h4, var(--muted-foreground));
+}
+
+/* Fenced code: one box, a header row in place of the opening fence while the cursor is away. */
+.md-editor .pg-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  background: var(--code);
+  padding: 0 14px !important;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+.md-editor .pg-code-top {
+  border-top: 1px solid var(--border);
+  border-radius: 6px 6px 0 0;
+  margin-top: 4px;
+  padding-top: 4px !important;
+}
+.md-editor .pg-code-bottom {
+  border-bottom: 1px solid var(--border);
+  border-radius: 0 0 6px 6px;
+  margin-bottom: 4px;
+  padding-bottom: 4px !important;
+}
+.md-editor .pg-code-top.pg-code-bottom {
+  border-radius: 6px;
+}
+.md-editor .pg-code-edge {
+  color: var(--faint);
+}
+.md-editor .pg-code-headline {
+  padding: 0 !important;
+}
+.md-editor .pg-code-shut {
+  font-size: 0;
+  line-height: 0;
+  padding-bottom: 6px !important;
+}
+.pg-code-head {
+  /* Inline: a block-level box inside a CodeMirror line adds empty line boxes around it. */
+  display: inline-flex;
+  width: 100%;
+  box-sizing: border-box;
+  vertical-align: top;
+  align-items: center;
+  height: 30px;
+  padding: 0 6px 0 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 6px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+  user-select: none;
+  cursor: text;
+}
+.pg-code-lang {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.pg-code-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  min-width: 22px;
+  justify-content: center;
+  padding: 0 5px;
+  border-radius: 4px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.pg-code-copy:hover {
+  background: var(--hover);
+  color: var(--foreground);
+}
+.pg-code-copy[data-done='true'] {
+  color: var(--green);
+}
+.pg-code-copy[data-done='false'] {
+  color: var(--red);
+}
+.pg-code-copy svg {
+  width: 14px;
+  height: 14px;
+}
+.md-editor .pg-icode {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: var(--pg-code, var(--red));
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: var(--pg-code-bg, var(--code));
+}
+.md-editor .pg-code .pg-icode {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+.md-editor.is-locked .cm-placeholder {
+  display: none;
+}
+.md-editor.is-locked .pg-check {
+  cursor: default;
+}
+.md-editor.is-locked .pg-callout,
+.md-editor.is-locked .pg-code-head {
+  cursor: default;
+}
+
+/* Code inside a rendered block (a callout). */
+.pg-pre {
+  margin: 6px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--code);
+  overflow: hidden;
+}
+.pg-pre pre {
+  margin: 0;
+  padding: 6px 14px 10px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+:is(.pg-callout, .pg-grid-col) .pg-code-head {
+  margin-bottom: 0;
+}
+:is(.pg-callout, .pg-grid-col) ul {
+  list-style: disc;
+  padding-left: 1.3em;
+}
+:is(.pg-callout, .pg-grid-col) ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+}
+:is(.pg-callout, .pg-grid-col) blockquote {
+  color: var(--pg-quote, inherit);
+  border-left: 3px solid var(--pg-quote-bar, currentColor);
+  padding-left: 0.8em;
+}
+:is(.pg-callout, .pg-grid-col) h1,
+:is(.pg-callout, .pg-grid-col) h2,
+:is(.pg-callout, .pg-grid-col) h3,
+:is(.pg-callout, .pg-grid-col) h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+:is(.pg-callout, .pg-grid-col) h1 { color: var(--pg-h1, inherit); }
+:is(.pg-callout, .pg-grid-col) h2 { color: var(--pg-h2, inherit); }
+:is(.pg-callout, .pg-grid-col) h3 { color: var(--pg-h3, inherit); }
+:is(.pg-callout, .pg-grid-col) h4 { color: var(--pg-h4, inherit); }
+:is(.pg-callout, .pg-grid-col) strong { color: var(--pg-bold, inherit); }
+:is(.pg-callout, .pg-grid-col) em { color: var(--pg-italic, inherit); }
+:is(.pg-callout, .pg-grid-col) :is(s, del) { color: var(--pg-strike, inherit); }
+:is(.pg-callout, .pg-grid-col) a {
+  color: var(--pg-link, var(--signal));
+  text-decoration: underline;
+}
+:is(.pg-callout, .pg-grid-col) pre code {
+  padding: 0;
+  background: none;
+}
+.md-editor .pg-task-done {
+  color: var(--faint);
+  text-decoration: line-through;
+}
+
+/* Widgets drawn in place of Markdown marks. */
+.pg-bullet {
+  display: inline-block;
+  width: 1.1em;
+  color: var(--foreground);
+  font-weight: 700;
+}
+.pg-check {
+  display: inline-flex;
+  width: 15px;
+  height: 15px;
+  margin: 0 7px 0 1px;
+  vertical-align: -2px;
+  border: 1.5px solid var(--muted-foreground);
+  border-radius: 3px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+.pg-check[data-done='true'] {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+.pg-check[data-done='true']::after {
+  content: '';
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.pg-hr {
+  display: inline-block;
+  width: 100%;
+  height: 1px;
+  vertical-align: middle;
+  background: var(--border);
+}
+
+/* [[file:..]] and [[page:..]] chips (editor and read view). */
+.pg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 0 6px 0 4px;
+  border-radius: 4px;
+  background: var(--hover);
+  color: var(--foreground);
+  font-size: 0.93em;
+  line-height: 1.55;
+  cursor: pointer;
+  text-decoration: none;
+  vertical-align: baseline;
+  border-bottom: 1px solid color-mix(in oklch, var(--signal) 45%, transparent);
+}
+.pg-chip:hover {
+  background: var(--signal-soft);
+}
+.pg-chip svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+}
+.pg-chip[data-kind='page'] {
+  border-bottom-color: color-mix(in oklch, var(--blue) 45%, transparent);
+}
+.pg-chip[data-missing='true'] {
+  color: var(--faint);
+  text-decoration: line-through;
+}
+
+/* The [[ link picker and the / menu (CodeMirror autocomplete), Notion style. */
+.md-editor .cm-tooltip {
+  background: var(--popover) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 16%);
+  overflow: hidden;
+}
+.md-editor .cm-tooltip-autocomplete > ul {
+  font-family: var(--font-sans) !important;
+  max-height: 340px !important;
+  min-width: 320px;
+  padding: 4px;
+}
+.md-editor .cm-tooltip-autocomplete > ul > li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px !important;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--foreground);
+}
+.md-editor .cm-tooltip-autocomplete > ul > li[aria-selected] {
+  background: var(--hover) !important;
+  color: var(--foreground) !important;
+}
+.md-editor .cm-tooltip-autocomplete completion-section {
+  display: block;
+  padding: 6px 8px 2px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--faint);
+  border: none;
+}
+.md-editor .cm-completionLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.md-editor .cm-completionDetail {
+  margin-left: auto !important;
+  font-style: normal !important;
+  font-size: 11.5px;
+  color: var(--faint);
+}
+.md-editor .cm-completionMatchedText {
+  text-decoration: none !important;
+  font-weight: 600;
+}
+.pg-opt-icon {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.pg-opt-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Read view (Markdoc). */
+.md-prose {
+  font-size: 15px;
+  line-height: 1.7;
+}
+.md-prose > article > * + * {
+  margin-top: 0.55em;
+}
+.md-prose h1,
+.md-prose h2,
+.md-prose h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 1.2em;
+}
+.md-prose h1 {
+  font-size: 1.75em;
+  color: var(--pg-h1, inherit);
+}
+.md-prose h2 {
+  font-size: 1.35em;
+  color: var(--pg-h2, inherit);
+}
+.md-prose h3 {
+  font-size: 1.1em;
+  color: var(--pg-h3, inherit);
+}
+.md-prose :is(h4, h5, h6) {
+  color: var(--pg-h4, inherit);
+}
+.md-prose > article > :first-child {
+  margin-top: 0;
+}
+.md-prose ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.md-prose ol {
+  list-style: decimal;
+  padding-left: 1.6em;
+}
+.md-prose li.pg-task {
+  list-style: none;
+  margin-left: -1.3em;
+}
+.md-prose li + li {
+  margin-top: 0.2em;
+}
+.md-prose a {
+  color: var(--pg-link, var(--signal));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.md-prose strong {
+  font-weight: 650;
+  color: var(--pg-bold, inherit);
+}
+.md-prose em {
+  color: var(--pg-italic, inherit);
+}
+.md-prose :is(s, del) {
+  color: var(--pg-strike, inherit);
+}
+.md-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.12em 0.36em;
+  border-radius: 4px;
+  background: var(--pg-code-bg, var(--code));
+  color: var(--pg-code, var(--red));
+}
+.md-prose pre {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: var(--code);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  overflow-x: auto;
+}
+.md-prose blockquote {
+  color: var(--pg-quote, inherit);
+  border-left: 3px solid var(--pg-quote-bar, var(--foreground));
+  padding-left: 0.9em;
+}
+.md-prose hr {
+  border-color: var(--border);
+  margin: 1.2em 0;
+}
+:is(.md-prose, .pg-table) table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+/* A table drawn in the editor: the source shows once the cursor enters it. */
+.pg-table {
+  display: block;
+  margin: 4px 0;
+  overflow-x: auto;
+  cursor: text;
+  line-height: 1.5;
+}
+.pg-table > article > table {
+  margin: 0;
+}
+:is(.md-prose, .pg-table) th,
+:is(.md-prose, .pg-table) td {
+  border: 1px solid var(--border);
+  padding: 5px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+:is(.md-prose, .pg-table) th {
+  background: var(--muted);
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+
+/* Markdoc blocks drawn in place in the editor, and attachments. */
+.pg-block {
+  display: block;
+  cursor: text;
+}
+.pg-callout {
+  display: flex;
+  gap: 10px;
+  margin: 4px 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.pg-callout[data-type='note'] { background: var(--blue-soft); border-color: transparent; }
+.pg-callout[data-type='tip'] { background: var(--green-soft); border-color: transparent; }
+.pg-callout[data-type='warning'] { background: var(--amber-soft); border-color: transparent; }
+.pg-callout[data-type='danger'] { background: var(--red-soft); border-color: transparent; }
+.pg-callout svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 3px; }
+.pg-callout[data-type='note'] svg { color: var(--blue); }
+.pg-callout[data-type='tip'] svg { color: var(--green); }
+.pg-callout[data-type='warning'] svg { color: var(--amber); }
+.pg-callout[data-type='danger'] svg { color: var(--red); }
+.pg-callout-title { font-weight: 600; }
+.pg-callout p + p { margin-top: 0.4em; }
+.pg-callout code { font-family: var(--font-mono); font-size: 0.86em; padding: 0.1em 0.3em; border-radius: 4px; background: var(--pg-code-bg, var(--code)); }
+.pg-img {
+  display: block;
+  max-width: 100%;
+  max-height: 520px;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+.pg-img-missing {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--hover);
+  color: var(--faint);
+  font-size: 13px;
+}
+.md-editor .pg-tag {
+  color: var(--signal);
+}
+.md-editor .pg-due {
+  color: var(--blue);
+  font-size: 0.92em;
+}
+.md-editor .pg-prio {
+  color: var(--red);
+  font-size: 0.92em;
+  font-weight: 600;
+}
+.pg-chip[data-kind='file'] {
+  border-bottom-color: color-mix(in oklch, var(--green) 45%, transparent);
+}
+.md-editor .pg-link * {
+  color: inherit !important;
+}
+.md-editor .pg-link {
+  color: var(--pg-link, var(--signal));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.pg-callout .pg-code-copy svg {
+  width: 14px;
+  height: 14px;
+  margin-top: 0;
+  color: inherit;
+}
+
+/* Images: a box with a resize grip on its corner (edit mode). */
+.pg-imgbox {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+.pg-imgbox .pg-img {
+  display: block;
+  height: auto;
+}
+.pg-grip {
+  position: absolute;
+  right: -5px;
+  bottom: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--signal);
+  border: 2px solid var(--card, #fff);
+  cursor: nwse-resize;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.pg-imgbox:hover > .pg-grip,
+.pg-fence-box:hover > .pg-grip,
+[data-resizing='true'] > .pg-grip {
+  opacity: 1;
+}
+[data-resizing='true'] {
+  outline: 2px solid var(--signal);
+  outline-offset: 1px;
+  border-radius: 6px;
+}
+.md-editor.is-locked .pg-grip {
+  display: none;
+}
+.pg-remote-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0;
+  padding: 6px 6px 6px 12px;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+.pg-remote-card .pg-code-copy {
+  border: 1px solid var(--border);
+  font-size: 12px;
+}
+
+/* SVG and HTML fences drawn as a preview. */
+.pg-fence {
+  margin: 4px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--code);
+  overflow: hidden;
+}
+.pg-fence .pg-code-head {
+  margin: 0;
+}
+.pg-fence-stage {
+  padding: 10px 14px 14px;
+  cursor: text;
+}
+.md-editor.is-locked .pg-fence-stage {
+  cursor: default;
+}
+.pg-fence-box {
+  position: relative;
+  max-width: 100%;
+}
+.pg-fence[data-kind='svg'] .pg-fence-box {
+  width: fit-content;
+}
+.pg-fence-box > img {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+}
+.pg-fence[data-kind='svg'] .pg-fence-box:not([style*='width']) > img {
+  width: auto;
+}
+.pg-fence-box > iframe {
+  display: block;
+  width: 100%;
+  height: 60px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fff;
+}
+.pg-fence-error {
+  color: var(--faint);
+  font-size: 13px;
+}
+.pg-mode {
+  display: inline-flex;
+  margin-left: auto;
+  margin-right: 4px;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 6px;
+  background: var(--hover);
+}
+.pg-mode + .pg-code-copy {
+  margin-left: 0;
+}
+.pg-mode-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 4px;
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.pg-mode-opt svg {
+  width: 12px;
+  height: 12px;
+}
+.pg-mode-opt[aria-checked='true'] {
+  background: var(--card, var(--background));
+  color: var(--foreground);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+/* Grid: columns side by side. */
+.pg-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 14px;
+  margin: 4px 0;
+  cursor: text;
+}
+.md-editor.is-locked .pg-grid {
+  cursor: default;
+}
+.pg-grid-col {
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.pg-grid-col > article > :first-child {
+  margin-top: 0;
+}
+.pg-grid-col p + p {
+  margin-top: 0.5em;
+}
+.pg-grid-blank,
+.pg-grid-empty {
+  color: var(--faint);
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  .pg-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.pg-callout-inner {
+  margin: 6px 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--blue);
+  border-radius: 4px;
+  background: var(--hover);
+}
+.pg-callout-inner[data-type='tip'] {
+  border-color: var(--green);
+}
+.pg-callout-inner[data-type='warning'] {
+  border-color: var(--amber);
+}
+.pg-callout-inner[data-type='danger'] {
+  border-color: var(--red);
+}
+:is(.pg-grid-col, .pg-callout) .pg-img {
+  max-width: 100%;
+  height: auto;
+}
+:is(.pg-grid-col, .pg-callout) code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: var(--pg-code, var(--red));
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: var(--pg-code-bg, var(--code));
+}
+:is(.pg-grid-col, .pg-callout) pre code {
+  color: inherit;
+}
+
+/* <u>underline</u> and ==highlight== (editor and rendered blocks), and dates kept whole. */
+.pg-u {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.pg-hl {
+  color: inherit;
+  background: var(--pg-hl, var(--amber-soft));
+  border-radius: 3px;
+  padding: 0 1px;
+}
+.pg-nowrap {
+  white-space: nowrap;
+}
+
+/* The bar over a selection (editor-format.ts): turn into, marks, links. */
+/* CodeMirror puts cm-tooltip on the bar itself; the Turn into menu hangs below it. */
+.md-editor .cm-tooltip.pg-fmt {
+  overflow: visible;
+}
+/* data-selection-menu="off" on any ancestor hides the bar (a user setting). */
+[data-selection-menu='off'] .md-editor .cm-tooltip.pg-fmt {
+  display: none;
+}
+.pg-fmt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--popover, var(--card));
+  color: var(--foreground);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+  font-family: var(--font-sans, inherit);
+}
+.pg-fmt > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 26px;
+  min-width: 26px;
+  padding: 0 5px;
+  border-radius: 5px;
+  color: var(--muted-foreground);
+  font-size: 12.5px;
+}
+.pg-fmt > button:hover {
+  background: var(--hover);
+  color: var(--foreground);
+}
+.pg-fmt > button[aria-pressed='true'] {
+  color: var(--signal);
+  background: var(--signal-soft);
+}
+.pg-fmt > button svg {
+  width: 15px;
+  height: 15px;
+}
+.pg-fmt .pg-fmt-kind {
+  color: var(--foreground);
+  font-weight: 500;
+  padding: 0 6px 0 8px;
+}
+.pg-fmt .pg-fmt-kind svg {
+  width: 13px;
+  height: 13px;
+  color: var(--faint);
+}
+.pg-fmt-sep {
+  width: 1px;
+  align-self: stretch;
+  margin: 3px 3px;
+  background: var(--border);
+}
+.pg-fmt-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--popover, var(--card));
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+}
+.pg-fmt-menu[hidden] {
+  display: none;
+}
+.pg-fmt-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font-size: 13px;
+  text-align: left;
+}
+.pg-fmt-menu button:hover {
+  background: var(--hover);
+}
+.pg-fmt-menu button[aria-checked='true'] {
+  color: var(--signal);
+}
+.pg-fmt-menu kbd {
+  font-family: var(--font-sans, inherit);
+  font-size: 11px;
+  color: var(--faint);
+}
+.md-editor .pg-mark,
+.md-editor .pg-mark * {
+  color: var(--faint) !important;
+}

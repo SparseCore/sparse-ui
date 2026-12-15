@@ -52,3 +52,4 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog â
 - peek-panel: PATTERN: resizable side preview (h-9 toolbar, saved width, leaves the list â‰¥ 440px).
 - month-calendar: PATTERN: a month grid (Monday first) with items on their dates. Drag an item to another day, + adds one, "+N more" folds busy days.
 - database: PATTERN: a Notion-like database. Typed columns (text, number, select, multi-select, status, date, checkbox, person, URL); table, board, list and calendar layouts; inline editing, search, filters, sort, hidden columns, totals, resize, freeze, selection and paging.
+- editor: PATTERN: a Markdown editor on CodeMirror 6 with live preview (marks hide away from the cursor), Markdoc callouts and columns, coloured code with copy, SVG/HTML previews, resizable images, a / block menu, [[page links]], a format bar and shortcuts. MarkdownView renders the same Markdown read-only.
