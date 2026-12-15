@@ -12,7 +12,8 @@ const config: Config = {
       render: 'div',
       attributes: { type: { type: String, default: 'note' }, title: { type: String } },
       transform(node: Node, cfg: Config) {
-        return new Tag('div', { class: 'pg-callout-inner', 'data-type': String(node.attributes.type ?? 'note') }, node.transformChildren(cfg));
+        const title = node.attributes.title ? [new Tag('div', { class: 'pg-callout-title' }, [String(node.attributes.title)])] : [];
+        return new Tag('div', { class: 'pg-callout-inner', 'data-type': String(node.attributes.type ?? 'note') }, [...title, ...node.transformChildren(cfg)]);
       },
     },
   },
@@ -189,8 +190,16 @@ export function inlineExtras(html: string): string {
     .join('');
 }
 
+/** GFM task items (`- [ ] text`, `- [x] text`), which Markdoc leaves as text, become read-only checks. */
+export function taskItems(html: string): string {
+  return html.replace(/<li>(<p>)?\[( |x|X)\]\s+/g, (_m, p: string | undefined, mark: string) => {
+    const done = mark !== ' ';
+    return `<li class="pg-task${done ? ' pg-task-done' : ''}">${p ?? ''}<span class="pg-check" role="img" aria-label="${done ? 'Done' : 'To do'}"></span>`;
+  });
+}
+
 export function renderInner(source: string): string {
   const tree = Markdoc.transform(Markdoc.parse(ownLinks(source)), config) as RenderableTreeNode;
-  return inlineExtras(Markdoc.renderers.html(tree));
+  return inlineExtras(taskItems(Markdoc.renderers.html(tree)));
 }
 

@@ -119,15 +119,18 @@ export function header(info: string, code: () => string, extra?: HTMLElement): H
 }
 
 export class CodeHeadWidget extends WidgetType {
-  constructor(
-    readonly info: string,
-    readonly code: string,
-    /** Where the cursor goes when the header (not the copy button) is clicked. */
-    readonly at: number,
-    /** For an SVG or HTML fence shown as source: the switch back to its preview. */
-    readonly toggle?: (view: EditorView) => HTMLElement,
-  ) {
+  readonly info: string;
+  readonly code: string;
+  /** Where the cursor goes when the header (not the copy button) is clicked. */
+  readonly at: number;
+  /** For an SVG or HTML fence shown as source: the switch back to its preview. */
+  readonly toggle?: (view: EditorView) => HTMLElement;
+  constructor(info: string, code: string, at: number, toggle?: (view: EditorView) => HTMLElement) {
     super();
+    this.info = info;
+    this.code = code;
+    this.at = at;
+    this.toggle = toggle;
   }
   eq(o: CodeHeadWidget) {
     return o.info === this.info && o.code === this.code && o.at === this.at && !!o.toggle === !!this.toggle;

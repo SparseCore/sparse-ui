@@ -59,12 +59,14 @@ const highlight = HighlightStyle.define([
 let knownTitles: Set<string> | null = null;
 
 class ChipWidget extends WidgetType {
-  constructor(
-    readonly kind: LinkKind,
-    readonly id: string,
-    readonly label: string,
-  ) {
+  readonly kind: LinkKind;
+  readonly id: string;
+  readonly label: string;
+  constructor(kind: LinkKind, id: string, label: string) {
     super();
+    this.kind = kind;
+    this.id = id;
+    this.label = label;
   }
   eq(o: ChipWidget) {
     return o.kind === this.kind && o.id === this.id && o.label === this.label;
@@ -103,11 +105,12 @@ class BulletWidget extends WidgetType {
 }
 
 class CheckWidget extends WidgetType {
-  constructor(
-    readonly done: boolean,
-    readonly pos: number,
-  ) {
+  readonly done: boolean;
+  readonly pos: number;
+  constructor(done: boolean, pos: number) {
     super();
+    this.done = done;
+    this.pos = pos;
   }
   eq(o: CheckWidget) {
     return o.done === this.done && o.pos === this.pos;

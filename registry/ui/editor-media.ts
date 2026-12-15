@@ -71,11 +71,12 @@ function resizable(box: HTMLElement, target: HTMLElement, view: EditorView, appl
 }
 
 export class ImageWidget extends WidgetType {
-  constructor(
-    readonly src: string,
-    readonly rawAlt: string,
-  ) {
+  readonly src: string;
+  readonly rawAlt: string;
+  constructor(src: string, rawAlt: string) {
     super();
+    this.src = src;
+    this.rawAlt = rawAlt;
   }
   eq(o: ImageWidget) {
     return o.src === this.src && o.rawAlt === this.rawAlt;
@@ -232,8 +233,10 @@ function frameDoc(code: string) {
 
 export class FencePreviewWidget extends WidgetType {
   private observer: ResizeObserver | null = null;
-  constructor(readonly f: Fence) {
+  readonly f: Fence;
+  constructor(f: Fence) {
     super();
+    this.f = f;
   }
   eq(o: FencePreviewWidget) {
     return o.f.code === this.f.code && o.f.info === this.f.info && o.f.from === this.f.from;

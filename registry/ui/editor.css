@@ -446,6 +446,28 @@
   list-style: none;
   margin-left: -1.3em;
 }
+/* A read-only task box, drawn like the editor's checkbox. */
+.md-prose .pg-check {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin: 0 7px -2px 0;
+  border: 1px solid var(--input);
+  border-radius: 4px;
+  background: var(--card);
+}
+.md-prose .pg-task-done > .pg-check,
+.md-prose .pg-task-done > p > .pg-check {
+  border-color: var(--signal);
+  background: var(--signal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 10px no-repeat;
+}
+.md-prose li.pg-task-done {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+}
+.md-prose li.pg-task > p {
+  margin: 0;
+}
 .md-prose li + li {
   margin-top: 0.2em;
 }
@@ -775,6 +797,20 @@
 .pg-callout-inner[data-type='danger'] {
   border-color: var(--red);
 }
+/* A top-level callout in MarkdownView looks like the editor's callout block (no icon). */
+.md-prose > article > .pg-callout-inner {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-left: 0;
+  border-radius: 6px;
+  background: var(--blue-soft);
+  line-height: 1.6;
+}
+.md-prose > article > .pg-callout-inner[data-type='tip'] { background: var(--green-soft); }
+.md-prose > article > .pg-callout-inner[data-type='warning'] { background: var(--amber-soft); }
+.md-prose > article > .pg-callout-inner[data-type='danger'] { background: var(--red-soft); }
+.md-prose > article > .pg-callout-inner > p { margin: 0; }
+.md-prose > article > .pg-callout-inner > p + p { margin-top: 0.4em; }
 :is(.pg-grid-col, .pg-callout) .pg-img {
   max-width: 100%;
   height: auto;

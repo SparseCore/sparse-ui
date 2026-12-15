@@ -38,13 +38,16 @@ function onPress(el: HTMLElement, view: EditorView, at: () => number) {
 }
 
 export class CalloutWidget extends WidgetType {
-  constructor(
-    readonly type: string,
-    readonly title: string,
-    readonly inner: string,
-    readonly at: number,
-  ) {
+  readonly type: string;
+  readonly title: string;
+  readonly inner: string;
+  readonly at: number;
+  constructor(type: string, title: string, inner: string, at: number) {
     super();
+    this.type = type;
+    this.title = title;
+    this.inner = inner;
+    this.at = at;
   }
   eq(o: CalloutWidget) {
     return o.type === this.type && o.title === this.title && o.inner === this.inner && o.at === this.at;
@@ -76,11 +79,12 @@ export class CalloutWidget extends WidgetType {
 }
 
 export class GridWidget extends WidgetType {
-  constructor(
-    readonly columns: string[],
-    readonly at: number,
-  ) {
+  readonly columns: string[];
+  readonly at: number;
+  constructor(columns: string[], at: number) {
     super();
+    this.columns = columns;
+    this.at = at;
   }
   eq(o: GridWidget) {
     return o.at === this.at && o.columns.length === this.columns.length && o.columns.every((c, i) => c === this.columns[i]);
@@ -110,11 +114,12 @@ export class GridWidget extends WidgetType {
 }
 
 export class TableWidget extends WidgetType {
-  constructor(
-    readonly text: string,
-    readonly at: number,
-  ) {
+  readonly text: string;
+  readonly at: number;
+  constructor(text: string, at: number) {
     super();
+    this.text = text;
+    this.at = at;
   }
   eq(o: TableWidget) {
     return o.text === this.text && o.at === this.at;
