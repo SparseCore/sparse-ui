@@ -90,20 +90,36 @@ Flags: `--cwd <dir>`, `--registry <folder or URL>`, `--overwrite`, `--dry-run`, 
 
 ### With the shadcn CLI
 
-Every item is also a [shadcn registry item](https://ui.shadcn.com/docs/registry). Add the namespace to
-`components.json`:
+Every item is also a [shadcn registry item](https://ui.shadcn.com/docs/registry).
 
-```json
-{
-  "registries": {
-    "@sparse": "https://raw.githubusercontent.com/SparseCore/sparse-ui/main/public/r/{name}.json"
-  }
-}
-```
+1. shadcn reads the `@/` alias from the **root** `tsconfig.json`, so add it there too (Vite's root file has none):
 
-```bash
-pnpm dlx shadcn@latest add @sparse/style @sparse/utils @sparse/database
-```
+   ```json
+   "compilerOptions": { "baseUrl": ".", "paths": { "@/*": ["./src/*"] } }
+   ```
+
+2. Add the `@sparse` namespace to `components.json` (`pnpm dlx shadcn@latest init` writes this file):
+
+   ```json
+   {
+     "registries": {
+       "@sparse": "https://raw.githubusercontent.com/SparseCore/sparse-ui/main/public/r/{name}.json"
+     }
+   }
+   ```
+
+3. Add the tokens, the utils and the components you need:
+
+   ```bash
+   pnpm dlx shadcn@latest add @sparse/style @sparse/utils @sparse/database
+   ```
+
+4. Import the tokens. They go to `src/styles/sparse.css`, which already imports Tailwind, so it replaces
+   `@import "tailwindcss"` in `src/index.css`:
+
+   ```css
+   @import "./styles/sparse.css";
+   ```
 
 ### App root
 
