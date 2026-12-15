@@ -342,7 +342,7 @@ export interface Freeze {
   rows: number;
 }
 
-interface Offsets {
+export interface Offsets {
   left: number[];
   top: number[];
 }

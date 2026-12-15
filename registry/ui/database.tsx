@@ -3,13 +3,13 @@ import {
   ArrowDown, ArrowUp, Calendar, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Kanban, List, Maximize2, MoreHorizontal, Pin, PinOff, Plus, Search, Table2, Trash2, Type, X,
 } from 'lucide-react';
 import { ContextMenu, DropdownMenu } from 'radix-ui';
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { ActionContextMenu, ActionDropdown, menuItemClass, menuPanelClass, type MenuAction } from '@/components/ui/action-menu';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useConfirm } from '@/components/ui/confirm';
 import { ColumnHeader, ResizeHandle, newColumnId } from '@/components/ui/database-column';
-import { FilterButton, PropertiesButton, calc, calcsFor, frozenCell, frozenRow, useFreezeOffsets, visibleRows, type Calc, type Freeze } from '@/components/ui/database-tools';
+import { FilterButton, PropertiesButton, calc, calcsFor, frozenCell, frozenRow, useFreezeOffsets, visibleRows, type Calc, type Freeze, type Offsets } from '@/components/ui/database-tools';
 import { PropEditor, PropValueView, type DbRow, type DbView, type PropDef, type PropValue, type RowPatch, type SelectOption } from '@/components/ui/database-values';
 import { Empty } from '@/components/ui/empty';
 import { NamedIcon } from '@/components/ui/icon-picker';
@@ -188,7 +188,6 @@ function TableLayout({ schema, rows, view, onViewChange: setView, onSchemaChange
   const scroller = useRef<HTMLDivElement>(null);
   const offsets = useFreezeOffsets(box, freeze, [shown.length, cols]);
   // Rows are 32px plus a 1px border; the 32px header sits above them in the scroll box.
-  const virtual = useVirtualRows({ count: shown.length, scroll: scroller, estimate: () => 33, margin: 32, pinned: freeze.rows });
   const fc = (i: number) => frozenCell(i, freeze, offsets);
   const colFreeze = (track: number) => ({ frozen: freeze.cols === track, toggle: () => setView({ freeze_cols: freeze.cols === track ? 0 : track }) });
   const freezeAction = (i: number): MenuAction =>
@@ -272,56 +271,35 @@ function TableLayout({ schema, rows, view, onViewChange: setView, onSchemaChange
               {rows.length ? 'Change the search or the filters.' : 'Press New, or New row below, to add one.'}
             </Empty>
           )}
-          {renderRows(virtual, (i) => {
-            const r = shown[i]!;
-            const fr = frozenRow(i, freeze, offsets);
-            const actions = menu(r, [freezeAction(i)]);
-            return (
-              <ActionContextMenu key={r.id} actions={actions}>
-                <div
-                  ref={virtual.measure}
-                  data-index={i}
-                  data-db-row
-                  className={cn(
-                    'group grid min-h-8 items-center border-b border-border bg-[var(--tint)] text-[13px] [--tint:transparent] hover:[--tint:color-mix(in_oklab,var(--hover)_50%,transparent)]',
-                    selected.has(r.id) && '[--tint:var(--signal-soft)] hover:[--tint:var(--signal-soft)]',
-                    fr.className,
-                  )}
-                  style={{ gridTemplateColumns: cols, ...fr.style }}
-                >
-                  <div {...fc(0)} className={cn('flex h-8 items-center justify-center', fc(0).className)}>
-                    <Checkbox
-                      aria-label={`Select ${r.title || 'Untitled'}`}
-                      className={cn(!selected.has(r.id) && !chosen.length && 'opacity-0 focus-visible:opacity-100 group-hover:opacity-100')}
-                      checked={selected.has(r.id)}
-                      onCheckedChange={() => toggle(r.id)}
-                    />
-                  </div>
-                  <div {...fc(1)} className={cn('relative flex h-8 min-w-0 items-center gap-1 pl-2 pr-1', fc(1).className)}>
-                    <NamedIcon icon={r.icon} />
-                    <TitleCell row={r} onCommit={(t) => onRowsChange({ [r.id]: { title: t } })} />
-                    {/* Laid over the end of the name on hover, so the name keeps the whole cell the rest of the time. */}
-                    <div className="absolute right-1 top-1 flex items-center gap-0.5 rounded-md bg-background opacity-0 group-hover:opacity-100 has-[:focus-visible]:opacity-100 has-[[data-state=open]]:opacity-100">
-                      {onOpen && (
-                        <Button variant="subtle" size="sm" className="h-6 px-1.5 text-[12px]" onClick={() => onOpen(r.id)} aria-label={`Open ${r.title || 'Untitled'}`}>
-                          <Maximize2 className="!size-3" /> Open
-                        </Button>
-                      )}
-                      <ActionDropdown actions={actions} label="Row actions" className="flex size-6 shrink-0 items-center justify-center rounded text-faint outline-none hover:bg-hover hover:text-foreground">
-                        <MoreHorizontal className="size-3.5" />
-                      </ActionDropdown>
-                    </div>
-                  </div>
-                  {visible.map((c, j) => (
-                    <div key={c.id} {...fc(j + 2)} className={cn('min-w-0 border-l border-border', fc(j + 2).className)}>
-                      <PropEditor def={c} value={r.props[c.id]} onChange={(v) => setProp(r, c.id, v)} onOptions={(o) => setOptions(c.id, o)} className="rounded-none" />
-                    </div>
-                  ))}
-                  <div className="h-8 border-l border-border" />
-                </div>
-              </ActionContextMenu>
-            );
-          })}
+          <TableBody
+            count={shown.length}
+            scroller={scroller}
+            pinned={freeze.rows}
+            row={(i, measure) => {
+              const r = shown[i]!;
+              return (
+                <TableRow
+                  key={r.id}
+                  r={r}
+                  i={i}
+                  measure={measure}
+                  cols={cols}
+                  visible={visible}
+                  freeze={freeze}
+                  offsets={offsets}
+                  selected={selected.has(r.id)}
+                  anyChosen={chosen.length > 0}
+                  menu={menu}
+                  freezeAction={freezeAction}
+                  toggle={toggle}
+                  onRowsChange={onRowsChange}
+                  onOpen={onOpen}
+                  setProp={setProp}
+                  setOptions={setOptions}
+                />
+              );
+            }}
+          />
           <button type="button" onClick={addRow} className="flex h-8 w-full items-center gap-1.5 px-3 text-[13px] text-faint hover:bg-hover hover:text-muted-foreground">
             <Plus className="size-3.5" /> New row
           </button>
@@ -338,6 +316,90 @@ function TableLayout({ schema, rows, view, onViewChange: setView, onSchemaChange
     </div>
   );
 }
+
+/** h-8 in px: 2rem, and sparse.css sets the root to 14px. Read once, so an app that changes it still fits. */
+const rowUnit = () => (typeof document === 'undefined' ? 28 : 2 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 14));
+
+/** Owns the virtualizer, so a scroll step re-renders only this list and the rows that enter it,
+ * not the header, the totals and every row already on screen. */
+function TableBody({ count, scroller, pinned, row }: { count: number; scroller: RefObject<HTMLDivElement | null>; pinned: number; row(i: number, measure: (el: Element | null) => void): ReactNode }) {
+  // A row is h-8 plus a 1px border; the h-8 header sits above the rows in the scroll box.
+  const unit = useMemo(rowUnit, []);
+  const estimate = useCallback(() => unit + 1, [unit]);
+  const virtual = useVirtualRows({ count, scroll: scroller, estimate, margin: unit, pinned });
+  return <>{renderRows(virtual, (i) => row(i, virtual.measure))}</>;
+}
+
+type TableRowProps = {
+  r: DbRow;
+  i: number;
+  measure(el: Element | null): void;
+  cols: string;
+  visible: PropDef[];
+  freeze: Freeze;
+  offsets: Offsets;
+  selected: boolean;
+  anyChosen: boolean;
+  menu: RowMenu;
+  freezeAction(i: number): MenuAction;
+  toggle(id: string): void;
+  onRowsChange: DatabaseProps['onRowsChange'];
+  onOpen: DatabaseProps['onOpen'];
+  setProp(r: DbRow, key: string, v: PropValue): void;
+  setOptions(colId: string, options: SelectOption[]): void;
+};
+
+/** Memoised: while scrolling, its props keep their identity, so rows already on screen skip rendering. */
+const TableRow = memo(function TableRow({ r, i, measure, cols, visible, freeze, offsets, selected, anyChosen, menu, freezeAction, toggle, onRowsChange, onOpen, setProp, setOptions }: TableRowProps) {
+  const fc = (j: number) => frozenCell(j, freeze, offsets);
+  const fr = frozenRow(i, freeze, offsets);
+  const actions = menu(r, [freezeAction(i)]);
+  return (
+    <ActionContextMenu actions={actions}>
+      <div
+        ref={measure}
+        data-index={i}
+        data-db-row
+        className={cn(
+          'group grid min-h-8 items-center border-b border-border bg-[var(--tint)] text-[13px] [--tint:transparent] hover:[--tint:color-mix(in_oklab,var(--hover)_50%,transparent)]',
+          selected && '[--tint:var(--signal-soft)] hover:[--tint:var(--signal-soft)]',
+          fr.className,
+        )}
+        style={{ gridTemplateColumns: cols, ...fr.style }}
+      >
+        <div {...fc(0)} className={cn('flex h-8 items-center justify-center', fc(0).className)}>
+          <Checkbox
+            aria-label={`Select ${r.title || 'Untitled'}`}
+            className={cn(!selected && !anyChosen && 'opacity-0 focus-visible:opacity-100 group-hover:opacity-100')}
+            checked={selected}
+            onCheckedChange={() => toggle(r.id)}
+          />
+        </div>
+        <div {...fc(1)} className={cn('relative flex h-8 min-w-0 items-center gap-1 pl-2 pr-1', fc(1).className)}>
+          <NamedIcon icon={r.icon} />
+          <TitleCell row={r} onCommit={(t) => onRowsChange({ [r.id]: { title: t } })} />
+          {/* Laid over the end of the name on hover, so the name keeps the whole cell the rest of the time. */}
+          <div className="absolute right-1 top-1 flex items-center gap-0.5 rounded-md bg-background opacity-0 group-hover:opacity-100 has-[:focus-visible]:opacity-100 has-[[data-state=open]]:opacity-100">
+            {onOpen && (
+              <Button variant="subtle" size="sm" className="h-6 px-1.5 text-[12px]" onClick={() => onOpen(r.id)} aria-label={`Open ${r.title || 'Untitled'}`}>
+                <Maximize2 className="!size-3" /> Open
+              </Button>
+            )}
+            <ActionDropdown actions={actions} label="Row actions" className="flex size-6 shrink-0 items-center justify-center rounded text-faint outline-none hover:bg-hover hover:text-foreground">
+              <MoreHorizontal className="size-3.5" />
+            </ActionDropdown>
+          </div>
+        </div>
+        {visible.map((c, j) => (
+          <div key={c.id} {...fc(j + 2)} className={cn('min-w-0 border-l border-border', fc(j + 2).className)}>
+            <PropEditor def={c} value={r.props[c.id]} onChange={(v) => setProp(r, c.id, v)} onOptions={(o) => setOptions(c.id, o)} className="rounded-none" />
+          </div>
+        ))}
+        <div className="h-8 border-l border-border" />
+      </div>
+    </ActionContextMenu>
+  );
+});
 
 function TitleCell({ row, onCommit }: { row: DbRow; onCommit(t: string): void }) {
   const [t, setT] = useState(row.title);
@@ -393,8 +455,11 @@ function NameHeader({ sort, onSort, freeze }: { sort: { desc: boolean } | null; 
   );
 }
 
-function TotalCell({ col, what, values, onPick }: { col: PropDef; what: Calc; values: (PropValue | undefined)[]; onPick(w: Calc): void }) {
+function TotalCell({ col, what: saved, values, onPick }: { col: PropDef; what: Calc; values: (PropValue | undefined)[]; onPick(w: Calc): void }) {
   const options = calcsFor(col.kind);
+  // A calculation the column's type does not offer (Sum, after Number became Text) shows nothing.
+  // The view keeps it, so changing the type back brings it back.
+  const what = options.some((o) => o[0] === saved) ? saved : 'none';
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger className="group/calc flex h-full min-w-0 items-center justify-end gap-1 border-l border-border px-3 outline-none hover:bg-hover" aria-label={`Total for ${col.name}`}>

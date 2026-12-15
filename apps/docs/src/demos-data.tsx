@@ -9,6 +9,7 @@ import { IconPicker, NamedIcon } from '@/components/ui/icon-picker';
 import { MonthCalendar, type CalItem } from '@/components/ui/month-calendar';
 import { EditableTable, Table, writeMarkdownTable, type Grid } from '@/components/ui/table';
 import { TagEditor } from '@/components/ui/tag-editor';
+import { ToggleGroup } from '@/components/ui/toggle-group';
 import { useToast } from '@/components/ui/toast';
 
 /* Demos for the components ported from Quire. */
@@ -50,8 +51,24 @@ const ROWS: DbRow[] = [
   props: { status: status as string, priority: priority as string | null, due: due === null ? null : at(due as number), points: points as number | null, owner: owner as string | null, tags: tags as string[], billable: billable as boolean },
 }));
 
+/** 2,000 rows made from the 12 above, to show that long tables render only what is near the view. */
+const MANY: DbRow[] = Array.from({ length: 2000 }, (_, i) => {
+  const r = ROWS[i % ROWS.length]!;
+  return { ...r, id: `m${i + 1}`, title: `${r.title} #${i + 1}` };
+});
+
 function DatabaseDemo() {
-  const db = useDatabaseState({ schema: SCHEMA, rows: ROWS, view: { layout: 'table', calcs: { points: 'sum', billable: 'percent_checked' } } });
+  const [size, setSize] = useState('12');
+  return (
+    <div className="space-y-2">
+      <ToggleGroup value={size} onValueChange={setSize} aria-label="Rows" items={[{ value: '12', label: '12 rows' }, { value: '2000', label: '2,000 rows' }]} />
+      <DatabaseSample key={size} rows={size === '12' ? ROWS : MANY} />
+    </div>
+  );
+}
+
+function DatabaseSample({ rows }: { rows: DbRow[] }) {
+  const db = useDatabaseState({ schema: SCHEMA, rows, view: { layout: 'table', calcs: { points: 'sum', billable: 'percent_checked' } } });
   const toast = useToast();
   return (
     <Database
