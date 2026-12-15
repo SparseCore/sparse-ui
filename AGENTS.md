@@ -50,6 +50,9 @@ Also put the no-flash theme script in `index.html` `<head>` (see `sparse-ui docs
 `<CommandPalette>` and wrap screens in `<ErrorBoundary>`. `ConfirmProvider` is needed by `confirm`, `table` and
 `database` (every delete asks first).
 
+`editor` is several files (`editor*.ts`, `editor.css`, `markdown-view.tsx`) that import each other with `./`
+paths; keep them together in the ui folder. `editor.tsx` imports `editor.css` itself.
+
 ## Hard rules (the short version)
 
 - Token classes only (`bg-card`, `text-muted-foreground`, `text-faint`, `border-border`, `bg-signal`,

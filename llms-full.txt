@@ -89,7 +89,7 @@ colour only where it says something. Never generic, glossy or "AI made"; never t
 ## The app keeps its own layout
 
 A canvas stays a canvas, an editor stays an editor, a single window stays one window. Restyle what exists.
-Add a **pattern** (`sidebar`, `page-frame`, `data-table`, `database`, `month-calendar`, `peek-panel`, `hover-preview`, `stat`) only when the
+Add a **pattern** (`sidebar`, `page-frame`, `data-table`, `database`, `month-calendar`, `peek-panel`, `hover-preview`, `stat`, `tree`, `editor`) only when the
 product needs that structure anyway:
 
 | Pattern | Use when | Not for |
@@ -102,7 +102,33 @@ product needs that structure anyway:
 | `peek-panel` | Records are inspected without leaving the list | Apps with inline detail views |
 | `hover-preview` | Record names appear in text and a glance helps | Everything else |
 | `stat` | The first question is "how much / how many" | Tools that open straight into work |
+| `tree` | Records nest (pages, folders) and users arrange them | Flat lists (use a list or `sortable-list`) |
+| `editor` | Users write long text: notes, docs, descriptions | One-line fields, short comments (`Input` / `Textarea`); read-only text (`MarkdownView`) |
 | `command-palette` | Almost every app (costs no layout space) | — |
+
+## Choosing a control
+
+| Need | Use | Not |
+| --- | --- | --- |
+| One of 2–5 options, all worth seeing | `RadioGroup` (or `ToggleGroup` for a view or mode switch) | `Select` |
+| One of up to ~10 known options | `Select` | `Combobox` |
+| One of many, or users add their own | `Combobox` (`multiple` for several, `onCreate` to add) | A long `Select` |
+| Several tags on one record | `Combobox multiple` in forms, `TagEditor` inline | Checkbox lists |
+| On / off that applies at once | `Switch` | A checkbox with a Save button |
+| A number in a range where feel beats precision | `Slider` with the value shown next to it | `Slider` alone |
+| Switch between panels of content | `Tabs` | `ToggleGroup` |
+| A message that stays in the page | `Callout` | A toast |
+| A result that passes | `toast` | A `Callout` |
+| A long form or settings that block the page | `Sheet` | A tall `Dialog` |
+| A record next to its list, not blocking | `PeekPanel` | `Sheet` |
+| Loading longer than ~300 ms | `Skeleton` / `SkeletonRows` in the real layout | A spinner in an empty page |
+
+## Drag and drop
+
+Every drag has a second way that is not a drag: a keyboard path (`SortableList` grips take ↑ / ↓) or a menu
+item ("Move to…" in the row's ⋯ and right-click menus). Show where the item lands with a 2px `bg-signal` line, or a
+`bg-signal-soft` target for "inside". Files: `DropZone` where upload is the task, `FileDrop` over an area that
+also takes files (a page, a list); both check `accept` and `maxSize` and say why a file was refused.
 
 ## Deleting
 

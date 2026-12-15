@@ -25,17 +25,25 @@ the AI agents that will use it.
     <td><sub>PeekPanel — inspect a record without leaving the list</sub></td>
     <td><sub>Table / EditableTable with Markdown output (dark)</sub></td>
   </tr>
+  <tr>
+    <td><img src="docs/screenshots/editor.png" alt="The Markdown editor with tasks, page links, a callout and columns"></td>
+    <td><img src="docs/screenshots/tree-dark.png" alt="Tree with a right-click menu, dark theme"></td>
+  </tr>
+  <tr>
+    <td><sub>Editor — Markdown with live preview, callouts, columns, page links</sub></td>
+    <td><sub>Tree — drag to move or nest, with the row's menu on right-click (dark)</sub></td>
+  </tr>
 </table>
 
 ## What's in it
 
-40 items, each one file you can read in a minute.
+56 items, most of them one file you can read in a minute.
 
 | Group | Items |
 | --- | --- |
 | **Foundation** (added by `init`) | `style` (oklch tokens for light and dark), `utils`, `theme` |
-| **Primitives** | button, input, field, select, checkbox, switch, kbd, tooltip, pill, highlight, prop, empty, section-label, dialog, menu, popover, tabs, calendar, date-picker, toast, error-boundary, theme-switch, confirm, action-menu, table, tag-editor, icon-picker, virtual-rows |
-| **Patterns** (add only when the app needs that structure) | command-palette, sidebar, page-frame, hover-preview, stat, data-table, peek-panel, month-calendar, **database** |
+| **Primitives** | button, input, field, select, combobox, checkbox, radio-group, switch, toggle-group, slider, kbd, tooltip, pill, highlight, prop, avatar, empty, skeleton, progress, callout, section-label, breadcrumb, collapsible, dialog, sheet, menu, context-menu, popover, tabs, calendar, date-picker, toast, error-boundary, theme-switch, confirm, action-menu, table, tag-editor, icon-picker, sortable-list, drop-zone, virtual-rows |
+| **Patterns** (add only when the app needs that structure) | command-palette, sidebar, page-frame, hover-preview, stat, data-table, peek-panel, month-calendar, tree, **database**, **editor** |
 
 **`database`** is the largest item: a Notion-like database with typed columns (text, number, select,
 multi-select, status, date, checkbox, person, URL); table, board, list and calendar layouts; inline editing,
@@ -48,6 +56,17 @@ import { Database, useDatabaseState } from '@/components/ui/database';
 
 const db = useDatabaseState({ schema, rows, view: { layout: 'board' } });
 <Database {...db} title="Tasks" onOpen={(id) => openTask(id)} />;
+```
+
+**`editor`** is a Markdown editor on CodeMirror 6 and Markdoc: the marks hide away from the cursor, callouts
+and columns draw in place, code is coloured with a copy button, SVG and HTML fences preview, images resize,
+`/` opens a block menu, `[[` links pages, and a bar formats the selection. `MarkdownView` renders the same
+Markdown read-only. Your app supplies pages, uploads and links through props.
+
+```tsx
+import { Editor } from '@/components/ui/editor';
+
+<Editor value={page.body} onChange={save} searchPages={api.search} onOpenLink={(kind, id) => open(id)} />;
 ```
 
 ## Install into an app
