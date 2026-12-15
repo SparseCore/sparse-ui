@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "description": "Muted blocks that stand in for content while it loads; SkeletonRows for lists and tables. Match the real layout so nothing jumps.",
+  "dependencies": [],
+  "registryDependencies": [
+    "@sparse/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/skeleton.tsx",
+      "type": "registry:ui",
+      "content": "import { cn } from '@/lib/utils';\n\n/* A muted block that stands in for content while it loads. Match the real layout (row height,\n   text widths) so nothing jumps when the data arrives. Show it only after ~300ms: fast loads\n   should not flash.\n   <Skeleton className=\"h-4 w-40\" />   <SkeletonRows count={5} /> */\n\nexport function Skeleton({ className }: { className?: string }) {\n  return <div aria-hidden className={cn('animate-pulse rounded bg-muted', className)} />;\n}\n\n/** h-8 table-like rows with a few text widths, for lists and tables. */\nexport function SkeletonRows({ count = 4, className }: { count?: number; className?: string }) {\n  const widths = ['w-2/5', 'w-3/5', 'w-1/3', 'w-1/2'];\n  return (\n    <div role=\"status\" aria-label=\"Loading\" className={cn('divide-y divide-border', className)}>\n      {Array.from({ length: count }, (_, i) => (\n        <div key={i} className=\"flex h-8 items-center gap-3 px-2\">\n          <Skeleton className=\"size-4\" />\n          <Skeleton className={cn('h-3', widths[i % widths.length])} />\n          <Skeleton className=\"ml-auto h-3 w-12\" />\n        </div>\n      ))}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "docs": "import { Skeleton, SkeletonRows } from '@/components/ui/skeleton';\n\n{loading ? <SkeletonRows count={6} /> : <Table … />}\n<Skeleton className=\"h-4 w-40\" />\n// Show it only after ~300 ms, so fast loads do not flash.",
+  "categories": [
+    "primitive"
+  ]
+}

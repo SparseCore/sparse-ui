@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "callout",
+  "type": "registry:ui",
+  "title": "Callout",
+  "description": "An inline message in the page: note, tip, warning or danger, with an icon, an optional title and action. For a passing result use a toast.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@sparse/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/callout.tsx",
+      "type": "registry:ui",
+      "content": "import { CircleAlert, Info, Lightbulb, OctagonX, type LucideIcon } from 'lucide-react';\nimport type { ReactNode } from 'react';\nimport { cn } from '@/lib/utils';\n\n/* An inline message in the page: a tip, a warning about what an action does, an error that stays.\n   For a passing result use a toast; for a question that blocks, a Dialog.\n   <Callout tone=\"warning\" title=\"This deletes 12 rows\">They go to the trash for 30 days.</Callout> */\n\nconst TONE: Record<'note' | 'tip' | 'warning' | 'danger', { box: string; icon: LucideIcon; text: string }> = {\n  note: { box: 'bg-blue-soft', icon: Info, text: 'text-blue' },\n  tip: { box: 'bg-green-soft', icon: Lightbulb, text: 'text-green' },\n  warning: { box: 'bg-amber-soft', icon: CircleAlert, text: 'text-amber' },\n  danger: { box: 'bg-red-soft', icon: OctagonX, text: 'text-red' },\n};\n\nexport function Callout({ tone = 'note', title, children, action, className }: { tone?: keyof typeof TONE; title?: ReactNode; children?: ReactNode; /** A small button on the right. */ action?: ReactNode; className?: string }) {\n  const t = TONE[tone];\n  const Icon = t.icon;\n  return (\n    <div role={tone === 'danger' ? 'alert' : 'note'} className={cn('flex gap-2.5 rounded-md px-3 py-2.5 text-[13px] leading-[1.55]', t.box, className)}>\n      <Icon className={cn('mt-0.5 size-4 shrink-0', t.text)} />\n      <div className=\"min-w-0 flex-1\">\n        {title && <div className=\"font-medium\">{title}</div>}\n        {children && <div className={cn(title && 'text-muted-foreground')}>{children}</div>}\n      </div>\n      {action && <div className=\"shrink-0 self-center\">{action}</div>}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "docs": "import { Callout } from '@/components/ui/callout';\n\n<Callout tone=\"warning\" title=\"This deletes 12 rows\">They go to the trash for 30 days.</Callout>\n<Callout tone=\"danger\" title=\"Sync stopped\" action={<Button size=\"sm\" onClick={retry}>Retry</Button>}>The server did not answer.</Callout>",
+  "categories": [
+    "primitive"
+  ]
+}

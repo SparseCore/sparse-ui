@@ -959,6 +959,207 @@
         }
       ],
       "docs": "import { DropZone, FileDrop, MB } from '@/components/ui/drop-zone';\n\n<DropZone accept=\"image/*,.pdf\" maxSize={10 * MB} multiple onFiles={upload}\n  onReject={(r) => toast(r.map((x) => x.reason).join(' '), 'error')} />\n\n// Drop files anywhere on a page; nothing shows until a drag with files enters it.\n<FileDrop multiple onFiles={attach} label=\"Drop to attach\">\n  <PageBody />\n</FileDrop>"
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "RadioGroup",
+      "description": "One choice from 2–5 visible options, each with an optional hint. Signal dot, never the native radio.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { RadioGroup } from '@/components/ui/radio-group';\n\n<RadioGroup value={plan} onValueChange={setPlan} aria-label=\"Plan\" options={[\n  { value: 'free', label: 'Free', hint: 'Up to 3 projects' },\n  { value: 'team', label: 'Team', hint: 'Unlimited projects, 5 seats' },\n]} />\n// orientation=\"horizontal\" for short labels in one row."
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "ToggleGroup",
+      "description": "A row of h-7 toggle buttons for one value (view, alignment) or several (bold, italic). Icon-only items get a title and aria-label. For panels of content use Tabs.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { ToggleGroup } from '@/components/ui/toggle-group';\n\n<ToggleGroup value={view} onValueChange={setView} aria-label=\"View\" items={[\n  { value: 'list', label: 'List', icon: <List /> },\n  { value: 'board', label: 'Board', icon: <Kanban /> },\n]} />\n<ToggleGroup multiple value={marks} onValueChange={setMarks} items={[{ value: 'bold', label: 'Bold', icon: <Bold /> }, …]} />"
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Slider",
+      "description": "A number in a range, one thumb or two for a range. Show the value next to it.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Slider } from '@/components/ui/slider';\n\n<Slider value={[volume]} onValueChange={([v]) => setVolume(v)} max={100} aria-label=\"Volume\" />\n<Slider value={price} onValueChange={setPrice} min={0} max={500} step={10} aria-label=\"Price\" />  // [min, max]"
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Progress",
+      "description": "A 4px bar for known progress (0..1), or a moving stripe when value is null. Say what it measures and the number next to it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Progress } from '@/components/ui/progress';\n\n<div className=\"flex justify-between text-[12px]\"><span>Storage</span><span className=\"text-faint\">3.2 of 5 GB</span></div>\n<Progress value={3.2 / 5} aria-label=\"Storage\" />\n<Progress value={null} aria-label=\"Syncing\" />  // unknown length"
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Skeleton",
+      "description": "Muted blocks that stand in for content while it loads; SkeletonRows for lists and tables. Match the real layout so nothing jumps.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Skeleton, SkeletonRows } from '@/components/ui/skeleton';\n\n{loading ? <SkeletonRows count={6} /> : <Table … />}\n<Skeleton className=\"h-4 w-40\" />\n// Show it only after ~300 ms, so fast loads do not flash."
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Avatar / AvatarStack",
+      "description": "A person: the photo, or initials on a stable soft colour. AvatarStack overlaps several with a +n.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "pill",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Avatar, AvatarStack } from '@/components/ui/avatar';\n\n<Avatar name=\"Mara Quist\" src={user.photo} size=\"sm\" />   // xs 20 · sm 24 · md 32 · lg 40\n<AvatarStack people={members} max={3} />"
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Breadcrumb",
+      "description": "Where a page sits: Workspace › Projects › Page. The last crumb is the current page; long paths fold the middle into a … menu.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "menu",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Breadcrumb } from '@/components/ui/breadcrumb';\n\n<Breadcrumb items={[\n  { label: 'Workspace', icon: <Home />, onClick: () => go('home') },\n  { label: 'Projects', onClick: () => go('p1') },\n  { label: 'Launch plan' },          // current page\n]} max={4} />"
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Sheet",
+      "description": "A panel that slides in from the right, left or bottom and blocks the page, with a pinned footer for actions. To show a record beside a list without blocking it, use PeekPanel.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Sheet } from '@/components/ui/sheet';\n\n<Sheet open={open} onOpenChange={setOpen} title=\"Workspace settings\" side=\"right\" width={420}\n  footer={<><Button onClick={() => setOpen(false)}>Cancel</Button><Button variant=\"primary\" onClick={save}>Save</Button></>}>\n  …fields…\n</Sheet>"
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Collapsible",
+      "description": "A section that folds (Advanced settings, a sidebar group), with an optional count and hover actions.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Collapsible } from '@/components/ui/collapsible';\n\n<Collapsible title=\"Favourites\" count={4} actions={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Add\"><Plus /></Button>}>\n  …rows…\n</Collapsible>\n<Collapsible title=\"Advanced\" defaultOpen={false}>…</Collapsible>"
+    },
+    {
+      "name": "callout",
+      "type": "registry:ui",
+      "category": "primitive",
+      "title": "Callout",
+      "description": "An inline message in the page: note, tip, warning or danger, with an icon, an optional title and action. For a passing result use a toast.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/callout.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Callout } from '@/components/ui/callout';\n\n<Callout tone=\"warning\" title=\"This deletes 12 rows\">They go to the trash for 30 days.</Callout>\n<Callout tone=\"danger\" title=\"Sync stopped\" action={<Button size=\"sm\" onClick={retry}>Retry</Button>}>The server did not answer.</Callout>"
     }
   ]
 }

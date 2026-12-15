@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group",
+  "type": "registry:ui",
+  "title": "ToggleGroup",
+  "description": "A row of h-7 toggle buttons for one value (view, alignment) or several (bold, italic). Icon-only items get a title and aria-label. For panels of content use Tabs.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [
+    "@sparse/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/toggle-group.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\nimport { ToggleGroup as T } from 'radix-ui';\nimport type { ReactNode } from 'react';\nimport { cn } from '@/lib/utils';\n\n/* A row of h-7 toggle buttons: one value (a view switch, text alignment) or several (bold, italic).\n   For switching between panels of content, use Tabs.\n   <ToggleGroup value={align} onValueChange={setAlign} items={[{ value: 'left', icon: <AlignLeft />, label: 'Align left' }, …]} />\n   <ToggleGroup multiple value={marks} onValueChange={setMarks} items={…} /> */\n\nexport interface ToggleItem {\n  value: string;\n  /** Shown as text, or as the accessible name when there is an icon only. */\n  label: string;\n  icon?: ReactNode;\n  /** Show the label next to the icon. */\n  showLabel?: boolean;\n  disabled?: boolean;\n}\n\ntype Props = { items: ToggleItem[]; className?: string; 'aria-label'?: string } & ({ multiple?: false; value: string; onValueChange(v: string): void } | { multiple: true; value: string[]; onValueChange(v: string[]): void });\n\nconst item =\n  'inline-flex h-7 min-w-7 items-center justify-center gap-1.5 rounded-[5px] px-2 text-[12.5px] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50 data-[state=on]:bg-card data-[state=on]:text-foreground data-[state=on]:shadow-xs [&_svg]:size-4 [&_svg]:shrink-0';\n\nexport function ToggleGroup(props: Props) {\n  const { items, className } = props;\n  const children = items.map((i) => (\n    <T.Item key={i.value} value={i.value} disabled={i.disabled} aria-label={i.label} title={i.icon && !i.showLabel ? i.label : undefined} className={cn(item, i.icon && !i.showLabel && 'px-0')}>\n      {i.icon}\n      {(!i.icon || i.showLabel) && i.label}\n    </T.Item>\n  ));\n  const root = cn('inline-flex items-center gap-0.5 rounded-md bg-muted p-0.5', className);\n  if (props.multiple)\n    return (\n      <T.Root type=\"multiple\" value={props.value} onValueChange={props.onValueChange} aria-label={props['aria-label']} className={root}>\n        {children}\n      </T.Root>\n    );\n  return (\n    // An empty value means the user clicked the chosen item again: keep the choice.\n    <T.Root type=\"single\" value={props.value} onValueChange={(v) => v && props.onValueChange(v)} aria-label={props['aria-label']} className={root}>\n      {children}\n    </T.Root>\n  );\n}\n"
+    }
+  ],
+  "docs": "import { ToggleGroup } from '@/components/ui/toggle-group';\n\n<ToggleGroup value={view} onValueChange={setView} aria-label=\"View\" items={[\n  { value: 'list', label: 'List', icon: <List /> },\n  { value: 'board', label: 'Board', icon: <Kanban /> },\n]} />\n<ToggleGroup multiple value={marks} onValueChange={setMarks} items={[{ value: 'bold', label: 'Bold', icon: <Bold /> }, …]} />",
+  "categories": [
+    "primitive"
+  ]
+}

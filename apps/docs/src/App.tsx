@@ -13,6 +13,7 @@ import manifest from '../../../registry.json';
 import { demos } from './demos';
 import { dataDemos } from './demos-data';
 import { moreDemos } from './demos-more';
+import { primDemos } from './demos-prims';
 
 interface Item {
   name: string;
@@ -91,7 +92,7 @@ function Overview({ go }: { go(name: string): void }) {
 }
 
 function ItemPage({ item }: { item: Item }) {
-  const Demo = demos[item.name] ?? dataDemos[item.name] ?? moreDemos[item.name];
+  const Demo = demos[item.name] ?? dataDemos[item.name] ?? moreDemos[item.name] ?? primDemos[item.name];
   const install = item.category === 'foundation' ? 'pnpm dlx sparse-ui init' : `pnpm dlx sparse-ui add ${item.name}`;
   return (
     <div className="mx-auto max-w-4xl space-y-5 px-6 py-6">

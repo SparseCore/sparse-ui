@@ -44,6 +44,16 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog �
 - context-menu: Right-click menu with the parts and look of Menu (icons, shortcuts, check items, labels, submenus, danger). For a plain action list shown both as ⋯ and right-click, use action-menu.
 - sortable-list: A list reordered by dragging a grip, or with ArrowUp/ArrowDown on the focused grip. A signal line shows the landing slot. Native drag and drop, no library.
 - drop-zone: DropZone: a dashed area for files that also opens the picker on click or Enter. FileDrop: wraps any area and shows an overlay only while files are dragged over it. Both check accept and maxSize.
+- radio-group: One choice from 2–5 visible options, each with an optional hint. Signal dot, never the native radio.
+- toggle-group: A row of h-7 toggle buttons for one value (view, alignment) or several (bold, italic). Icon-only items get a title and aria-label. For panels of content use Tabs.
+- slider: A number in a range, one thumb or two for a range. Show the value next to it.
+- progress: A 4px bar for known progress (0..1), or a moving stripe when value is null. Say what it measures and the number next to it.
+- skeleton: Muted blocks that stand in for content while it loads; SkeletonRows for lists and tables. Match the real layout so nothing jumps.
+- avatar: A person: the photo, or initials on a stable soft colour. AvatarStack overlaps several with a +n.
+- breadcrumb: Where a page sits: Workspace › Projects › Page. The last crumb is the current page; long paths fold the middle into a … menu.
+- sheet: A panel that slides in from the right, left or bottom and blocks the page, with a pinned footer for actions. To show a record beside a list without blocking it, use PeekPanel.
+- collapsible: A section that folds (Advanced settings, a sidebar group), with an optional count and hover actions.
+- callout: An inline message in the page: note, tip, warning or danger, with an icon, an optional title and action. For a passing result use a toast.
 
 ## Patterns (only when the app needs that structure)
 
@@ -810,4 +820,129 @@ import { DropZone, FileDrop, MB } from '@/components/ui/drop-zone';
 <FileDrop multiple onFiles={attach} label="Drop to attach">
   <PageBody />
 </FileDrop>
+```
+
+## RadioGroup (`radio-group`)
+
+One choice from 2–5 visible options, each with an optional hint. Signal dot, never the native radio.
+
+```tsx
+import { RadioGroup } from '@/components/ui/radio-group';
+
+<RadioGroup value={plan} onValueChange={setPlan} aria-label="Plan" options={[
+  { value: 'free', label: 'Free', hint: 'Up to 3 projects' },
+  { value: 'team', label: 'Team', hint: 'Unlimited projects, 5 seats' },
+]} />
+// orientation="horizontal" for short labels in one row.
+```
+
+## ToggleGroup (`toggle-group`)
+
+A row of h-7 toggle buttons for one value (view, alignment) or several (bold, italic). Icon-only items get a title and aria-label. For panels of content use Tabs.
+
+```tsx
+import { ToggleGroup } from '@/components/ui/toggle-group';
+
+<ToggleGroup value={view} onValueChange={setView} aria-label="View" items={[
+  { value: 'list', label: 'List', icon: <List /> },
+  { value: 'board', label: 'Board', icon: <Kanban /> },
+]} />
+<ToggleGroup multiple value={marks} onValueChange={setMarks} items={[{ value: 'bold', label: 'Bold', icon: <Bold /> }, …]} />
+```
+
+## Slider (`slider`)
+
+A number in a range, one thumb or two for a range. Show the value next to it.
+
+```tsx
+import { Slider } from '@/components/ui/slider';
+
+<Slider value={[volume]} onValueChange={([v]) => setVolume(v)} max={100} aria-label="Volume" />
+<Slider value={price} onValueChange={setPrice} min={0} max={500} step={10} aria-label="Price" />  // [min, max]
+```
+
+## Progress (`progress`)
+
+A 4px bar for known progress (0..1), or a moving stripe when value is null. Say what it measures and the number next to it.
+
+```tsx
+import { Progress } from '@/components/ui/progress';
+
+<div className="flex justify-between text-[12px]"><span>Storage</span><span className="text-faint">3.2 of 5 GB</span></div>
+<Progress value={3.2 / 5} aria-label="Storage" />
+<Progress value={null} aria-label="Syncing" />  // unknown length
+```
+
+## Skeleton (`skeleton`)
+
+Muted blocks that stand in for content while it loads; SkeletonRows for lists and tables. Match the real layout so nothing jumps.
+
+```tsx
+import { Skeleton, SkeletonRows } from '@/components/ui/skeleton';
+
+{loading ? <SkeletonRows count={6} /> : <Table … />}
+<Skeleton className="h-4 w-40" />
+// Show it only after ~300 ms, so fast loads do not flash.
+```
+
+## Avatar / AvatarStack (`avatar`)
+
+A person: the photo, or initials on a stable soft colour. AvatarStack overlaps several with a +n.
+
+```tsx
+import { Avatar, AvatarStack } from '@/components/ui/avatar';
+
+<Avatar name="Mara Quist" src={user.photo} size="sm" />   // xs 20 · sm 24 · md 32 · lg 40
+<AvatarStack people={members} max={3} />
+```
+
+## Breadcrumb (`breadcrumb`)
+
+Where a page sits: Workspace › Projects › Page. The last crumb is the current page; long paths fold the middle into a … menu.
+
+```tsx
+import { Breadcrumb } from '@/components/ui/breadcrumb';
+
+<Breadcrumb items={[
+  { label: 'Workspace', icon: <Home />, onClick: () => go('home') },
+  { label: 'Projects', onClick: () => go('p1') },
+  { label: 'Launch plan' },          // current page
+]} max={4} />
+```
+
+## Sheet (`sheet`)
+
+A panel that slides in from the right, left or bottom and blocks the page, with a pinned footer for actions. To show a record beside a list without blocking it, use PeekPanel.
+
+```tsx
+import { Sheet } from '@/components/ui/sheet';
+
+<Sheet open={open} onOpenChange={setOpen} title="Workspace settings" side="right" width={420}
+  footer={<><Button onClick={() => setOpen(false)}>Cancel</Button><Button variant="primary" onClick={save}>Save</Button></>}>
+  …fields…
+</Sheet>
+```
+
+## Collapsible (`collapsible`)
+
+A section that folds (Advanced settings, a sidebar group), with an optional count and hover actions.
+
+```tsx
+import { Collapsible } from '@/components/ui/collapsible';
+
+<Collapsible title="Favourites" count={4} actions={<Button variant="ghost" size="icon-sm" aria-label="Add"><Plus /></Button>}>
+  …rows…
+</Collapsible>
+<Collapsible title="Advanced" defaultOpen={false}>…</Collapsible>
+```
+
+## Callout (`callout`)
+
+An inline message in the page: note, tip, warning or danger, with an icon, an optional title and action. For a passing result use a toast.
+
+```tsx
+import { Callout } from '@/components/ui/callout';
+
+<Callout tone="warning" title="This deletes 12 rows">They go to the trash for 30 days.</Callout>
+<Callout tone="danger" title="Sync stopped" action={<Button size="sm" onClick={retry}>Retry</Button>}>The server did not answer.</Callout>
 ```

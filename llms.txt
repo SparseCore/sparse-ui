@@ -44,6 +44,16 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog �
 - context-menu: Right-click menu with the parts and look of Menu (icons, shortcuts, check items, labels, submenus, danger). For a plain action list shown both as ⋯ and right-click, use action-menu.
 - sortable-list: A list reordered by dragging a grip, or with ArrowUp/ArrowDown on the focused grip. A signal line shows the landing slot. Native drag and drop, no library.
 - drop-zone: DropZone: a dashed area for files that also opens the picker on click or Enter. FileDrop: wraps any area and shows an overlay only while files are dragged over it. Both check accept and maxSize.
+- radio-group: One choice from 2–5 visible options, each with an optional hint. Signal dot, never the native radio.
+- toggle-group: A row of h-7 toggle buttons for one value (view, alignment) or several (bold, italic). Icon-only items get a title and aria-label. For panels of content use Tabs.
+- slider: A number in a range, one thumb or two for a range. Show the value next to it.
+- progress: A 4px bar for known progress (0..1), or a moving stripe when value is null. Say what it measures and the number next to it.
+- skeleton: Muted blocks that stand in for content while it loads; SkeletonRows for lists and tables. Match the real layout so nothing jumps.
+- avatar: A person: the photo, or initials on a stable soft colour. AvatarStack overlaps several with a +n.
+- breadcrumb: Where a page sits: Workspace › Projects › Page. The last crumb is the current page; long paths fold the middle into a … menu.
+- sheet: A panel that slides in from the right, left or bottom and blocks the page, with a pinned footer for actions. To show a record beside a list without blocking it, use PeekPanel.
+- collapsible: A section that folds (Advanced settings, a sidebar group), with an optional count and hover actions.
+- callout: An inline message in the page: note, tip, warning or danger, with an icon, an optional title and action. For a passing result use a toast.
 
 ## Patterns (only when the app needs that structure)
 
