@@ -8,13 +8,25 @@ import { Tip } from '@/components/ui/tooltip';
    Render it as the last child of a flex row (PageFrame's `side` does this): it measures that row and always
    leaves the main surface at least MIN_MAIN px. */
 
-const PEEK_KEY = 'peek-width';
 const MIN_MAIN = 440;
 const MIN_PANEL = 340;
 
-export function PeekPanel({ label, onClose, toolbar, children }: { label: string; onClose(): void; toolbar?: ReactNode; children: ReactNode }) {
+export function PeekPanel({
+  label,
+  onClose,
+  toolbar,
+  children,
+  storageKey = 'peek-width',
+}: {
+  label: string;
+  onClose(): void;
+  toolbar?: ReactNode;
+  children: ReactNode;
+  /** localStorage key for the dragged width. Give each kind of panel its own. */
+  storageKey?: string;
+}) {
   const ref = useRef<HTMLElement>(null);
-  const [width, setWidth] = useState(() => (typeof localStorage === 'undefined' ? 0 : Number(localStorage.getItem(PEEK_KEY))) || 560);
+  const [width, setWidth] = useState(() => (typeof localStorage === 'undefined' ? 0 : Number(localStorage.getItem(storageKey))) || 560);
   const [room, setRoom] = useState(Infinity);
   useEffect(() => {
     const row = ref.current?.parentElement;
@@ -33,7 +45,7 @@ export function PeekPanel({ label, onClose, toolbar, children }: { label: string
     const up = (ev: PointerEvent) => {
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
-      localStorage.setItem(PEEK_KEY, String(next(ev)));
+      localStorage.setItem(storageKey, String(next(ev)));
     };
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);

@@ -45,6 +45,7 @@ export function DataTable<T extends { id: string }>({
   emptyText,
   searchRef,
   footer,
+  keyboard = true,
 }: {
   label: string;
   rows: T[];
@@ -62,6 +63,8 @@ export function DataTable<T extends { id: string }>({
   emptyText?: ReactNode;
   searchRef?: RefObject<HTMLInputElement | null>;
   footer?: ReactNode;
+  /** J/K, ↑/↓, / , Esc and X on the window. Turn off for a second table on the page, so keys move one table. */
+  keyboard?: boolean;
 }) {
   const tableRef = useRef<HTMLDivElement>(null);
   const [closed, setClosed] = useState(new Set<string>());
@@ -71,6 +74,7 @@ export function DataTable<T extends { id: string }>({
   const ordered = groups ? groups.flatMap((g) => (closed.has(g.key) ? [] : g.rows)) : rows;
 
   useEffect(() => {
+    if (!keyboard) return;
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       const typing = t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable;
