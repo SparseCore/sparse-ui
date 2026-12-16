@@ -29,7 +29,7 @@ export function Breadcrumb({ items, max = 4, className }: { items: Crumb[]; /** 
       </>
     );
     const cls = 'flex h-6 min-w-0 max-w-48 items-center gap-1 rounded px-1 [&_svg]:size-3.5 [&_svg]:shrink-0';
-    if (last) return <span aria-current="page" className={cn(cls, 'font-medium text-foreground')}>{body}</span>;
+    if (last) return <span aria-current="page" className={cn(cls, 'shrink-0 font-medium text-foreground')}>{body}</span>;
     if (c.href) return <a href={c.href} onClick={c.onClick && ((e) => (e.preventDefault(), c.onClick!()))} className={cn(cls, 'text-muted-foreground hover:bg-hover hover:text-foreground')}>{body}</a>;
     return <button type="button" onClick={c.onClick} className={cn(cls, 'text-muted-foreground hover:bg-hover hover:text-foreground')}>{body}</button>;
   };

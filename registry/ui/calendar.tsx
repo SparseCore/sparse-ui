@@ -27,6 +27,11 @@ export function Calendar({ className, classNames, showOutsideDays = true, ...pro
         day_button:
           'flex size-8 items-center justify-center rounded-md tabular-nums outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring/40 aria-selected:hover:bg-signal',
         selected: '[&>button]:bg-signal [&>button]:font-semibold [&>button]:text-white dark:[&>button]:text-[oklch(0.18_0.01_60)]',
+        // Ranges: solid ends, a soft band through the days between (the cells join, the buttons go clear).
+        range_start: 'rounded-l-md bg-signal-soft',
+        range_end: 'rounded-r-md bg-signal-soft',
+        range_middle:
+          'bg-signal-soft [&>button]:rounded-none [&>button]:bg-transparent! [&>button]:font-normal! [&>button]:text-foreground! dark:[&>button]:text-foreground! [&>button]:hover:bg-signal/15!',
         today: '[&>button]:font-semibold [&>button]:text-signal [&>button]:ring-1 [&>button]:ring-signal/40 aria-selected:[&>button]:text-white',
         outside: 'text-faint',
         disabled: 'text-faint opacity-50',
