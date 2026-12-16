@@ -42,13 +42,16 @@ export function PdfViewer({ src, fileName, className }: { src: string; fileName?
     let destroy: (() => void) | undefined;
     setDoc(null);
     setFailed(false);
+    setZoom('fit');
     loadPdfjs()
       .then(async (lib) => {
+        // Closed while pdf.js was still downloading: start nothing.
+        if (cancelled) return;
         const task = lib.getDocument({ url: src, withCredentials: true });
         destroy = () => void task.destroy();
         const loaded = await task.promise;
         const first = await loaded.getPage(1);
-        if (cancelled) return;
+        if (cancelled) return void task.destroy();
         setPageWidth(first.getViewport({ scale: 1 }).width);
         setCurrent(1);
         setDoc(loaded);
@@ -174,18 +177,22 @@ function PdfPage({
   useEffect(() => {
     let task: RenderTask | undefined;
     let cancelled = false;
-    void doc.getPage(number).then((page) => {
-      if (cancelled || !canvas.current) return;
-      const viewport = page.getViewport({ scale });
-      // Draw at device pixels so text stays sharp on high-density screens.
-      const ratio = window.devicePixelRatio || 1;
-      const el = canvas.current;
-      el.width = Math.floor(viewport.width * ratio);
-      el.height = Math.floor(viewport.height * ratio);
-      setSize({ w: viewport.width, h: viewport.height });
-      task = page.render({ canvas: el, viewport, transform: ratio === 1 ? undefined : [ratio, 0, 0, ratio, 0, 0] });
-      task.promise.catch(() => undefined);
-    });
+    void doc
+      .getPage(number)
+      .then((page) => {
+        if (cancelled || !canvas.current) return;
+        const viewport = page.getViewport({ scale });
+        // Draw at device pixels so text stays sharp on high-density screens.
+        const ratio = window.devicePixelRatio || 1;
+        const el = canvas.current;
+        el.width = Math.floor(viewport.width * ratio);
+        el.height = Math.floor(viewport.height * ratio);
+        setSize({ w: viewport.width, h: viewport.height });
+        task = page.render({ canvas: el, viewport, transform: ratio === 1 ? undefined : [ratio, 0, 0, ratio, 0, 0] });
+        task.promise.catch(() => undefined);
+      })
+      // The document was destroyed while this page loaded (the viewer closed).
+      .catch(() => undefined);
     return () => {
       cancelled = true;
       task?.cancel();
