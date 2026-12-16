@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Blocks, BookOpen, Box, Check, ChevronLeft, ChevronRight, Copy, LayoutTemplate, Palette, Sparkles, Wind } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Blocks, BookOpen, Box, Check, ChevronLeft, ChevronRight, Code2, Copy, Eye, LayoutTemplate, Palette, Sparkles, Wind } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { CommandPalette } from '@/components/ui/command-palette';
@@ -17,6 +17,8 @@ import { moreDemos } from './demos-more';
 import { primDemos } from './demos-prims';
 import { useHighlighted } from './highlight';
 import { motionDemos } from './demos-motion';
+import { examplesFor, type Example } from './examples';
+import { Tabs } from '@/components/ui/tabs';
 
 interface Item {
   name: string;
@@ -151,8 +153,45 @@ function PrevNext({ at, go, compact }: { at: string; go(name: string): void; com
   );
 }
 
+/** One example: title, then a Preview / Code switch over the live preview or its own source. */
+function ExampleBlock({ example }: { example: Example }) {
+  const [view, setView] = useState('preview');
+  const { Component } = example;
+  return (
+    <section id={example.id} className="scroll-mt-4 space-y-2">
+      <div className="flex items-end gap-3">
+        <div className="min-w-0 flex-1">
+          <h3 className="text-[13px] font-medium">{example.title}</h3>
+          {example.description && <p className="text-[12px] text-muted-foreground">{example.description}</p>}
+        </div>
+        <Tabs
+          variant="segmented"
+          aria-label={`${example.title}: view`}
+          value={view}
+          onValueChange={setView}
+          items={[
+            { value: 'preview', label: 'Preview', icon: <Eye /> },
+            { value: 'code', label: 'Code', icon: <Code2 /> },
+          ]}
+        />
+      </div>
+      {view === 'preview' ? (
+        <div className="rounded-lg border border-border bg-card p-5">
+          <ErrorBoundary resetKey={example.id} onHome={() => location.reload()}>
+            <Component />
+          </ErrorBoundary>
+        </div>
+      ) : (
+        <Code language="tsx">{example.code}</Code>
+      )}
+    </section>
+  );
+}
+
 function ItemPage({ item, go }: { item: Item; go(name: string): void }) {
-  const Demo = demos[item.name] ?? dataDemos[item.name] ?? moreDemos[item.name] ?? primDemos[item.name] ?? motionDemos[item.name];
+  const examples = examplesFor(item.name);
+  // Items without an example file yet keep their single demo.
+  const Demo = examples.length ? undefined : (demos[item.name] ?? dataDemos[item.name] ?? moreDemos[item.name] ?? primDemos[item.name] ?? motionDemos[item.name]);
   const install = item.category === 'foundation' ? 'pnpm dlx sparse-ui init' : `pnpm dlx sparse-ui add ${item.name}`;
   return (
     <div className="mx-auto max-w-4xl space-y-5 px-6 py-6">
@@ -178,9 +217,17 @@ function ItemPage({ item, go }: { item: Item; go(name: string): void }) {
         <Code label="Copy command" language="sh">{install}</Code>
         {item.registryDependencies?.length ? <div className="text-[11.5px] text-faint">Also installs: {item.registryDependencies.join(', ')}</div> : null}
       </div>
+      {examples.length > 0 && (
+        <div className="space-y-6">
+          <SectionLabel>Examples</SectionLabel>
+          {examples.map((e) => (
+            <ExampleBlock key={e.id} example={e} />
+          ))}
+        </div>
+      )}
       {item.docs && (
         <div className="space-y-1">
-          <SectionLabel>Usage</SectionLabel>
+          <SectionLabel>{examples.length ? 'API at a glance' : 'Usage'}</SectionLabel>
           <Code language="tsx">{item.docs}</Code>
         </div>
       )}

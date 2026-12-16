@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { LoaderCircle } from 'lucide-react';
-import { forwardRef, type ButtonHTMLAttributes } from 'react';
+import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 /** One `primary` per view. `default` is the bordered workhorse, `ghost` for toolbars and icons. */
@@ -47,3 +47,20 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ),
 );
 Button.displayName = 'Button';
+
+/** Buttons joined into one control: a split "Save | ⌄" or a small toolbar. Children are Buttons (or Tips
+    around them) of the default variant; borders overlap so the seams stay 1px. */
+export function ButtonGroup({ children, className, 'aria-label': ariaLabel }: { children: ReactNode; className?: string; 'aria-label'?: string }) {
+  return (
+    <div
+      role="group"
+      aria-label={ariaLabel}
+      className={cn(
+        'inline-flex items-center [&>*]:rounded-none [&>*]:focus-visible:z-10 [&>*:first-child]:rounded-l-md [&>*:last-child]:rounded-r-md [&>*:not(:first-child)]:-ml-px',
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+}

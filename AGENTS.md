@@ -73,6 +73,13 @@ The copied files belong to the app: change them when the app needs it, but keep 
 the rules. If you need a new primitive, build it from the same tokens and sizes (look at `button.tsx`,
 `input.tsx` and `menu.tsx` for the pattern) rather than pulling in another component library.
 
+## Working on the kit itself
+
+Every registry item has `apps/docs/src/examples/<name>.tsx`: at least 3 examples, each an exported function
+under a `/** Title` doc comment. The gallery shows each example's own source, so write them as code an app
+would copy. `pnpm check` runs the typecheck, the icon check (Lucide only, no text symbols as icons) and the
+examples check (coverage, and every shown snippet compiles on its own).
+
 ## Without the CLI
 
 Each item is a JSON file in `public/r/<name>.json` (shadcn registry-item format, file contents inlined).

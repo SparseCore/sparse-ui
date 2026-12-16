@@ -5,3 +5,4 @@ packages/cli/AGENTS.md
 packages/cli/README.md
 *.log
 .DS_Store
+apps/docs/.examples-check

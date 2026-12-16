@@ -276,7 +276,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => appl
 Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px. `loading` keeps the label, shows a spinner and disables it.
 
 ```tsx
-import { Button } from '@/components/ui/button';
+import { Button, ButtonGroup } from '@/components/ui/button';
 
 <Button variant="primary"><Plus /> Add files</Button>
 <Button>Cancel</Button>
@@ -284,6 +284,7 @@ import { Button } from '@/components/ui/button';
 <Button variant="danger"><Trash2 /> Delete</Button>
 
 Icons go inside as children (Lucide, auto-sized). Label by the action, with no `…`. While a form submits: <Button variant="primary" type="submit" loading={form.processing}>Save</Button>.
+<ButtonGroup aria-label="Text style"><Button size="icon" aria-label="Bold"><Bold /></Button>…</ButtonGroup>
 ```
 
 ## Input / Textarea (`input`)
@@ -305,6 +306,8 @@ Form field wrapper: 12px label above, 11.5px faint hint below.
 import { Field } from '@/components/ui/field';
 
 <Field label="Name" hint="Shown in the sidebar."><Input /></Field>
+<Field label="Email" error={error}><Input aria-invalid={!!error} /></Field>  // error replaces the hint, red
+<Field label="Plan" group><RadioGroup … /></Field>  // group: several controls, not a <label>
 ```
 
 ## Select (`select`)
@@ -409,6 +412,7 @@ Empty state: 32px faint icon, title, one sentence saying what to do next.
 import { Empty } from '@/components/ui/empty';
 
 <Empty icon={FileText} title="No documents yet">Drop files here or press Add files.</Empty>
+<Empty size="sm" icon={Search} title="No matches" />  // small panels, popovers, table bodies
 ```
 
 ## SectionLabel (`section-label`)
@@ -528,7 +532,7 @@ System / Light / Dark segmented switch for settings, and a 28px light/dark icon 
 ```tsx
 import { ThemeSwitch, ThemeToggle } from '@/components/ui/theme-switch';
 
-<Field label="Theme"><ThemeSwitch /></Field>
+<Field label="Theme" group><ThemeSwitch /></Field>
 <ThemeToggle />
 ```
 
@@ -631,6 +635,7 @@ import { CommandPalette, type PaletteCommand } from '@/components/ui/command-pal
 const [palette, setPalette] = useState(false);
 const commands: PaletteCommand[] = [{ id: 'new', keywords: 'create add', label: 'New page', icon: Plus, run: newPage }];
 <CommandPalette open={palette} setOpen={setPalette} commands={commands} />
+// hotkey={false} for a second palette, so Ctrl/⌘K opens one only.
 ```
 
 ## Sidebar (`sidebar`)
@@ -703,6 +708,8 @@ import { Stat } from '@/components/ui/stat';
   <Stat icon={FileText} label="Documents" value={128} />
   <Stat icon={CalendarClock} label="Expiring" value={3} tone="text-amber" onClick={showExpiring} />
 </div>
+// As a filter: active marks the chosen tile; without onClick it is a plain tile.
+<Stat icon={CircleCheck} label="Valid" value={2} active={filter === 'valid'} onClick={() => setFilter('valid')} />
 ```
 
 ## DataTable (`data-table`)
@@ -719,6 +726,7 @@ const columns: Column<Row>[] = [
 ];
 <DataTable label="Documents" rows={rows} columns={columns} peek={peek} onPeek={setPeek} searchRef={search}
   emptyIcon={FileText} emptyTitle="No documents yet" emptyText="Drop files here or press Add." />
+// keyboard={false} on a second table on the page, so J/K move one table only.
 ```
 
 ## PeekPanel (`peek-panel`)
@@ -731,6 +739,7 @@ import { PeekPanel } from '@/components/ui/peek-panel';
 <PeekPanel label={cur.title} onClose={() => setPeek(undefined)} toolbar={<Button variant="ghost" size="icon" aria-label="Open"><ExternalLink /></Button>}>
   <div className="space-y-3 p-4">…<Prop …/></div>
 </PeekPanel>
+// storageKey: each kind of panel keeps its own dragged width (default 'peek-width').
 ```
 
 ## MonthCalendar (`month-calendar`)
