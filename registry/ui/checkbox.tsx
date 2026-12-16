@@ -13,7 +13,8 @@ export function Checkbox({
   'aria-label': ariaLabel,
 }: {
   checked: boolean | 'indeterminate';
-  onCheckedChange(v: boolean): void;
+  /** Omit for a display-only box (with `disabled`). */
+  onCheckedChange?(v: boolean): void;
   className?: string;
   disabled?: boolean;
   id?: string;
@@ -25,7 +26,7 @@ export function Checkbox({
       aria-label={ariaLabel}
       checked={checked}
       disabled={disabled}
-      onCheckedChange={(v) => onCheckedChange(v === true)}
+      onCheckedChange={(v) => onCheckedChange?.(v === true)}
       onClick={(e) => e.stopPropagation()}
       className={cn(
         'peer flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input bg-card shadow-xs outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-50',

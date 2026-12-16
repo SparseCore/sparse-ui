@@ -11,10 +11,10 @@
     {
       "path": "registry/ui/empty.tsx",
       "type": "registry:ui",
-      "content": "import type { LucideIcon } from 'lucide-react';\nimport type { ReactNode } from 'react';\n\n/** Every list or panel that can be empty shows this: icon, title, and what to do next. */\nexport function Empty({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children?: ReactNode }) {\n  return (\n    <div className=\"flex flex-col items-center justify-center gap-2 py-16 text-center\">\n      <Icon className=\"size-8 text-faint\" strokeWidth={1.5} />\n      <div className=\"text-[14px] font-medium\">{title}</div>\n      {children && <div className=\"max-w-sm text-[13px] text-muted-foreground\">{children}</div>}\n    </div>\n  );\n}\n"
+      "content": "import type { LucideIcon } from 'lucide-react';\nimport type { ReactNode } from 'react';\nimport { cn } from '@/lib/utils';\n\n/** Every list or panel that can be empty shows this: icon, title, and what to do next.\n    `size=\"sm\"` for small panels, popovers and table bodies. */\nexport function Empty({ icon: Icon, title, children, size = 'md', className }: { icon: LucideIcon; title: string; children?: ReactNode; size?: 'sm' | 'md'; className?: string }) {\n  const sm = size === 'sm';\n  return (\n    <div className={cn('flex flex-col items-center justify-center text-center', sm ? 'gap-1.5 py-6' : 'gap-2 py-16', className)}>\n      <Icon className={cn('text-faint', sm ? 'size-5' : 'size-8')} strokeWidth={1.5} />\n      <div className={cn('font-medium', sm ? 'text-[13px]' : 'text-[14px]')}>{title}</div>\n      {children && <div className={cn('max-w-sm text-muted-foreground', sm ? 'text-[12px]' : 'text-[13px]')}>{children}</div>}\n    </div>\n  );\n}\n"
     }
   ],
-  "docs": "import { Empty } from '@/components/ui/empty';\n\n<Empty icon={FileText} title=\"No documents yet\">Drop files here or press Add files.</Empty>",
+  "docs": "import { Empty } from '@/components/ui/empty';\n\n<Empty icon={FileText} title=\"No documents yet\">Drop files here or press Add files.</Empty>\n<Empty size=\"sm\" icon={Search} title=\"No matches\" />  // small panels, popovers, table bodies",
   "categories": [
     "primitive"
   ]
