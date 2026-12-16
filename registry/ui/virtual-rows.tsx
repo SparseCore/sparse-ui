@@ -1,6 +1,6 @@
 'use client';
 import { defaultRangeExtractor, useVirtualizer, type VirtualItem } from '@tanstack/react-virtual';
-import type { ReactNode, RefObject } from 'react';
+import { useEffect, useState, type ReactNode, type RefObject } from 'react';
 
 /* Long lists render only the rows near the view. Rows stay in normal flow (spacers above and below
    stand in for the rest), so sticky headers and frozen rows keep working. Heights are measured after
@@ -25,9 +25,16 @@ export interface VirtualRows {
 export function useVirtualRows(opts: { count: number; scroll: RefObject<HTMLElement | null>; estimate: (i: number) => number; margin?: number; pinned?: number }): VirtualRows {
   const { count, scroll, estimate, margin = 0, pinned = 0 } = opts;
   const enabled = count > VIRTUAL_MIN;
+  // The scroll box is often an ancestor: on first mount its ref is attached only after this component's
+  // layout pass, so the virtualizer would see null and never watch scrolling. Hold the element in state
+  // and read the ref again after every commit (a passive effect runs once all refs are attached).
+  const [el, setEl] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    if (scroll.current !== el) setEl(scroll.current);
+  });
   const v = useVirtualizer({
     count,
-    getScrollElement: () => scroll.current,
+    getScrollElement: () => el,
     estimateSize: estimate,
     overscan: 12,
     scrollMargin: margin,
