@@ -61,6 +61,7 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog â
 - sidebar: PATTERN, only for apps with several top-level views: 248px sidebar with workspace header, search row, h-7 nav, collapsible sections, footer with theme toggle.
 - page-frame: PATTERN: h-12 page header with Space Mono title and actions, scrolling body, optional side preview.
 - hover-preview: PATTERN: 320px hover card for names of records in text or lists.
+- pdf-viewer: Preview a PDF before downloading it: pages stacked in a scroll box, fit to width, zoom steps, page count and a Download button. pdf.js loads on first open. The file must be same-origin; proxy third-party files through your server.
 - stat: PATTERN: dashboard tile with a 12px label and a 20px Space Mono tabular value.
 - data-table: PATTERN: Notion-like grid table with sticky header, sortable columns, groups, selection, J/K/X/'/' keys and empty state.
 - peek-panel: PATTERN: resizable side preview (h-9 toolbar, saved width, leaves the list â‰¥ 440px).

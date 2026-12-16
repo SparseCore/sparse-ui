@@ -10,6 +10,7 @@ import { useConfirm } from '@/components/ui/confirm';
 import { ContextMenu, ContextMenuCheckItem, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuSub } from '@/components/ui/context-menu';
 import { Editor, type EditorHandle, type PageLink } from '@/components/ui/editor';
 import { MarkdownView } from '@/components/ui/markdown-view';
+import { PdfViewer } from '@/components/ui/pdf-viewer';
 import { Tabs } from '@/components/ui/tabs';
 import { useToast } from '@/components/ui/toast';
 
@@ -152,6 +153,10 @@ function ComboboxDemo() {
 }
 
 const FILES = ['Lease agreement.pdf', 'Q4 budget.xlsx', 'Launch notes.md'];
+
+function PdfViewerDemo() {
+  return <PdfViewer src="/sample.pdf" fileName="Sample invoice.pdf" className="h-[520px]" />;
+}
 
 function ContextMenuDemo() {
   const toast = useToast();
@@ -346,4 +351,5 @@ export const moreDemos: Record<string, () => ReactNode> = {
   editor: EditorDemo,
   combobox: ComboboxDemo,
   'context-menu': ContextMenuDemo,
+  'pdf-viewer': PdfViewerDemo,
 };
