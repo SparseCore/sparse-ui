@@ -20,11 +20,37 @@ import { highlightSelectionMatches, search, searchKeymap } from '@codemirror/sea
 import { Annotation, Compartment, EditorState, StateEffect, StateField, type Extension, type Range } from '@codemirror/state';
 import { Decoration, EditorView, ViewPlugin, WidgetType, drawSelection, dropCursor, keymap, placeholder as cmPlaceholder, type DecorationSet, type ViewUpdate } from '@codemirror/view';
 import { tags as t } from '@lezer/highlight';
+import {
+  CalendarDays,
+  Code,
+  CodeXml,
+  Columns2,
+  Columns3,
+  FilePlus,
+  Heading1,
+  Heading2,
+  Heading3,
+  Image,
+  Info,
+  Link,
+  List,
+  ListChecks,
+  ListOrdered,
+  Minus,
+  Paperclip,
+  PenTool,
+  Plus,
+  Quote,
+  Table,
+  TriangleAlert,
+  createElement,
+  type IconNode,
+} from 'lucide';
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import { CalloutWidget, GridWidget, TableWidget } from './editor-blocks';
 import { CodeHeadWidget, codeStyle, findLanguage } from './editor-code';
 import { SHORTCUTS, formatKeymap, keyLabel, selectionBar } from './editor-format';
-import { SVG, hooks, links, rankGroups, type LinkKind } from './editor-links';
+import { SVG, defaultHooks, hooksFacet, hooksOf, links, openInTab, rankGroups, type EditorHooks, type LinkKind } from './editor-links';
 import { findBlocks, findGrids, findTables } from './editor-markdoc';
 import { FencePreviewWidget, IMG_RE, ImageWidget, findPreviewFences, modeSwitch, showsSource, sourceField } from './editor-media';
 import { cn } from '@/lib/utils';
@@ -55,9 +81,6 @@ const highlight = HighlightStyle.define([
 
 /* Widgets ------------------------------------------------------------- */
 
-/** Lower-case titles of pages that exist, for `[[Title]]` links; null when the app does not say. */
-let knownTitles: Set<string> | null = null;
-
 class ChipWidget extends WidgetType {
   readonly kind: LinkKind;
   readonly id: string;
@@ -71,13 +94,14 @@ class ChipWidget extends WidgetType {
   eq(o: ChipWidget) {
     return o.kind === this.kind && o.id === this.id && o.label === this.label;
   }
-  toDOM() {
+  toDOM(view: EditorView) {
+    const known = hooksOf(view.state).knownTitles;
     const el = document.createElement('span');
     el.className = 'pg-chip';
     el.dataset.kind = this.kind === 'title' ? 'page' : this.kind;
     el.dataset.id = this.id;
     el.dataset.link = this.kind;
-    if (this.kind === 'title' && knownTitles && !knownTitles.has(this.id.toLowerCase())) {
+    if (this.kind === 'title' && known && !known.has(this.id.toLowerCase())) {
       el.dataset.missing = 'true';
       el.title = 'No page has this title yet.';
     }
@@ -394,7 +418,7 @@ const blockField = StateField.define<DecorationSet>({
 
 /* Completion: [[ links and / blocks ------------------------------------ */
 
-type Opt = Completion & { glyph?: string; svg?: keyof typeof SVG };
+type Opt = Completion & { icon?: IconNode; svg?: keyof typeof SVG };
 
 /** What the completion sources read from the latest props. */
 interface Ctx {
@@ -435,7 +459,7 @@ function linkSource(getCtx: () => Ctx) {
       options.push({
         label: `New page "${q}"`,
         section: { name: 'Create', rank: 1 },
-        glyph: '+',
+        icon: Plus,
         apply: (view, _c, _f, to) => {
           replace(view, from, to, '');
           void create(q).then((p) => p && view.dispatch({ changes: { from, insert: pageLink(p) } }));
@@ -450,7 +474,7 @@ function linkSource(getCtx: () => Ctx) {
 interface SlashItem {
   label: string;
   detail: string;
-  glyph: string;
+  icon: IconNode;
   insert?: string;
   /** Where the cursor goes inside `insert` (default: the end). */
   cursor?: number;
@@ -465,27 +489,27 @@ const withKey = (md: string, shortcut: string) => {
   return key ? `${md}  ${keyLabel(key)}` : md;
 };
 const SLASH: SlashItem[] = [
-  { label: 'Heading 1', detail: withKey('#', 'Heading 1'), glyph: 'H1', insert: '# ' },
-  { label: 'Heading 2', detail: withKey('##', 'Heading 2'), glyph: 'H2', insert: '## ' },
-  { label: 'Heading 3', detail: withKey('###', 'Heading 3'), glyph: 'H3', insert: '### ' },
-  { label: 'Checklist', detail: withKey('- [ ]', 'Task'), glyph: '☐', insert: '- [ ] ' },
-  { label: 'Bulleted list', detail: withKey('-', 'Bulleted list'), glyph: '•', insert: '- ' },
-  { label: 'Numbered list', detail: withKey('1.', 'Numbered list'), glyph: '1.', insert: '1. ' },
-  { label: 'Quote', detail: withKey('>', 'Quote'), glyph: '❝', insert: '> ' },
-  { label: 'Divider', detail: '---', glyph: '—', insert: '---\n' },
-  { label: 'Code', detail: '```', glyph: '{}', insert: '```\n\n```', cursor: 4 },
-  { label: 'Simple table', detail: 'grid', glyph: '#', insert: '| Item | Notes |\n| --- | --- |\n|  |  |\n' },
-  { label: 'Columns: 2', detail: 'grid', glyph: '▥', insert: '{% grid %}\n{% column %}\n\n{% /column %}\n{% column %}\n\n{% /column %}\n{% /grid %}', cursor: 24 },
-  { label: 'Columns: 3', detail: 'grid', glyph: '▥', insert: '{% grid %}\n{% column %}\n\n{% /column %}\n{% column %}\n\n{% /column %}\n{% column %}\n\n{% /column %}\n{% /grid %}', cursor: 24 },
-  { label: 'SVG drawing', detail: '```svg', glyph: '◇', insert: '```svg\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60">\n  <rect width="120" height="60" rx="8" fill="#3b82f6"/>\n</svg>\n```', cursor: 7 },
-  { label: 'HTML block', detail: '```html', glyph: '<>', insert: '```html\n<p>Hello</p>\n```', cursor: 8 },
-  { label: 'Image from a link', detail: '![](https://)', glyph: '▨', insert: '![](https://)', cursor: 12 },
-  { label: 'Callout', detail: 'note', glyph: 'i', insert: '{% callout type="note" %}\n\n{% /callout %}', cursor: 26 },
-  { label: 'Warning callout', detail: 'warning', glyph: '!', insert: '{% callout type="warning" %}\n\n{% /callout %}', cursor: 29 },
-  { label: 'Due date', detail: '@today', glyph: '@', insert: '' },
-  { label: 'Link to page', detail: '[[', glyph: '↗', insert: '[[', then: 'link' },
-  { label: 'New page', detail: 'page', glyph: '+', then: 'new-page' },
-  { label: 'Attach file', detail: 'file', glyph: '⎘', then: 'attach' },
+  { label: 'Heading 1', detail: withKey('#', 'Heading 1'), icon: Heading1, insert: '# ' },
+  { label: 'Heading 2', detail: withKey('##', 'Heading 2'), icon: Heading2, insert: '## ' },
+  { label: 'Heading 3', detail: withKey('###', 'Heading 3'), icon: Heading3, insert: '### ' },
+  { label: 'Checklist', detail: withKey('- [ ]', 'Task'), icon: ListChecks, insert: '- [ ] ' },
+  { label: 'Bulleted list', detail: withKey('-', 'Bulleted list'), icon: List, insert: '- ' },
+  { label: 'Numbered list', detail: withKey('1.', 'Numbered list'), icon: ListOrdered, insert: '1. ' },
+  { label: 'Quote', detail: withKey('>', 'Quote'), icon: Quote, insert: '> ' },
+  { label: 'Divider', detail: '---', icon: Minus, insert: '---\n' },
+  { label: 'Code', detail: '```', icon: Code, insert: '```\n\n```', cursor: 4 },
+  { label: 'Simple table', detail: 'grid', icon: Table, insert: '| Item | Notes |\n| --- | --- |\n|  |  |\n' },
+  { label: 'Columns: 2', detail: 'grid', icon: Columns2, insert: '{% grid %}\n{% column %}\n\n{% /column %}\n{% column %}\n\n{% /column %}\n{% /grid %}', cursor: 24 },
+  { label: 'Columns: 3', detail: 'grid', icon: Columns3, insert: '{% grid %}\n{% column %}\n\n{% /column %}\n{% column %}\n\n{% /column %}\n{% column %}\n\n{% /column %}\n{% /grid %}', cursor: 24 },
+  { label: 'SVG drawing', detail: '```svg', icon: PenTool, insert: '```svg\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60">\n  <rect width="120" height="60" rx="8" fill="#3b82f6"/>\n</svg>\n```', cursor: 7 },
+  { label: 'HTML block', detail: '```html', icon: CodeXml, insert: '```html\n<p>Hello</p>\n```', cursor: 8 },
+  { label: 'Image from a link', detail: '![](https://)', icon: Image, insert: '![](https://)', cursor: 12 },
+  { label: 'Callout', detail: 'note', icon: Info, insert: '{% callout type="note" %}\n\n{% /callout %}', cursor: 26 },
+  { label: 'Warning callout', detail: 'warning', icon: TriangleAlert, insert: '{% callout type="warning" %}\n\n{% /callout %}', cursor: 29 },
+  { label: 'Due date', detail: '@today', icon: CalendarDays, insert: '' },
+  { label: 'Link to page', detail: '[[', icon: Link, insert: '[[', then: 'link' },
+  { label: 'New page', detail: 'page', icon: FilePlus, then: 'new-page' },
+  { label: 'Attach file', detail: 'file', icon: Paperclip, then: 'attach' },
 ];
 
 function slashSource(getCtx: () => Ctx) {
@@ -502,10 +526,12 @@ function slashSource(getCtx: () => Ctx) {
       from,
       filter: true,
       options: offered.map(
-        (s): Opt => ({
+        (s, i): Opt => ({
           label: s.label,
+          // Keep the list's own order (headings first) instead of A–Z; a typed filter still ranks.
+          boost: 40 - i,
           detail: s.detail,
-          glyph: s.glyph,
+          icon: s.icon,
           apply: (view, _c, afterSlash, to) => {
             const f = afterSlash - 1;
             // A pick can arrive twice (mousedown, then click): act only while the "/word" is
@@ -538,7 +564,7 @@ const optionIcon = {
     const el = document.createElement('span');
     el.className = 'pg-opt-icon';
     if (o.svg) el.innerHTML = SVG[o.svg];
-    else el.textContent = o.glyph ?? '';
+    else if (o.icon) el.append(createElement(o.icon));
     return el;
   },
   position: 20,
@@ -588,11 +614,14 @@ export interface EditorProps {
 const external = Annotation.define<boolean>();
 const lockExt = (on: boolean): Extension => [EditorState.readOnly.of(on), EditorView.editable.of(!on)];
 
-/** Points the shared widget hooks at one component's latest props. */
-function useHooks(p: Pick<EditorProps, 'onOpenLink' | 'assetUrl' | 'openUrl'>) {
-  hooks.openLink = (kind, id, full) => p.onOpenLink?.(kind, id, full);
-  hooks.assetUrl = (id) => p.assetUrl?.(id) ?? null;
-  hooks.openUrl = p.openUrl ?? ((url) => void window.open(url, '_blank', 'noopener,noreferrer'));
+/** This editor's widget hooks: one object for the editor's life, its fields set from the latest props. */
+function useHooks(p: Pick<EditorProps, 'onOpenLink' | 'assetUrl' | 'openUrl' | 'knownTitles'>): EditorHooks {
+  const h = useRef<EditorHooks>(defaultHooks()).current;
+  h.openLink = (kind, id, full) => p.onOpenLink?.(kind, id, full);
+  h.assetUrl = (id) => p.assetUrl?.(id) ?? null;
+  h.openUrl = p.openUrl ?? openInTab;
+  h.knownTitles = p.knownTitles ?? null;
+  return h;
 }
 
 export const Editor = forwardRef<EditorHandle, EditorProps>(function Editor(props, ref) {
@@ -601,8 +630,7 @@ export const Editor = forwardRef<EditorHandle, EditorProps>(function Editor(prop
   const lock = useRef(new Compartment());
   const latest = useRef(props);
   latest.current = props;
-  knownTitles = props.knownTitles ?? null;
-  useHooks(props);
+  const hooks = useHooks(props);
 
   useImperativeHandle(ref, () => ({
     focus: () => view.current?.focus(),
@@ -669,6 +697,7 @@ export const Editor = forwardRef<EditorHandle, EditorProps>(function Editor(prop
       // Widgets (checkboxes, image widths) write through dispatch, which readOnly alone allows.
       EditorState.transactionFilter.of((tr) => (tr.docChanged && tr.startState.readOnly && !tr.annotation(external) ? [] : tr)),
       focusField,
+      hooksFacet.of(hooks),
       focusSync,
       selectionBar(focusField),
       sourceField,

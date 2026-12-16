@@ -1,8 +1,12 @@
 // Markdoc blocks (`{% callout %}`, `{% grid %}`) and table cells rendered to HTML for the editor's
 // block widgets. Text is escaped by Markdoc; only http(s) and mailto links keep their href. Page
-// and file links become chips; app images load through hooks.assetUrl; web images wait for a click.
+// and file links become chips; app images load through the caller's assetUrl; web images wait for a click.
 import Markdoc, { Tag, type Config, type Node, type RenderableTreeNode } from '@markdoc/markdoc';
-import { LINK_RE, hooks } from './editor-links';
+import { LINK_RE } from './editor-links';
+
+type AssetUrl = (id: string) => string | null;
+// The resolver of the render in progress. Rendering is synchronous, so renderInner sets it for one call.
+let resolveAsset: AssetUrl = () => null;
 
 const chip = (kind: string, id: string, label: string) => new Tag('span', { class: 'pg-chip', 'data-kind': kind === 'title' ? 'page' : kind, 'data-link': kind, 'data-id': id }, [label || 'Untitled']);
 
@@ -49,7 +53,7 @@ function imageTag(src: string, rawAlt: string) {
   const { alt, width } = splitAlt(rawAlt);
   const style = width ? `width:${width}px` : undefined;
   const asset = /^asset:([a-z0-9]+)$/.exec(src);
-  const url = asset ? hooks.assetUrl(asset[1]!) : null;
+  const url = asset ? resolveAsset(asset[1]!) : null;
   if (asset) return url ? new Tag('img', { class: 'pg-img', src: url, alt, style }) : new Tag('span', { class: 'pg-img-missing' }, [`Image not found: ${alt || src}`]);
   if (/^data:image\/(png|jpe?g|gif|webp|avif|bmp|svg\+xml)[;,]/i.test(src)) return new Tag('img', { class: 'pg-img', src, alt, style });
   if (/^https?:/i.test(src)) return new Tag('span', { class: 'pg-remote', 'data-src': src, 'data-alt': alt, 'data-width': width ? String(width) : undefined }, []);
@@ -198,8 +202,15 @@ export function taskItems(html: string): string {
   });
 }
 
-export function renderInner(source: string): string {
-  const tree = Markdoc.transform(Markdoc.parse(ownLinks(source)), config) as RenderableTreeNode;
-  return inlineExtras(taskItems(Markdoc.renderers.html(tree)));
+/** Markdown (with Markdoc blocks) to HTML. `assetUrl` resolves `asset:<id>` images. */
+export function renderInner(source: string, assetUrl: AssetUrl = () => null): string {
+  const before = resolveAsset;
+  resolveAsset = assetUrl;
+  try {
+    const tree = Markdoc.transform(Markdoc.parse(ownLinks(source)), config) as RenderableTreeNode;
+    return inlineExtras(taskItems(Markdoc.renderers.html(tree)));
+  } finally {
+    resolveAsset = before;
+  }
 }
 

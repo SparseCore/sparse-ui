@@ -1,24 +1,39 @@
 // Link syntax shared by the editor and the read view:
 // `[[page:<id>|<label>]]`, `[[file:<id>|<name>]]` (an attachment) and Obsidian-style `[[Title]]`.
-// Also the hooks the app fills through <Editor> / <MarkdownView> props (one set per app).
+// Also the hooks each <Editor> fills from its props, which its widgets read through the editor state.
+import { Facet, type EditorState } from '@codemirror/state';
 
 export type LinkKind = 'page' | 'file' | 'title';
 
-/** Set by <Editor> and <MarkdownView> from their props. CodeMirror widgets are plain DOM, so they
- * read these instead of React context. */
-export const hooks = {
+/** What an editor's widgets need from the app. CodeMirror widgets are plain DOM, so they read these from
+ * the editor state (one object per editor, kept current by the component) instead of React context. */
+export interface EditorHooks {
   /** A page or file link was clicked. `full`: Ctrl/⌘ was held. */
-  openLink: (_kind: LinkKind, _id: string, _full: boolean) => {},
-  /** Open a web link. Default: a new browser tab. */
-  openUrl: (url: string): void => void window.open(url, '_blank', 'noopener,noreferrer'),
+  openLink(kind: LinkKind, id: string, full: boolean): void;
+  /** Open a web link. */
+  openUrl(url: string): void;
   /** `asset:<id>` → a URL the page can load, or null when the app stores no assets. */
-  assetUrl: (_id: string): string | null => null,
-};
+  assetUrl(id: string): string | null;
+  /** Lower-case titles of pages that exist, for `[[Title]]` links; null when the app does not say. */
+  knownTitles: Set<string> | null;
+}
+
+export const openInTab = (url: string) => void window.open(url, '_blank', 'noopener,noreferrer');
+
+export const defaultHooks = (): EditorHooks => ({ openLink: () => {}, openUrl: openInTab, assetUrl: () => null, knownTitles: null });
+
+const fallback = defaultHooks();
+
+/** One editor's hooks. The component passes the same mutable object for its whole life and updates its
+ * fields on each render, so widgets always see the latest props without a reconfigure. */
+export const hooksFacet = Facet.define<EditorHooks, EditorHooks>({ combine: (all) => all[0] ?? fallback });
+
+export const hooksOf = (state: EditorState) => state.facet(hooksFacet);
 
 /** `[[page:id|label]]`, `[[file:id|name]]` or `[[Title]]`. Groups: kind, id, label | title. */
 export const LINK_RE = /\[\[(?:(page|file):([^|\]\s]+)(?:\|([^\]\n]*))?|([^[\]|\n:]+))\]\]/g;
 
-/** `![alt](asset:<id>)`: an image the app stores (resolved by `hooks.assetUrl`). */
+/** `![alt](asset:<id>)`: an image the app stores (resolved by the editor's `assetUrl`). */
 export const IMAGE_RE = /!\[([^\]\n]*)\]\(asset:([a-z0-9]+)\)/g;
 
 export interface LinkMatch {

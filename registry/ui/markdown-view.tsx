@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import { fill } from './editor-blocks';
-import { hooks, type LinkKind } from './editor-links';
+import { openInTab, type LinkKind } from './editor-links';
 import { renderInner } from './editor-markdoc';
 import { cn } from '@/lib/utils';
 import './editor.css';
@@ -23,12 +23,11 @@ export interface MarkdownViewProps {
 
 export function MarkdownView({ source, onOpenLink, assetUrl, openUrl, className }: MarkdownViewProps) {
   const root = useRef<HTMLDivElement>(null);
-  const latest = useRef({ onOpenLink, openUrl });
-  latest.current = { onOpenLink, openUrl };
-  hooks.assetUrl = (id) => assetUrl?.(id) ?? null;
+  const latest = useRef({ onOpenLink, openUrl, assetUrl });
+  latest.current = { onOpenLink, openUrl, assetUrl };
 
   useEffect(() => {
-    if (root.current) fill(root.current, renderInner(source));
+    if (root.current) fill(root.current, renderInner(source, (id) => latest.current.assetUrl?.(id) ?? null));
   }, [source]);
 
   return (
@@ -46,7 +45,7 @@ export function MarkdownView({ source, onOpenLink, assetUrl, openUrl, className 
         const a = target.closest<HTMLAnchorElement>('a.pg-link');
         if (!a) return;
         e.preventDefault();
-        (latest.current.openUrl ?? ((url: string) => void window.open(url, '_blank', 'noopener,noreferrer')))(a.href);
+        (latest.current.openUrl ?? openInTab)(a.href);
       }}
     />
   );

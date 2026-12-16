@@ -1,5 +1,5 @@
 // Pictures in the page: `![alt](src)` images and SVG / HTML code fences drawn as a preview.
-// - Images come from the app (`asset:<id>`, via hooks.assetUrl) or a `data:` URL at once. A web image (`https:`)
+// - Images come from the app (`asset:<id>`, via the editor's assetUrl) or a `data:` URL at once. A web image (`https:`)
 //   waits for a click, so opening a page never tells a server that you read it.
 // - `![alt|300](…)` and a fence info `svg width=300` set the width; the corner handle drags it.
 // - SVG draws in an <img> (no script runs there). HTML draws in a sandboxed frame without script,
@@ -7,7 +7,7 @@
 import { StateEffect, StateField, type EditorState } from '@codemirror/state';
 import { EditorView, WidgetType } from '@codemirror/view';
 import { header, headButton } from './editor-code';
-import { hooks } from './editor-links';
+import { hooksOf } from './editor-links';
 import { splitAlt } from './editor-markdoc';
 
 /** `![alt](src)`: groups alt, src. The src is one word (an asset id, a URL, a data URL). */
@@ -25,10 +25,10 @@ const hostOf = (src: string) => {
 };
 
 /** Where an image's bytes come from, or null when the app will not load it. */
-export function imageSrc(src: string): { url: string; remote: boolean } | null {
+export function imageSrc(src: string, assetUrl: (id: string) => string | null): { url: string; remote: boolean } | null {
   const asset = /^asset:([a-z0-9]+)$/.exec(src);
   if (asset) {
-    const url = hooks.assetUrl(asset[1]!);
+    const url = assetUrl(asset[1]!);
     return url ? { url, remote: false } : null;
   }
   if (/^data:image\/(png|jpe?g|gif|webp|avif|bmp|svg\+xml)[;,]/i.test(src)) return { url: src, remote: false };
@@ -85,7 +85,7 @@ export class ImageWidget extends WidgetType {
     const { alt, width } = splitAlt(this.rawAlt);
     const box = document.createElement('span');
     box.className = 'pg-imgbox';
-    const source = imageSrc(this.src);
+    const source = imageSrc(this.src, hooksOf(view.state).assetUrl);
     const missing = (why: string) => {
       const s = document.createElement('span');
       s.className = 'pg-img-missing';

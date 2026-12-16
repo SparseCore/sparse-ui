@@ -2,7 +2,7 @@
 // the cursor enters it; then its source shows. Links, images and code inside them work too.
 import { EditorView, WidgetType } from '@codemirror/view';
 import { decoratePre } from './editor-code';
-import { SVG, hooks, type LinkKind } from './editor-links';
+import { SVG, hooksOf, type LinkKind } from './editor-links';
 import { renderInner } from './editor-markdoc';
 import { decorateRemote } from './editor-media';
 
@@ -20,7 +20,7 @@ function onPress(el: HTMLElement, view: EditorView, at: () => number) {
     const chip = target.closest<HTMLElement>('.pg-chip');
     if (chip?.dataset.id) {
       e.preventDefault();
-      hooks.openLink(chip.dataset.link as LinkKind, chip.dataset.id, e.ctrlKey || e.metaKey);
+      hooksOf(view.state).openLink(chip.dataset.link as LinkKind, chip.dataset.id, e.ctrlKey || e.metaKey);
       return;
     }
     if (target.closest('a, button, .pg-remote-card') || !view.state.facet(EditorView.editable)) return;
@@ -33,7 +33,7 @@ function onPress(el: HTMLElement, view: EditorView, at: () => number) {
     if (!a) return;
     // The editor's own handler opens web links in the browser; rendered blocks do it here.
     e.preventDefault();
-    hooks.openUrl(a.href);
+    hooksOf(view.state).openUrl(a.href);
   });
 }
 
@@ -66,7 +66,7 @@ export class CalloutWidget extends WidgetType {
       body.appendChild(h);
     }
     const content = document.createElement('div');
-    fill(content, renderInner(this.inner));
+    fill(content, renderInner(this.inner, hooksOf(view.state).assetUrl));
     body.appendChild(content);
     el.innerHTML = icon;
     el.appendChild(body);
@@ -102,7 +102,7 @@ export class GridWidget extends WidgetType {
     for (const col of this.columns) {
       const c = document.createElement('div');
       c.className = 'pg-grid-col';
-      fill(c, col.trim() ? renderInner(col) : '<p class="pg-grid-blank">Empty column</p>');
+      fill(c, col.trim() ? renderInner(col, hooksOf(view.state).assetUrl) : '<p class="pg-grid-blank">Empty column</p>');
       el.appendChild(c);
     }
     onPress(el, view, () => this.at + 1);
@@ -127,7 +127,7 @@ export class TableWidget extends WidgetType {
   toDOM(view: EditorView) {
     const el = document.createElement('div');
     el.className = 'pg-table pg-block';
-    fill(el, renderInner(this.text));
+    fill(el, renderInner(this.text, hooksOf(view.state).assetUrl));
     onPress(el, view, () => this.at + 2);
     return el;
   }

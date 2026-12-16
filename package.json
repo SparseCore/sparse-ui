@@ -8,6 +8,7 @@
     "dev": "pnpm build:registry && pnpm --filter docs dev",
     "build": "pnpm build:registry && pnpm --filter docs build",
     "typecheck": "tsc -p tsconfig.json && pnpm --filter docs typecheck",
+    "check": "pnpm typecheck && node scripts/check-icons.mjs && node scripts/check-examples.mjs",
     "sparse-ui": "node packages/cli/bin/sparse-ui.mjs"
   },
   "devDependencies": {
@@ -29,6 +30,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
+    "lucide": "^1.91.0",
     "lucide-react": "^0.511.0",
     "motion": "^15.0.2",
     "pdfjs-dist": "^6.5.438",
