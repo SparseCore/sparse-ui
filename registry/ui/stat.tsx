@@ -15,7 +15,7 @@ export function Stat({ icon: Icon, label, value, tone = 'text-muted-foreground',
       <span className="font-heading text-[20px] font-bold tabular-nums leading-none">{value}</span>
     </>
   );
-  const box = cn('flex flex-col gap-2 rounded-lg border border-border bg-card p-3 text-left', className);
+  const box = cn('flex flex-col gap-2 rounded-xl border border-border bg-card p-3 text-left shadow-xs', className);
   if (!onClick) return <div className={box}>{body}</div>;
   return (
     <button type="button" onClick={onClick} aria-pressed={active ?? undefined} className={cn(box, 'transition-colors hover:bg-hover', active && 'border-signal bg-signal-soft hover:bg-signal-soft')}>

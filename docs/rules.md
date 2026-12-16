@@ -85,8 +85,11 @@ for titles, IDs, numbers in tiles and code. Fixed steps only:
   pills `h-5`; section labels `h-6`; page and panel headers `h-12`; panel toolbars `h-9`.
 - Gaps `gap-1`…`gap-3`. Icons: `size-4` in nav and buttons, `size-3.5` in headers, rows and dense controls,
   `size-3` in pills, `size-8 strokeWidth={1.5}` for empty states. **Lucide only.**
-- Radius: `rounded` 4px, `rounded-md` 6px controls, `rounded-lg` 8px cards and menus, `rounded-xl` 12px dialogs.
-- `border-border` hairlines everywhere. Shadows: `shadow-xs` on controls, `shadow-lg`/`shadow-xl` on floating layers only.
+- Radius: `rounded` 4px, `rounded-md` 6px controls, `rounded-lg` 8px row lists and menus, `rounded-xl` 12px cards
+  (`<Card>`, `<Stat>`) and dialogs.
+- `border-border` hairlines everywhere. Shadows: `shadow-xs` on controls and cards, `shadow-md` only as the hover
+  lift of a card with actions (`<Card lift>`), `shadow-lg`/`shadow-xl` on floating layers.
+- An empty list that would be a card uses `<Empty framed>`: a dashed card over a faint dot grid.
 
 ## Colour (token classes only, never raw hex)
 
@@ -109,10 +112,12 @@ The **motion** items need the `motion` package; add them only where the change i
 
 | Item | Use when | Not for |
 | --- | --- | --- |
-| `animated-number` | A total or count changes while the user watches (filters, live data) | Numbers that only load once |
+| `animated-number` | A total or count changes while the user watches (filters, live data); with `from={0}`, the 2–4 summary tiles at the top of an overview count up once | Any other number that only loads once |
 | `motion-list` | Rows are added, removed or reordered by the user and they should see where things went | Virtualized or long lists (over ~200 rows) |
 | `animated-height` | Content under other content opens, closes or switches, and the jump would lose the user's place | Layers (they float) |
 | `animated-tabs` | The tab switch is the main control of the view | Every tab strip (plain `Tabs` is fine) |
+
+`<Card lift>` raises a card 1px on hover (150 ms); that is the only hover motion on surfaces.
 
 Never: entrance animations on page load, staggered reveals, parallax, shimmer, glow, gradients, marquees, or motion
 that loops.

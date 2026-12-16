@@ -118,3 +118,15 @@ export function SelectionCount() {
     </div>
   );
 }
+
+/** Count up once
+ * from={0} counts up on first render. Only for the few summary tiles at the top of an overview. */
+export function CountUpOnce() {
+  return (
+    <div className="grid max-w-xl grid-cols-3 gap-2">
+      <Stat icon={CircleCheck} label="Automations running" value={<AnimatedNumber value={12} from={0} />} tone="text-green" />
+      <Stat icon={Clock} label="Runs this week" value={<AnimatedNumber value={84} from={0} />} />
+      <Stat icon={CircleDot} label="Deliveries" value={<AnimatedNumber value={1204} from={0} />} />
+    </div>
+  );
+}

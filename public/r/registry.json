@@ -287,7 +287,7 @@
       "name": "empty",
       "type": "registry:ui",
       "title": "Empty",
-      "description": "Empty state: 32px faint icon, title, one sentence saying what to do next.",
+      "description": "Empty state: 32px faint icon, title, one sentence saying what to do next. `framed`: a dashed card over a faint dot grid, where the list would be a card.",
       "dependencies": [
         "lucide-react"
       ],
@@ -314,6 +314,25 @@
         }
       ],
       "docs": "import { SectionLabel } from '@/components/ui/section-label';\n\n<SectionLabel right={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Add\"><Plus /></Button>}>Properties</SectionLabel>",
+      "categories": [
+        "primitive"
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "The surface for one thing: rounded-xl, hairline border, shadow-xs. `lift` raises it 1px with a soft shadow on hover, for cards with actions. `as` sets the tag (div, article, section, li).",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { Card } from '@/components/ui/card';\n\n<Card as=\"article\" className=\"p-4\">…</Card>\n<Card as=\"li\" lift className=\"p-4\">… <Button>Subscribe</Button></Card>\n// Many rows stay one bordered list (rounded-lg divide-y), not a stack of cards.",
       "categories": [
         "primitive"
       ]

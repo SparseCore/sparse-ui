@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card",
+  "type": "registry:ui",
+  "title": "Card",
+  "description": "The surface for one thing: rounded-xl, hairline border, shadow-xs. `lift` raises it 1px with a soft shadow on hover, for cards with actions. `as` sets the tag (div, article, section, li).",
+  "registryDependencies": [
+    "@sparse/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/card.tsx",
+      "type": "registry:ui",
+      "content": "import type { HTMLAttributes } from 'react';\nimport { cn } from '@/lib/utils';\n\n/* PRIMITIVE. The surface for one thing: a service, a plan, a summary. Lists of many rows stay a plain\n   bordered list (rounded-lg, divide-y), not a stack of cards.\n   <Card className=\"p-4\">…</Card>   <Card as=\"li\" lift>…</Card> */\n\ntype Tag = 'div' | 'article' | 'section' | 'li';\n\n/** rounded-xl, hairline border, `shadow-xs`. `lift` raises it 1px with a soft shadow on hover: use it on\n    cards with actions or a link, so the card answers the pointer. No lift under reduced motion. */\nexport function Card({ as: As = 'div', lift = false, className, ...props }: HTMLAttributes<HTMLElement> & { as?: Tag; lift?: boolean }) {\n  return (\n    <As\n      className={cn(\n        'rounded-xl border border-border bg-card shadow-xs',\n        lift && 'transition-[translate,box-shadow] duration-150 ease-out hover:-translate-y-px hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0',\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ],
+  "docs": "import { Card } from '@/components/ui/card';\n\n<Card as=\"article\" className=\"p-4\">…</Card>\n<Card as=\"li\" lift className=\"p-4\">… <Button>Subscribe</Button></Card>\n// Many rows stay one bordered list (rounded-lg divide-y), not a stack of cards.",
+  "categories": [
+    "primitive"
+  ]
+}

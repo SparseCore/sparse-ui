@@ -82,3 +82,15 @@ export function ListThatEmpties() {
     </div>
   );
 }
+
+/** Framed
+ * Where the list would be a card: a dashed card over a faint dot grid, in the border colour of either theme. */
+export function Framed() {
+  return (
+    <div className="max-w-md">
+      <Empty framed icon={Inbox} title="Nothing delivered yet">
+        Each delivery shows here with its files, after it is checked.
+      </Empty>
+    </div>
+  );
+}
