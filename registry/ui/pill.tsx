@@ -35,7 +35,8 @@ export function Pill({ tone = 'gray', icon: Icon, children, className, title, sp
   return (
     <span title={title} className={cn('inline-flex h-5 max-w-full shrink-0 items-center gap-1 truncate rounded px-1.5 text-[12px] font-medium leading-none', toneClass[tone], className)}>
       {Icon && <Icon className={cn('size-3 shrink-0', spin && 'animate-spin')} />}
-      <span className="truncate">{children}</span>
+      {/* leading-4: a 12px line box would clip descenders (g, q) under overflow:hidden. */}
+      <span className="truncate leading-4">{children}</span>
     </span>
   );
 }
@@ -49,26 +50,39 @@ export function tagTone(tag: string): Tone {
   return TAG_TONES[Math.abs(h) % TAG_TONES.length]!;
 }
 
-/** `#tag` pill. `onClick` filters by the tag, `onRemove` shows an ×. */
+/** `#tag` pill. `onClick` filters by the tag, `onRemove` shows an × (a real button, reachable by keyboard). */
 export function TagPill({ tag, onClick, onRemove, active }: { tag: string; onClick?: () => void; onRemove?: () => void; active?: boolean }) {
+  const remove = (e: { stopPropagation(): void }) => {
+    e.stopPropagation();
+    onRemove?.();
+  };
+  const x = 'inline-flex shrink-0 rounded-sm p-px opacity-60 outline-none hover:bg-current/15 hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-1 focus-visible:ring-current';
   const pill = (
-    <Pill tone={tagTone(tag)} className={cn(onClick && 'cursor-pointer transition hover:brightness-110', active && 'ring-1 ring-current/50', onRemove && 'pr-0.5')}>
-      <span className="opacity-60">#</span>
-      {tag}
-      {onRemove && (
-        <span
-          role="button"
-          aria-label={`Remove ${tag}`}
-          onClick={(e) => {
-            e.stopPropagation();
-            onRemove();
-          }}
-          className="ml-0.5 inline-flex rounded-sm p-px opacity-60 hover:bg-current/15 hover:opacity-100"
-        >
-          <X className="size-3" />
-        </span>
+    <span
+      className={cn(
+        'inline-flex h-5 max-w-full shrink-0 items-center gap-0.5 rounded px-1.5 text-[12px] font-medium leading-none',
+        toneClass[tagTone(tag)],
+        onClick && 'cursor-pointer transition hover:brightness-110',
+        active && 'ring-1 ring-current/50',
+        onRemove && 'pr-0.5',
       )}
-    </Pill>
+    >
+      <span className="truncate leading-4">
+        <span className="opacity-60">#</span>
+        {tag}
+      </span>
+      {onRemove &&
+        // Inside the filter button a nested <button> is invalid HTML, so it is a focusable span there.
+        (onClick ? (
+          <span role="button" tabIndex={0} aria-label={`Remove ${tag}`} onClick={remove} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), remove(e))} className={x}>
+            <X className="size-3" />
+          </span>
+        ) : (
+          <button type="button" aria-label={`Remove ${tag}`} onClick={remove} className={x}>
+            <X className="size-3" />
+          </button>
+        ))}
+    </span>
   );
   if (!onClick) return pill;
   return (

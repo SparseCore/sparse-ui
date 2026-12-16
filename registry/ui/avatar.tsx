@@ -6,6 +6,9 @@ import { cn } from '@/lib/utils';
 /* A person: the photo, or initials on a stable soft colour while it loads or when it fails.
    <Avatar name="Mara Quist" src={user.photo} />   <AvatarStack names={[…]} max={3} /> */
 
+// Small avatars overlap less and get a thinner ring, so the next one's initials stay readable.
+const STACK = { xs: '-space-x-1 [&>*]:ring-[1.5px]', sm: '-space-x-1 [&>*]:ring-[1.5px]', md: '-space-x-1.5 [&>*]:ring-2', lg: '-space-x-2 [&>*]:ring-2' };
+
 const SIZE = { xs: 'size-5 text-[9.5px]', sm: 'size-6 text-[10.5px]', md: 'size-8 text-[12px]', lg: 'size-10 text-[14px]' };
 
 export function initials(name: string): string {
@@ -30,11 +33,11 @@ export function AvatarStack({ people, max = 3, size = 'sm', className }: { peopl
   const shown = people.slice(0, max);
   const rest = people.length - shown.length;
   return (
-    <div className={cn('flex items-center -space-x-1.5', className)} title={people.map((p) => p.name).join(', ')}>
+    <div className={cn('flex items-center [&>*]:ring-background', STACK[size], className)} title={people.map((p) => p.name).join(', ')}>
       {shown.map((p) => (
-        <Avatar key={p.name} {...p} size={size} className="ring-2 ring-background" />
+        <Avatar key={p.name} {...p} size={size} />
       ))}
-      {rest > 0 && <span className={cn('inline-flex items-center justify-center rounded-full bg-muted font-medium text-muted-foreground ring-2 ring-background', SIZE[size])}>+{rest}</span>}
+      {rest > 0 && <span className={cn('inline-flex items-center justify-center rounded-full bg-muted font-medium text-muted-foreground', SIZE[size])}>+{rest}</span>}
     </div>
   );
 }
