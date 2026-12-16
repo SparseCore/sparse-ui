@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 
 const plain = (n: number) => Math.round(n).toLocaleString();
 
-export function AnimatedNumber({ value, from, format = plain, duration = 0.45, className }: { value: number; /** Count up once from this value on first render. Only for the 2-4 summary tiles at the top of an overview. */ from?: number; /** Text for a value in between; default: rounded, with thousands separators. */ format?(n: number): string; /** Seconds. */ duration?: number; className?: string }) {
+export function AnimatedNumber({ value, from, format = plain, duration = 0.45, className }: { value: number; /** Count up once from this value on first render. Only for the 2-4 summary tiles at the top of an overview. */ from?: number; /** Text for a value in between; default: rounded, with thousands separators. */ format?: (n: number) => string; /** Seconds. */ duration?: number; className?: string }) {
   const el = useRef<HTMLSpanElement>(null);
   const shown = useRef(from ?? value);
   const reduce = useReducedMotion();

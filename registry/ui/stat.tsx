@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 
 /** Bordered tile: 12px label with a 14px icon (tone = a text-* class), then a 20px Space Mono tabular value.
    With `onClick` it is a button (a filter); `active` marks the chosen one. Without, a plain tile. */
-export function Stat({ icon: Icon, label, value, tone = 'text-muted-foreground', onClick, active, className }: { icon: LucideIcon; label: string; value: ReactNode; tone?: string; onClick?(): void; active?: boolean; className?: string }) {
+export function Stat({ icon: Icon, label, value, tone = 'text-muted-foreground', onClick, active, className }: { icon: LucideIcon; label: string; value: ReactNode; tone?: string; onClick?: () => void; active?: boolean; className?: string }) {
   const body = (
     <>
       <span className="flex items-center gap-1.5 text-[12px] text-muted-foreground">
