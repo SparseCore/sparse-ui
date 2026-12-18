@@ -184,6 +184,10 @@ settings:
 importers:
 
   .:
+    dependencies:
+      '@codemirror/lint':
+        specifier: ^6.9.8
+        version: 6.9.8
     devDependencies:
       '@codemirror/autocomplete':
         specifier: ^6.20.4

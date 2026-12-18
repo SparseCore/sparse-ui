@@ -1,6 +1,7 @@
-import { ArrowLeft, ArrowRight, Blocks, BookOpen, Box, Check, ChevronLeft, ChevronRight, Code2, Copy, Eye, LayoutTemplate, Palette, Sparkles, Wind } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Blocks, BookOpen, Box, ChevronLeft, ChevronRight, Code2, Eye, LayoutTemplate, Palette, Sparkles, Wind } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { CodeBlock } from '@/components/ui/code-block';
 import { CommandPalette } from '@/components/ui/command-palette';
 import { ErrorBoundary } from '@/components/ui/error-boundary';
 import { Pill } from '@/components/ui/pill';
@@ -15,7 +16,6 @@ import { demos } from './demos';
 import { dataDemos } from './demos-data';
 import { moreDemos } from './demos-more';
 import { primDemos } from './demos-prims';
-import { useHighlighted } from './highlight';
 import { motionDemos } from './demos-motion';
 import { examplesFor, type Example } from './examples';
 import { Tabs } from '@/components/ui/tabs';
@@ -36,36 +36,8 @@ const ORDER = ['overview', ...CATEGORIES.flatMap((c) => ITEMS.filter((i) => i.ca
 const titleOf = (name: string) => (name === 'overview' ? 'Overview' : (ITEMS.find((i) => i.name === name)?.title ?? name));
 const ICON = { foundation: Palette, primitive: Box, pattern: LayoutTemplate, motion: Wind } as const;
 
-function CopyButton({ text, label }: { text: string; label: string }) {
-  const [done, setDone] = useState(false);
-  return (
-    <Tip label={done ? 'Copied' : label}>
-      <Button
-        variant="ghost"
-        size="icon-sm"
-        aria-label={label}
-        onClick={() => {
-          void navigator.clipboard.writeText(text);
-          setDone(true);
-          setTimeout(() => setDone(false), 1200);
-        }}
-      >
-        {done ? <Check /> : <Copy />}
-      </Button>
-    </Tip>
-  );
-}
-
 function Code({ children, label = 'Copy code', language }: { children: string; label?: string; /** e.g. "tsx", "sh"; omit for plain text. */ language?: string }) {
-  const tokens = useHighlighted(children, language ?? '');
-  return (
-    <div className="group relative rounded-lg border border-border bg-code">
-      <pre className="overflow-x-auto p-3 pr-10 font-mono text-[11.5px] leading-relaxed text-foreground">{tokens ?? children}</pre>
-      <div className="absolute right-1.5 top-1.5 opacity-0 transition group-hover:opacity-100">
-        <CopyButton text={children} label={label} />
-      </div>
-    </div>
-  );
+  return <CodeBlock code={children} language={language} compact copyLabel={label} />;
 }
 
 function Overview({ go }: { go(name: string): void }) {

@@ -9,6 +9,7 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog â
 - style: SparseCore tokens: Tailwind 4 @theme names, oklch colours for light and .dark, Inter + Space Mono, 14px root, hairlines, thin scrollbars, reduced motion. `init` installs it.
 - utils: cn() class merge, plus day() "14 Mar 2031", relative() "3 min ago", plural(), message(), shortPath(), modKey.
 - theme: Light / dark / system theme kept in localStorage and applied as .dark on <html>.
+- code-languages: findLanguage("ts") â†’ a CodeMirror parser loaded on demand, languageLabel(), and copyText() with a fallback for webviews. Shared by CodeBlock, CodeEditor and Editor.
 
 ## Primitives (use in every app)
 
@@ -55,6 +56,9 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog â
 - sheet: A panel that slides in from the right, left or bottom and blocks the page, with a pinned footer for actions. To show a record beside a list without blocking it, use PeekPanel.
 - collapsible: A section that folds (Advanced settings, a sidebar group), with an optional count and hover actions.
 - callout: An inline message in the page: note, tip, warning or danger, with an icon, an optional title and action. For a passing result use a toast.
+- code-block: Read-only code with token colours for every CodeMirror language, a header with the language or file name, copy, optional line numbers and marked lines. compact hides the header.
+- code-editor: A CodeMirror 6 editor for config and scripts: any language, line numbers, folding, brackets, search, undo, Ctrl/âŒ˜S, read-only, and live checks shown in the gutter.
+- diff-view: A unified diff with old and new line numbers and green/red lines. Takes git diff text, or two strings (unifiedDiff computes the diff).
 
 ## Patterns (only when the app needs that structure)
 

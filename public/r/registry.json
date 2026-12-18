@@ -65,6 +65,26 @@
       ]
     },
     {
+      "name": "code-languages",
+      "type": "registry:lib",
+      "title": "Code languages",
+      "description": "findLanguage(\"ts\") → a CodeMirror parser loaded on demand, languageLabel(), and copyText() with a fallback for webviews. Shared by CodeBlock, CodeEditor and Editor.",
+      "dependencies": [
+        "@codemirror/language",
+        "@codemirror/language-data"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/code-languages.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "import { copyText, findLanguage, languageLabel } from '@/lib/code-languages';\n\nconst lang = findLanguage('yaml'); // LanguageDescription | null\nconst support = await lang?.load();\nlanguageLabel('py'); // \"Python\"\nawait copyText(text); // true when copied",
+      "categories": [
+        "foundation"
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
@@ -940,6 +960,7 @@
         "lucide"
       ],
       "registryDependencies": [
+        "code-languages",
         "utils"
       ],
       "files": [
@@ -1317,6 +1338,90 @@
         }
       ],
       "docs": "import { Callout } from '@/components/ui/callout';\n\n<Callout tone=\"warning\" title=\"This deletes 12 rows\">They go to the trash for 30 days.</Callout>\n<Callout tone=\"danger\" title=\"Sync stopped\" action={<Button size=\"sm\" onClick={retry}>Retry</Button>}>The server did not answer.</Callout>",
+      "categories": [
+        "primitive"
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "CodeBlock / CopyButton",
+      "description": "Read-only code with token colours for every CodeMirror language, a header with the language or file name, copy, optional line numbers and marked lines. compact hides the header.",
+      "dependencies": [
+        "@lezer/highlight",
+        "lucide-react",
+        "@codemirror/language",
+        "@codemirror/language-data"
+      ],
+      "registryDependencies": [
+        "code-languages",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/code-block.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/code-block.css",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { CodeBlock, CopyButton } from '@/components/ui/code-block';\n\n<CodeBlock code={cmd} language=\"sh\" />\n<CodeBlock code={src} language=\"ts\" title=\"vite.config.ts\" lineNumbers highlightLines={[4, 5]} />\n<CodeBlock code={snippet} language=\"tsx\" compact />  // no header, copy on hover\n<CopyButton text={token} label=\"Copy token\" />\n\nUse for commands, config and snippets people copy. Not editable: use CodeEditor.",
+      "categories": [
+        "primitive"
+      ]
+    },
+    {
+      "name": "code-editor",
+      "type": "registry:ui",
+      "title": "CodeEditor",
+      "description": "A CodeMirror 6 editor for config and scripts: any language, line numbers, folding, brackets, search, undo, Ctrl/⌘S, read-only, and live checks shown in the gutter.",
+      "dependencies": [
+        "@codemirror/autocomplete",
+        "@codemirror/commands",
+        "@codemirror/lint",
+        "@codemirror/search",
+        "@codemirror/state",
+        "@codemirror/view",
+        "@lezer/highlight",
+        "@codemirror/language",
+        "@codemirror/language-data"
+      ],
+      "registryDependencies": [
+        "code-languages",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/code-editor.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/code-editor-theme.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { CodeEditor, type CodeIssue } from '@/components/ui/code-editor';\n\n<CodeEditor value={yaml} onChange={setYaml} language=\"yaml\" onSave={save} className=\"h-80\" />\n\n// Live checks: return issues by line (1-based) or by offsets.\nconst check = (text: string): CodeIssue[] => (text.includes('\\t') ? [{ line: 1, message: 'Use spaces, not tabs.' }] : []);\n<CodeEditor value={v} onChange={setV} language=\"yaml\" check={check} />\n\nFor config, SQL and scripts. Prose goes in Editor; code people only read goes in CodeBlock.",
+      "categories": [
+        "primitive"
+      ]
+    },
+    {
+      "name": "diff-view",
+      "type": "registry:ui",
+      "title": "DiffView",
+      "description": "A unified diff with old and new line numbers and green/red lines. Takes git diff text, or two strings (unifiedDiff computes the diff).",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/diff-view.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { DiffView, unifiedDiff } from '@/components/ui/diff-view';\n\n<DiffView diff={patch} />                 // the text of `git diff`\n<DiffView before={saved} after={draft} />  // computed, 3 lines of context\nconst patch = unifiedDiff(a, b, { context: 1, from: 'v1', to: 'v2' });\n\nShows \"No changes\" (or `empty`) when the texts match. Give it a max height: className=\"max-h-96\".",
       "categories": [
         "primitive"
       ]

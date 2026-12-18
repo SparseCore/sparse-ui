@@ -1,0 +1,22 @@
+/* Token colours for <CodeBlock> (classHighlighter class names), the same hues as the editor's code. */
+.sparse-code .tok-keyword { color: var(--purple); }
+.sparse-code .tok-string,
+.sparse-code .tok-string2 { color: var(--green); }
+.sparse-code .tok-number,
+.sparse-code .tok-bool,
+.sparse-code .tok-atom,
+.sparse-code .tok-literal,
+.sparse-code .tok-labelName { color: var(--amber); }
+.sparse-code .tok-variableName.tok-definition,
+.sparse-code .tok-macroName { color: var(--blue); }
+.sparse-code .tok-typeName,
+.sparse-code .tok-className,
+.sparse-code .tok-namespace { color: var(--pink); }
+.sparse-code .tok-propertyName { color: var(--signal); }
+.sparse-code .tok-comment { color: var(--faint); font-style: italic; }
+.sparse-code .tok-operator,
+.sparse-code .tok-punctuation { color: var(--muted-foreground); }
+.sparse-code .tok-meta { color: var(--teal); }
+.sparse-code .tok-inserted { color: var(--green); }
+.sparse-code .tok-deleted { color: var(--red); }
+.sparse-code .tok-invalid { color: var(--red); }

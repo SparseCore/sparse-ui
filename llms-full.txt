@@ -9,6 +9,7 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog �
 - style: SparseCore tokens: Tailwind 4 @theme names, oklch colours for light and .dark, Inter + Space Mono, 14px root, hairlines, thin scrollbars, reduced motion. `init` installs it.
 - utils: cn() class merge, plus day() "14 Mar 2031", relative() "3 min ago", plural(), message(), shortPath(), modKey.
 - theme: Light / dark / system theme kept in localStorage and applied as .dark on <html>.
+- code-languages: findLanguage("ts") → a CodeMirror parser loaded on demand, languageLabel(), and copyText() with a fallback for webviews. Shared by CodeBlock, CodeEditor and Editor.
 
 ## Primitives (use in every app)
 
@@ -55,6 +56,9 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog �
 - sheet: A panel that slides in from the right, left or bottom and blocks the page, with a pinned footer for actions. To show a record beside a list without blocking it, use PeekPanel.
 - collapsible: A section that folds (Advanced settings, a sidebar group), with an optional count and hover actions.
 - callout: An inline message in the page: note, tip, warning or danger, with an icon, an optional title and action. For a passing result use a toast.
+- code-block: Read-only code with token colours for every CodeMirror language, a header with the language or file name, copy, optional line numbers and marked lines. compact hides the header.
+- code-editor: A CodeMirror 6 editor for config and scripts: any language, line numbers, folding, brackets, search, undo, Ctrl/⌘S, read-only, and live checks shown in the gutter.
+- diff-view: A unified diff with old and new line numbers and green/red lines. Takes git diff text, or two strings (unifiedDiff computes the diff).
 
 ## Patterns (only when the app needs that structure)
 
@@ -275,6 +279,19 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => appl
 
 // index.html <head>, to avoid a light flash:
 <script>const t=localStorage.getItem('theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')</script>
+```
+
+## Code languages (`code-languages`)
+
+findLanguage("ts") → a CodeMirror parser loaded on demand, languageLabel(), and copyText() with a fallback for webviews. Shared by CodeBlock, CodeEditor and Editor.
+
+```tsx
+import { copyText, findLanguage, languageLabel } from '@/lib/code-languages';
+
+const lang = findLanguage('yaml'); // LanguageDescription | null
+const support = await lang?.load();
+languageLabel('py'); // "Python"
+await copyText(text); // true when copied
 ```
 
 ## Button (`button`)
@@ -1033,6 +1050,51 @@ import { Callout } from '@/components/ui/callout';
 
 <Callout tone="warning" title="This deletes 12 rows">They go to the trash for 30 days.</Callout>
 <Callout tone="danger" title="Sync stopped" action={<Button size="sm" onClick={retry}>Retry</Button>}>The server did not answer.</Callout>
+```
+
+## CodeBlock / CopyButton (`code-block`)
+
+Read-only code with token colours for every CodeMirror language, a header with the language or file name, copy, optional line numbers and marked lines. compact hides the header.
+
+```tsx
+import { CodeBlock, CopyButton } from '@/components/ui/code-block';
+
+<CodeBlock code={cmd} language="sh" />
+<CodeBlock code={src} language="ts" title="vite.config.ts" lineNumbers highlightLines={[4, 5]} />
+<CodeBlock code={snippet} language="tsx" compact />  // no header, copy on hover
+<CopyButton text={token} label="Copy token" />
+
+Use for commands, config and snippets people copy. Not editable: use CodeEditor.
+```
+
+## CodeEditor (`code-editor`)
+
+A CodeMirror 6 editor for config and scripts: any language, line numbers, folding, brackets, search, undo, Ctrl/⌘S, read-only, and live checks shown in the gutter.
+
+```tsx
+import { CodeEditor, type CodeIssue } from '@/components/ui/code-editor';
+
+<CodeEditor value={yaml} onChange={setYaml} language="yaml" onSave={save} className="h-80" />
+
+// Live checks: return issues by line (1-based) or by offsets.
+const check = (text: string): CodeIssue[] => (text.includes('\t') ? [{ line: 1, message: 'Use spaces, not tabs.' }] : []);
+<CodeEditor value={v} onChange={setV} language="yaml" check={check} />
+
+For config, SQL and scripts. Prose goes in Editor; code people only read goes in CodeBlock.
+```
+
+## DiffView (`diff-view`)
+
+A unified diff with old and new line numbers and green/red lines. Takes git diff text, or two strings (unifiedDiff computes the diff).
+
+```tsx
+import { DiffView, unifiedDiff } from '@/components/ui/diff-view';
+
+<DiffView diff={patch} />                 // the text of `git diff`
+<DiffView before={saved} after={draft} />  // computed, 3 lines of context
+const patch = unifiedDiff(a, b, { context: 1, from: 'v1', to: 'v2' });
+
+Shows "No changes" (or `empty`) when the texts match. Give it a max height: className="max-h-96".
 ```
 
 ## AnimatedNumber (`animated-number`)

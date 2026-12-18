@@ -1,10 +1,12 @@
 // Fenced code blocks: token colours for every language `@codemirror/language-data` knows, the
 // header (language name and a copy button) drawn in place of the opening fence, and the same
 // colours for code inside rendered blocks (callouts), which CodeMirror does not parse.
-import { HighlightStyle, LanguageDescription } from '@codemirror/language';
-import { languages } from '@codemirror/language-data';
+import { HighlightStyle } from '@codemirror/language';
 import { EditorView, WidgetType } from '@codemirror/view';
 import { highlightCode, tags as t } from '@lezer/highlight';
+import { copyText, findLanguage, languageLabel } from '@/lib/code-languages';
+
+export { findLanguage, languageLabel };
 
 export const codeStyle = HighlightStyle.define([
   { tag: [t.keyword, t.operatorKeyword, t.controlKeyword, t.definitionKeyword, t.moduleKeyword, t.modifier, t.self], color: 'var(--purple)' },
@@ -25,41 +27,8 @@ export const codeStyle = HighlightStyle.define([
   { tag: t.changed, color: 'var(--amber)' },
 ]);
 
-/** The language an info string names (`ts`, `rust`, `py`…), or null for plain text. */
-export function findLanguage(info: string): LanguageDescription | null {
-  const name = info.trim().split(/\s+/)[0] ?? '';
-  if (!name) return null;
-  return LanguageDescription.matchLanguageName(languages, name, true) ?? languages.find((l) => l.extensions.includes(name.toLowerCase())) ?? null;
-}
-
-/** What the header shows: the language's own name, else what the user typed. */
-export function languageLabel(info: string): string {
-  const word = info.trim().split(/\s+/)[0] ?? '';
-  if (/^(svg|html)$/i.test(word)) return word.toUpperCase();
-  return findLanguage(word)?.name ?? (word || 'Plain text');
-}
-
 const COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
-
-/** The Clipboard API, else the older copy command (some webviews refuse the first). */
-async function copyText(text: string): Promise<boolean> {
-  try {
-    // It can wait forever while the window lacks focus: give it a second.
-    await Promise.race([navigator.clipboard.writeText(text), new Promise((_, no) => setTimeout(no, 1000))]);
-    return true;
-  } catch {
-    const area = document.createElement('textarea');
-    area.value = text;
-    area.setAttribute('readonly', '');
-    area.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
-    document.body.appendChild(area);
-    area.select();
-    const ok = document.execCommand('copy');
-    area.remove();
-    return ok;
-  }
-}
 
 /** A small header button that must not move the cursor or open the fences. */
 export function headButton(label: string, html: string, run: (e: MouseEvent) => void): HTMLButtonElement {

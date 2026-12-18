@@ -1,14 +1,3 @@
 @import "../../../registry/styles/sparse.css";
 @source "../../../registry";
 
-/* Code tokens (classHighlighter), the same colours as the editor's code blocks. */
-.tok-keyword { color: var(--purple); }
-.tok-string, .tok-string2 { color: var(--green); }
-.tok-number, .tok-bool, .tok-atom, .tok-literal { color: var(--amber); }
-.tok-variableName.tok-definition, .tok-macroName { color: var(--blue); }
-.tok-typeName, .tok-className, .tok-namespace { color: var(--pink); }
-.tok-propertyName { color: var(--signal); }
-.tok-comment { color: var(--faint); font-style: italic; }
-.tok-operator, .tok-punctuation { color: var(--muted-foreground); }
-.tok-meta { color: var(--teal); }
-.tok-invalid { color: var(--red); }

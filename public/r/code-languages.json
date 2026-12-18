@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-languages",
+  "type": "registry:lib",
+  "title": "Code languages",
+  "description": "findLanguage(\"ts\") → a CodeMirror parser loaded on demand, languageLabel(), and copyText() with a fallback for webviews. Shared by CodeBlock, CodeEditor and Editor.",
+  "dependencies": [
+    "@codemirror/language",
+    "@codemirror/language-data"
+  ],
+  "files": [
+    {
+      "path": "registry/lib/code-languages.ts",
+      "type": "registry:lib",
+      "content": "// Languages for code: find a CodeMirror parser by name (`ts`, `rust`, `py`…), its display name, and\n// copy to the clipboard. Shared by CodeBlock, CodeEditor and the Markdown editor's fenced blocks.\n// `@codemirror/language-data` loads each parser on demand, so a language costs nothing until used.\nimport { LanguageDescription } from '@codemirror/language';\nimport { languages } from '@codemirror/language-data';\n\n/** The language an info string names (`ts`, `rust`, `py`…), or null for plain text. */\nexport function findLanguage(info: string): LanguageDescription | null {\n  const name = info.trim().split(/\\s+/)[0] ?? '';\n  if (!name) return null;\n  return LanguageDescription.matchLanguageName(languages, name, true) ?? languages.find((l) => l.extensions.includes(name.toLowerCase())) ?? null;\n}\n\n/** What a header shows: the language's own name, else what the user typed. */\nexport function languageLabel(info: string): string {\n  const word = info.trim().split(/\\s+/)[0] ?? '';\n  if (/^(svg|html)$/i.test(word)) return word.toUpperCase();\n  return findLanguage(word)?.name ?? (word || 'Plain text');\n}\n\n/** The Clipboard API, else the older copy command (some webviews refuse the first). */\nexport async function copyText(text: string): Promise<boolean> {\n  try {\n    // It can wait forever while the window lacks focus: give it a second.\n    await Promise.race([navigator.clipboard.writeText(text), new Promise((_, no) => setTimeout(no, 1000))]);\n    return true;\n  } catch {\n    const area = document.createElement('textarea');\n    area.value = text;\n    area.setAttribute('readonly', '');\n    area.style.cssText = 'position:fixed;opacity:0;pointer-events:none';\n    document.body.appendChild(area);\n    area.select();\n    const ok = document.execCommand('copy');\n    area.remove();\n    return ok;\n  }\n}\n"
+    }
+  ],
+  "docs": "import { copyText, findLanguage, languageLabel } from '@/lib/code-languages';\n\nconst lang = findLanguage('yaml'); // LanguageDescription | null\nconst support = await lang?.load();\nlanguageLabel('py'); // \"Python\"\nawait copyText(text); // true when copied",
+  "categories": [
+    "foundation"
+  ]
+}
