@@ -59,6 +59,8 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog â
 - code-block: Read-only code with token colours for every CodeMirror language, a header with the language or file name, copy, optional line numbers and marked lines. compact hides the header.
 - code-editor: A CodeMirror 6 editor for config and scripts: any language, line numbers, folding, brackets, search, undo, Ctrl/âŒ˜S, read-only, and live checks shown in the gutter.
 - diff-view: A unified diff with old and new line numbers and green/red lines. Takes git diff text, or two strings (unifiedDiff computes the diff).
+- resizable: A panel width the user drags, saved per key in local storage, clamped to the window. The handle answers arrows, Home/End and double-click to reset.
+- color-picker: Pick one of the theme's nine named colours (or Default) from a swatch button or an inline palette. Named, not hex, so it works in light and dark.
 
 ## Patterns (only when the app needs that structure)
 
@@ -74,6 +76,8 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog â
 - database: PATTERN: a Notion-like database. Typed columns (text, number, select, multi-select, status, date, checkbox, person, URL); table, board, list and calendar layouts; inline editing, search, filters, sort, hidden columns, totals, resize, freeze, selection and paging.
 - editor: PATTERN: a Markdown editor on CodeMirror 6 with live preview (marks hide away from the cursor), Markdoc callouts and columns, coloured code with copy, SVG/HTML previews, resizable images, a / block menu, [[page links]], a format bar and shortcuts. MarkdownView renders the same Markdown read-only.
 - tree: PATTERN: a sidebar tree (pages, folders, files) with expand, select, hover actions, and drag a row before, inside or after another. Cycles are refused. You own the data; onMove reports (id, parentId, index).
+- faceted-filter: PATTERN: Notion-like filter buttons over a list: multi-select per facet with search, faceted counts, match any/all for tags, and helpers to keep the selection in the URL.
+- settings-row: PATTERN: a settings page: titled card sections of rows, label and hint on the left, the control on the right, stacked on narrow screens.
 
 ## Motion (needs the `motion` package; calm, and off under reduced motion)
 
@@ -911,6 +915,39 @@ import { ActionContextMenu, ActionDropdown } from '@/components/ui/action-menu';
 />
 ```
 
+## FacetedFilter (`faceted-filter`)
+
+PATTERN: Notion-like filter buttons over a list: multi-select per facet with search, faceted counts, match any/all for tags, and helpers to keep the selection in the URL.
+
+```tsx
+import { FacetedFilter, applyFacets, tagFacet, readSelection, writeSelection, type Facet, type Selection } from '@/components/ui/faceted-filter';
+
+const facets: Facet<Doc>[] = [
+  { param: 'status', label: 'Status', icon: CircleDot, options: [{ id: 'valid', label: 'Valid', icon: CircleCheck, tone: 'green' }], values: (d) => [d.status] },
+  tagFacet(docs, (d) => d.tags, Tag),
+];
+const [sel, setSel] = useState<Selection>({});
+const { rows, counts } = applyFacets(docs, facets, sel);
+{facets.map((f) => <FacetedFilter key={f.param} facet={f} selection={sel[f.param]} counts={counts.get(f.param)} onChange={(s) => setSel({ ...sel, [f.param]: s })} />)}
+
+Use above a list or table with 2â€“5 fields people filter by. One field with a few values: use ToggleGroup.
+```
+
+## SettingsSection / SettingsRow (`settings-row`)
+
+PATTERN: a settings page: titled card sections of rows, label and hint on the left, the control on the right, stacked on narrow screens.
+
+```tsx
+import { SettingsRow, SettingsSection } from '@/components/ui/settings-row';
+
+<SettingsSection title="Appearance" description="Only on this device.">
+  <SettingsRow label="Theme" hint="Follows the system by default."><ThemeSwitch /></SettingsRow>
+  <SettingsRow label="Compact rows"><Switch label="Compact rows" checked={c} onChange={setC} /></SettingsRow>
+</SettingsSection>
+
+Each control saves on change; no Save button. A row names its control, so the control needs only an aria-label.
+```
+
 ## DropZone / FileDrop (`drop-zone`)
 
 DropZone: a dashed area for files that also opens the picker on click or Enter. FileDrop: wraps any area and shows an overlay only while files are dragged over it. Both check accept and maxSize.
@@ -1095,6 +1132,37 @@ import { DiffView, unifiedDiff } from '@/components/ui/diff-view';
 const patch = unifiedDiff(a, b, { context: 1, from: 'v1', to: 'v2' });
 
 Shows "No changes" (or `empty`) when the texts match. Give it a max height: className="max-h-96".
+```
+
+## useResizable / ResizeHandle (`resizable`)
+
+A panel width the user drags, saved per key in local storage, clamped to the window. The handle answers arrows, Home/End and double-click to reset.
+
+```tsx
+import { ResizeHandle, useResizable } from '@/components/ui/resizable';
+
+const side = useResizable('files', { initial: 260, min: 200, max: () => window.innerWidth / 2 });
+<aside style={{ width: side.width }} className="relative shrink-0">
+  â€¦
+  <ResizeHandle {...side.handle} side="right" label="Resize the file list" />
+</aside>
+
+side: the edge of the panel the handle is on. Put the handle inside a `relative` panel.
+```
+
+## ColorPicker / ColorSwatches (`color-picker`)
+
+Pick one of the theme's nine named colours (or Default) from a swatch button or an inline palette. Named, not hex, so it works in light and dark.
+
+```tsx
+import { ColorPicker, ColorSwatches } from '@/components/ui/color-picker';
+import { toneSolid, toneClass } from '@/components/ui/pill';
+
+<ColorPicker value={status.color} onChange={(c) => save({ ...status, color: c })} label="Status colour" />
+<ColorPicker value={c} onChange={setC} compact />        // only the swatch, for table rows
+<ColorSwatches value={c} onChange={setC} />               // inline, in a create dialog
+
+Draw the result with toneSolid (dots) or toneClass / <Pill tone> (labels).
 ```
 
 ## AnimatedNumber (`animated-number`)

@@ -1100,6 +1100,49 @@
       ]
     },
     {
+      "name": "faceted-filter",
+      "type": "registry:ui",
+      "title": "FacetedFilter",
+      "description": "PATTERN: Notion-like filter buttons over a list: multi-select per facet with search, faceted counts, match any/all for tags, and helpers to keep the selection in the URL.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "pill",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/faceted-filter.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { FacetedFilter, applyFacets, tagFacet, readSelection, writeSelection, type Facet, type Selection } from '@/components/ui/faceted-filter';\n\nconst facets: Facet<Doc>[] = [\n  { param: 'status', label: 'Status', icon: CircleDot, options: [{ id: 'valid', label: 'Valid', icon: CircleCheck, tone: 'green' }], values: (d) => [d.status] },\n  tagFacet(docs, (d) => d.tags, Tag),\n];\nconst [sel, setSel] = useState<Selection>({});\nconst { rows, counts } = applyFacets(docs, facets, sel);\n{facets.map((f) => <FacetedFilter key={f.param} facet={f} selection={sel[f.param]} counts={counts.get(f.param)} onChange={(s) => setSel({ ...sel, [f.param]: s })} />)}\n\nUse above a list or table with 2–5 fields people filter by. One field with a few values: use ToggleGroup.",
+      "categories": [
+        "pattern"
+      ]
+    },
+    {
+      "name": "settings-row",
+      "type": "registry:ui",
+      "title": "SettingsSection / SettingsRow",
+      "description": "PATTERN: a settings page: titled card sections of rows, label and hint on the left, the control on the right, stacked on narrow screens.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/settings-row.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { SettingsRow, SettingsSection } from '@/components/ui/settings-row';\n\n<SettingsSection title=\"Appearance\" description=\"Only on this device.\">\n  <SettingsRow label=\"Theme\" hint=\"Follows the system by default.\"><ThemeSwitch /></SettingsRow>\n  <SettingsRow label=\"Compact rows\"><Switch label=\"Compact rows\" checked={c} onChange={setC} /></SettingsRow>\n</SettingsSection>\n\nEach control saves on change; no Save button. A row names its control, so the control needs only an aria-label.",
+      "categories": [
+        "pattern"
+      ]
+    },
+    {
       "name": "drop-zone",
       "type": "registry:ui",
       "title": "DropZone / FileDrop",
@@ -1422,6 +1465,49 @@
         }
       ],
       "docs": "import { DiffView, unifiedDiff } from '@/components/ui/diff-view';\n\n<DiffView diff={patch} />                 // the text of `git diff`\n<DiffView before={saved} after={draft} />  // computed, 3 lines of context\nconst patch = unifiedDiff(a, b, { context: 1, from: 'v1', to: 'v2' });\n\nShows \"No changes\" (or `empty`) when the texts match. Give it a max height: className=\"max-h-96\".",
+      "categories": [
+        "primitive"
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "title": "useResizable / ResizeHandle",
+      "description": "A panel width the user drags, saved per key in local storage, clamped to the window. The handle answers arrows, Home/End and double-click to reset.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { ResizeHandle, useResizable } from '@/components/ui/resizable';\n\nconst side = useResizable('files', { initial: 260, min: 200, max: () => window.innerWidth / 2 });\n<aside style={{ width: side.width }} className=\"relative shrink-0\">\n  …\n  <ResizeHandle {...side.handle} side=\"right\" label=\"Resize the file list\" />\n</aside>\n\nside: the edge of the panel the handle is on. Put the handle inside a `relative` panel.",
+      "categories": [
+        "primitive"
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "ColorPicker / ColorSwatches",
+      "description": "Pick one of the theme's nine named colours (or Default) from a swatch button or an inline palette. Named, not hex, so it works in light and dark.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "pill",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "docs": "import { ColorPicker, ColorSwatches } from '@/components/ui/color-picker';\nimport { toneSolid, toneClass } from '@/components/ui/pill';\n\n<ColorPicker value={status.color} onChange={(c) => save({ ...status, color: c })} label=\"Status colour\" />\n<ColorPicker value={c} onChange={setC} compact />        // only the swatch, for table rows\n<ColorSwatches value={c} onChange={setC} />               // inline, in a create dialog\n\nDraw the result with toneSolid (dots) or toneClass / <Pill tone> (labels).",
       "categories": [
         "primitive"
       ]

@@ -13,4 +13,3 @@ Ideas and gaps found while building, not yet scheduled. One line each.
 - Space Mono has no proper "€" glyph: currency in `font-heading` numbers (Stat) looks like "¢".
 - Editor: a `[[Title]]` chip does not redraw when `knownTitles` changes (ChipWidget.eq ignores it).
 - Examples in llms-full.txt and `sparse-ui docs <name>`, so AI agents see the same examples as the gallery.
-- Port from SparseCoreRunbook: faceted-filter, code-block / code-editor, diff-view, resizable, color-picker, settings-row.

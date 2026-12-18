@@ -30,6 +30,19 @@ export const toneText: Record<Tone, string> = {
   signal: 'text-signal',
 };
 
+/** Solid fills: colour dots, swatches, legend marks. Gray uses the faint grey, so it reads as "no colour". */
+export const toneSolid: Record<Tone, string> = {
+  gray: 'bg-faint',
+  green: 'bg-green',
+  amber: 'bg-amber',
+  red: 'bg-red',
+  blue: 'bg-blue',
+  purple: 'bg-purple',
+  pink: 'bg-pink',
+  teal: 'bg-teal',
+  signal: 'bg-signal',
+};
+
 /** h-5 soft status pill. Give a status an icon too, not colour alone. */
 export function Pill({ tone = 'gray', icon: Icon, children, className, title, spin }: { tone?: Tone; icon?: LucideIcon; children: ReactNode; className?: string; title?: string; spin?: boolean }) {
   return (

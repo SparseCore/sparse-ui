@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "settings-row",
+  "type": "registry:ui",
+  "title": "SettingsSection / SettingsRow",
+  "description": "PATTERN: a settings page: titled card sections of rows, label and hint on the left, the control on the right, stacked on narrow screens.",
+  "registryDependencies": [
+    "@sparse/utils"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/settings-row.tsx",
+      "type": "registry:ui",
+      "content": "'use client';\nimport { useId, type ReactNode } from 'react';\nimport { cn } from '@/lib/utils';\n\n/* PATTERN. A settings page: sections of rows, each with a label and hint on the left and its control on the\n   right (stacked on narrow screens). One setting per row; the control saves on change, no Save button.\n   <SettingsSection title=\"Appearance\"><SettingsRow label=\"Theme\" hint=\"Follows the system by default.\"><ThemeSwitch /></SettingsRow></SettingsSection> */\n\nexport function SettingsSection({ title, description, children, className }: { title?: ReactNode; description?: ReactNode; children: ReactNode; className?: string }) {\n  return (\n    <section className={cn('space-y-2', className)}>\n      {(title || description) && (\n        <header>\n          {title && <h2 className=\"text-[13.5px] font-semibold\">{title}</h2>}\n          {description && <p className=\"mt-0.5 text-[12.5px] text-muted-foreground\">{description}</p>}\n        </header>\n      )}\n      <div className=\"rounded-xl border border-border bg-card px-4 shadow-xs\">{children}</div>\n    </section>\n  );\n}\n\n/** One setting. The control is named by the label (role=group), so give it no label of its own. */\nexport function SettingsRow({ label, hint, children, danger, className }: { label: ReactNode; hint?: ReactNode; children: ReactNode; /** Red label, for \"Delete workspace\". */ danger?: boolean; className?: string }) {\n  const id = useId();\n  return (\n    <div role=\"group\" aria-labelledby={`${id}-l`} aria-describedby={hint ? `${id}-h` : undefined} className={cn('flex flex-col gap-2 border-b border-border py-3.5 last:border-b-0 md:flex-row md:items-center md:gap-6', className)}>\n      <div className=\"min-w-0 md:w-56 md:shrink-0\">\n        <div id={`${id}-l`} className={cn('text-[13px] font-medium', danger && 'text-red')}>\n          {label}\n        </div>\n        {hint && (\n          <div id={`${id}-h`} className=\"mt-0.5 text-[12px] text-muted-foreground\">\n            {hint}\n          </div>\n        )}\n      </div>\n      <div className=\"flex min-w-0 flex-1 flex-wrap items-center gap-2 md:justify-end\">{children}</div>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "docs": "import { SettingsRow, SettingsSection } from '@/components/ui/settings-row';\n\n<SettingsSection title=\"Appearance\" description=\"Only on this device.\">\n  <SettingsRow label=\"Theme\" hint=\"Follows the system by default.\"><ThemeSwitch /></SettingsRow>\n  <SettingsRow label=\"Compact rows\"><Switch label=\"Compact rows\" checked={c} onChange={setC} /></SettingsRow>\n</SettingsSection>\n\nEach control saves on change; no Save button. A row names its control, so the control needs only an aria-label.",
+  "categories": [
+    "pattern"
+  ]
+}
