@@ -81,7 +81,7 @@
       "type": "registry:ui",
       "category": "primitive",
       "title": "Button",
-      "description": "Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px. `loading` keeps the label, shows a spinner and disables it.",
+      "description": "Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px. `loading` keeps the label, shows a spinner and disables it; tone colours any variant (green, blue, amber, red, purple, teal, pink).",
       "dependencies": [
         "class-variance-authority",
         "lucide-react"
@@ -95,7 +95,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "import { Button, ButtonGroup } from '@/components/ui/button';\n\n<Button variant=\"primary\"><Plus /> Add files</Button>\n<Button>Cancel</Button>\n<Button variant=\"ghost\" size=\"icon\" aria-label=\"More\"><MoreHorizontal /></Button>\n<Button variant=\"danger\"><Trash2 /> Delete</Button>\n\nIcons go inside as children (Lucide, auto-sized). Label by the action, with no `…`. While a form submits: <Button variant=\"primary\" type=\"submit\" loading={form.processing}>Save</Button>.\n<ButtonGroup aria-label=\"Text style\"><Button size=\"icon\" aria-label=\"Bold\"><Bold /></Button>…</ButtonGroup>"
+      "docs": "import { Button, ButtonGroup, type ButtonTone } from '@/components/ui/button';\n\n<Button variant=\"primary\"><Plus /> Add files</Button>\n<Button>Cancel</Button>\n<Button variant=\"ghost\" size=\"icon\" aria-label=\"More\"><MoreHorizontal /></Button>\n<Button variant=\"danger\"><Trash2 /> Delete</Button>\n\nIcons go inside as children (Lucide, auto-sized). Label by the action, with no `…`. While a form submits: <Button variant=\"primary\" type=\"submit\" loading={form.processing}>Save</Button>.\n<ButtonGroup aria-label=\"Text style\"><Button size=\"icon\" aria-label=\"Bold\"><Bold /></Button>…</ButtonGroup>\n// tone colours any variant for meaning: green approve, red delete, blue send, amber caution, purple AI.\n<Button variant=\"primary\" tone=\"green\"><Check /> Approve</Button>\n<Button variant=\"subtle\" tone=\"red\"><X /> Reject</Button>"
     },
     {
       "name": "input",

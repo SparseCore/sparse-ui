@@ -13,7 +13,7 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog �
 
 ## Primitives (use in every app)
 
-- button: Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px. `loading` keeps the label, shows a spinner and disables it.
+- button: Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px. `loading` keeps the label, shows a spinner and disables it; tone colours any variant (green, blue, amber, red, purple, teal, pink).
 - input: h-8 13px field on card background with a ring focus. Exports fieldClass for custom triggers.
 - field: Form field wrapper: 12px label above, 12px faint hint below.
 - select: Themed popover select with the API of a native <select> (value, onChange(e), <option> children). Never the OS list.
@@ -193,6 +193,10 @@ Six sizes only, no half pixels: 11, 12, 13, 14, 16, 20.
 - Status: text `text-<hue>` on `bg-<hue>-soft`. green ok/done, amber warning/soon, red error/delete,
   blue info/links, purple AI, teal and pink for groups, `bg-gray-soft` neutral. Use `<Pill tone=…>`.
 - Groups (types, projects) get a stable hue; user tags use `tagTone(name)`.
+- Coloured buttons: `<Button tone=…>` uses the status meanings above: green approve/confirm, red delete/reject,
+  blue send, amber a risky but allowed action, purple AI. The tone and the label say the same thing, so colour is
+  never the only cue. Keep one solid (`variant="primary"`) per action group; a second outcome is `subtle` with its
+  tone, like Reject next to Approve.
 
 ## Motion
 
@@ -304,10 +308,10 @@ await copyText(text); // true when copied
 
 ## Button (`button`)
 
-Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px. `loading` keeps the label, shows a spinner and disables it.
+Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px. `loading` keeps the label, shows a spinner and disables it; tone colours any variant (green, blue, amber, red, purple, teal, pink).
 
 ```tsx
-import { Button, ButtonGroup } from '@/components/ui/button';
+import { Button, ButtonGroup, type ButtonTone } from '@/components/ui/button';
 
 <Button variant="primary"><Plus /> Add files</Button>
 <Button>Cancel</Button>
@@ -316,6 +320,9 @@ import { Button, ButtonGroup } from '@/components/ui/button';
 
 Icons go inside as children (Lucide, auto-sized). Label by the action, with no `…`. While a form submits: <Button variant="primary" type="submit" loading={form.processing}>Save</Button>.
 <ButtonGroup aria-label="Text style"><Button size="icon" aria-label="Bold"><Bold /></Button>…</ButtonGroup>
+// tone colours any variant for meaning: green approve, red delete, blue send, amber caution, purple AI.
+<Button variant="primary" tone="green"><Check /> Approve</Button>
+<Button variant="subtle" tone="red"><X /> Reject</Button>
 ```
 
 ## Input / Textarea (`input`)

@@ -103,6 +103,10 @@ Six sizes only, no half pixels: 11, 12, 13, 14, 16, 20.
 - Status: text `text-<hue>` on `bg-<hue>-soft`. green ok/done, amber warning/soon, red error/delete,
   blue info/links, purple AI, teal and pink for groups, `bg-gray-soft` neutral. Use `<Pill tone=…>`.
 - Groups (types, projects) get a stable hue; user tags use `tagTone(name)`.
+- Coloured buttons: `<Button tone=…>` uses the status meanings above: green approve/confirm, red delete/reject,
+  blue send, amber a risky but allowed action, purple AI. The tone and the label say the same thing, so colour is
+  never the only cue. Keep one solid (`variant="primary"`) per action group; a second outcome is `subtle` with its
+  tone, like Reject next to Approve.
 
 ## Motion
 

@@ -13,7 +13,7 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog â
 
 ## Primitives (use in every app)
 
-- button: Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px. `loading` keeps the label, shows a spinner and disables it.
+- button: Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px. `loading` keeps the label, shows a spinner and disables it; tone colours any variant (green, blue, amber, red, purple, teal, pink).
 - input: h-8 13px field on card background with a ring focus. Exports fieldClass for custom triggers.
 - field: Form field wrapper: 12px label above, 12px faint hint below.
 - select: Themed popover select with the API of a native <select> (value, onChange(e), <option> children). Never the OS list.

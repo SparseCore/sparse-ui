@@ -1,6 +1,6 @@
-import { ArrowRight, Bold, ChevronDown, Download, ExternalLink, Italic, Pencil, Plus, Settings, Trash2, Underline } from 'lucide-react';
+import { ArrowRight, Bold, Check, ChevronDown, Download, ExternalLink, Italic, Pencil, Plus, Send, Settings, Sparkles, Trash2, TriangleAlert, Underline, X } from 'lucide-react';
 import { useState } from 'react';
-import { Button, ButtonGroup, buttonVariants } from '@/components/ui/button';
+import { Button, ButtonGroup, buttonVariants, type ButtonTone } from '@/components/ui/button';
 import { Menu, MenuItem } from '@/components/ui/menu';
 import { Tip } from '@/components/ui/tooltip';
 
@@ -14,6 +14,92 @@ export function Variants() {
       <Button variant="subtle">Subtle</Button>
       <Button variant="ghost">Ghost</Button>
       <Button variant="danger">Delete</Button>
+    </div>
+  );
+}
+
+/** Tones
+ * tone colours a solid button for meaning: green approves, red deletes, blue sends, amber warns, purple is AI. */
+export function Tones() {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Button variant="primary">
+        <Plus /> New
+      </Button>
+      <Button variant="primary" tone="green">
+        <Check /> Approve
+      </Button>
+      <Button variant="primary" tone="blue">
+        <Send /> Send
+      </Button>
+      <Button variant="primary" tone="amber">
+        <TriangleAlert /> Force sync
+      </Button>
+      <Button variant="primary" tone="red">
+        <Trash2 /> Delete
+      </Button>
+      <Button variant="primary" tone="purple">
+        <Sparkles /> Summarize
+      </Button>
+      <Button variant="primary" tone="teal">
+        Assign
+      </Button>
+      <Button variant="primary" tone="pink">
+        Tag
+      </Button>
+    </div>
+  );
+}
+
+const TONES: ButtonTone[] = ['signal', 'green', 'blue', 'amber', 'red', 'purple', 'teal', 'pink'];
+
+/** Tone on every variant
+ * The same tone works on each variant: a solid, a soft tint, a bordered button and a ghost. */
+export function ToneVariants() {
+  return (
+    <div className="grid w-fit grid-cols-[auto_repeat(4,auto)] items-center gap-x-2 gap-y-1.5 text-[12px] text-muted-foreground">
+      <span />
+      <span>primary</span>
+      <span>subtle</span>
+      <span>default</span>
+      <span>ghost</span>
+      {TONES.map((t) => (
+        <div key={t} className="contents">
+          <span className="pr-2">{t}</span>
+          <Button variant="primary" tone={t}>Save</Button>
+          <Button variant="subtle" tone={t}>Save</Button>
+          <Button tone={t}>Save</Button>
+          <Button variant="ghost" tone={t}>Save</Button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Approve or reject
+ * A review row: the two outcomes carry their meaning in colour and in the label, so colour is never the only cue. */
+export function ApproveReject() {
+  const [state, setState] = useState<'open' | 'approved' | 'rejected'>('open');
+  return (
+    <div className="flex w-full max-w-md items-center gap-2 rounded-lg border border-border px-3 py-2 text-[13px]">
+      <span className="min-w-0 flex-1 truncate">Expense: team dinner, Lisbon, €412</span>
+      {state === 'open' ? (
+        <>
+          <Button variant="subtle" tone="red" onClick={() => setState('rejected')}>
+            <X /> Reject
+          </Button>
+          <Button variant="primary" tone="green" onClick={() => setState('approved')}>
+            <Check /> Approve
+          </Button>
+        </>
+      ) : (
+        <>
+          <span className={state === 'approved' ? 'text-green' : 'text-red'}>{state === 'approved' ? 'Approved' : 'Rejected'}</span>
+          <Button variant="ghost" onClick={() => setState('open')}>
+            Undo
+          </Button>
+        </>
+      )}
     </div>
   );
 }
