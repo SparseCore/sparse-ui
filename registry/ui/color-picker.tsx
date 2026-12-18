@@ -99,7 +99,7 @@ export function ColorPicker({
         {!compact && <span className="min-w-12 text-left">{name}</span>}
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content sideOffset={6} align="start" collisionPadding={8} className="z-50 w-[196px] rounded-xl border border-border bg-popover p-2.5 shadow-lg outline-none animate-in fade-in zoom-in-95">
+        <Popover.Content sideOffset={6} align="start" collisionPadding={8} className="z-50 w-[196px] rounded-xl border border-border bg-popover p-2.5 shadow-lg outline-none animate-in fade-in zoom-in-98 data-[side=bottom]:slide-in-from-top-1 data-[side=top]:slide-in-from-bottom-1 data-[side=left]:slide-in-from-right-1 data-[side=right]:slide-in-from-left-1 duration-150 ease-out-soft">
           <div className="mb-2 text-[12px] font-medium text-faint">{label}</div>
           <Swatches
             value={value}

@@ -15,7 +15,7 @@ export function SettingsSection({ title, description, children, className }: { t
           {description && <p className="mt-0.5 text-[13px] text-muted-foreground">{description}</p>}
         </header>
       )}
-      <div className="rounded-xl border border-border bg-card px-4 shadow-xs">{children}</div>
+      <div className="rounded-xl border border-border bg-card px-4">{children}</div>
     </section>
   );
 }

@@ -27,7 +27,7 @@ export function Dialog({
         <D.Content
           aria-describedby={undefined}
           style={{ width }}
-          className="fixed left-1/2 top-[12%] z-50 max-h-[80vh] max-w-[calc(100vw-32px)] -translate-x-1/2 overflow-auto rounded-xl border border-border bg-popover p-4 shadow-xl animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100"
+          className="fixed left-1/2 top-[12%] z-50 max-h-[80vh] max-w-[calc(100vw-32px)] -translate-x-1/2 overflow-auto rounded-xl border border-border bg-popover p-4 shadow-xl animate-in fade-in zoom-in-98 slide-in-from-bottom-1 duration-150 ease-out-soft data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-98 data-[state=closed]:duration-100"
         >
           <div className="mb-3 flex items-start gap-2">
             <div className="min-w-0 flex-1">

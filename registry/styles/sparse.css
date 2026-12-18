@@ -45,8 +45,12 @@
   --radius-md: 6px;
   --radius-lg: 8px;
   --radius-xl: 12px;
+  --shadow-lg: var(--float-shadow);
+  --shadow-xl: var(--float-shadow);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* SparseCore look: warm neutrals (hue 60-85) with strong status colours. Light first, .dark overrides. */
+/* SparseCore look: warm neutrals (hue 60-85) in light, near-neutral graphite in dark, strong status colours.
+   Light first, .dark overrides. */
 :root {
   color-scheme: light;
   --signal: oklch(0.53 0.2 37);
@@ -82,27 +86,28 @@
   --pink: oklch(0.5 0.2 350);
   --pink-soft: oklch(0.65 0.2 350 / 17%);
   --gray-soft: oklch(0.5 0.01 60 / 11%);
+  --float-shadow: 0 12px 32px oklch(0.2 0.01 60 / 9%), 0 2px 6px oklch(0.2 0.01 60 / 5%);
 }
 .dark {
   color-scheme: dark;
   --signal: oklch(0.72 0.19 42);
   --signal-soft: oklch(0.72 0.19 42 / 19%);
-  --background: oklch(0.175 0.006 60);
-  --foreground: oklch(0.93 0.006 85);
-  --card: oklch(0.2 0.007 60);
-  --popover: oklch(0.215 0.007 60);
-  --primary: oklch(0.93 0.006 85);
-  --primary-foreground: oklch(0.175 0.006 60);
-  --muted: oklch(0.225 0.008 60);
-  --muted-foreground: oklch(0.72 0.01 70);
-  --faint: oklch(0.62 0.01 70);
-  --accent: oklch(0.25 0.008 60);
+  --background: oklch(0.165 0.003 60);
+  --foreground: oklch(0.94 0.004 85);
+  --card: oklch(0.19 0.003 60);
+  --popover: oklch(0.225 0.003 60);
+  --primary: oklch(0.94 0.004 85);
+  --primary-foreground: oklch(0.165 0.003 60);
+  --muted: oklch(0.215 0.003 60);
+  --muted-foreground: oklch(0.72 0.004 70);
+  --faint: oklch(0.62 0.004 70);
+  --accent: oklch(0.245 0.003 60);
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 14%);
   --ring: oklch(0.72 0.17 42);
-  --sidebar: oklch(0.195 0.006 60);
+  --sidebar: oklch(0.18 0.003 60);
   --hover: oklch(1 0 0 / 6%);
-  --code: oklch(0.215 0.007 60);
+  --code: oklch(0.205 0.003 60);
   --green: oklch(0.8 0.18 150);
   --green-soft: oklch(0.72 0.18 150 / 20%);
   --amber: oklch(0.84 0.16 80);
@@ -118,6 +123,7 @@
   --pink: oklch(0.8 0.15 350);
   --pink-soft: oklch(0.68 0.17 350 / 22%);
   --gray-soft: oklch(1 0 0 / 9%);
+  --float-shadow: 0 0 0 1px oklch(1 0 0 / 4%), 0 12px 32px oklch(0 0 0 / 45%), 0 2px 6px oklch(0 0 0 / 30%);
 }
 @layer base {
   * {

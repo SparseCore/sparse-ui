@@ -22,7 +22,7 @@ export function HoverPreview({ children, card, side = 'right' }: { children: Rea
         {children}
       </HoverCard.Trigger>
       <HoverCard.Portal>
-        <HoverCard.Content side={side} align="start" sideOffset={8} collisionPadding={12} className="z-50 w-[320px] overflow-hidden rounded-xl border border-border bg-popover text-[13px] shadow-xl animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
+        <HoverCard.Content side={side} align="start" sideOffset={8} collisionPadding={12} className="z-50 w-[320px] overflow-hidden rounded-xl border border-border bg-popover text-[13px] shadow-xl animate-in fade-in zoom-in-98 data-[side=bottom]:slide-in-from-top-1 data-[side=top]:slide-in-from-bottom-1 data-[side=left]:slide-in-from-right-1 data-[side=right]:slide-in-from-left-1 duration-150 ease-out-soft data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-98 data-[state=closed]:duration-100">
           {open && card()}
         </HoverCard.Content>
       </HoverCard.Portal>

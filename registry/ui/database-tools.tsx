@@ -149,7 +149,7 @@ export function FilterButton({ schema, view, setView }: { schema: PropDef[]; vie
         </Button>
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align="end" sideOffset={4} collisionPadding={8} className="z-50 w-[460px] max-w-[calc(100vw-16px)] rounded-xl border border-border bg-popover p-2 text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
+        <Popover.Content align="end" sideOffset={4} collisionPadding={8} className="z-50 w-[460px] max-w-[calc(100vw-16px)] rounded-xl border border-border bg-popover p-2 text-[13px] shadow-lg animate-in fade-in zoom-in-98 data-[side=bottom]:slide-in-from-top-1 data-[side=top]:slide-in-from-bottom-1 data-[side=left]:slide-in-from-right-1 data-[side=right]:slide-in-from-left-1 duration-150 ease-out-soft data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-98 data-[state=closed]:duration-100">
           {filters.length === 0 && <div className="px-1 py-2 text-muted-foreground">No filters. Rows that match every filter are shown.</div>}
           <div className="space-y-1.5">
             {filters.map((f, i) => {
@@ -243,7 +243,7 @@ export function PropertiesButton({ schema, view, setView }: { schema: PropDef[];
         </Button>
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align="end" sideOffset={4} collisionPadding={8} className="z-50 w-60 rounded-xl border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
+        <Popover.Content align="end" sideOffset={4} collisionPadding={8} className="z-50 w-60 rounded-xl border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-98 data-[side=bottom]:slide-in-from-top-1 data-[side=top]:slide-in-from-bottom-1 data-[side=left]:slide-in-from-right-1 data-[side=right]:slide-in-from-left-1 duration-150 ease-out-soft data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-98 data-[state=closed]:duration-100">
           {schema.map((c) => {
             const Icon = KIND_ICON[c.kind];
             const off = hidden.has(c.id);

@@ -141,7 +141,7 @@ export function FacetedFilter<T>({ facet, selection = none, counts, onChange }: 
         )}
       </div>
       <Popover.Portal>
-        <Popover.Content sideOffset={6} align="start" collisionPadding={8} className="z-50 w-64 rounded-xl border border-border bg-popover p-1 text-[13px] shadow-lg outline-none animate-in fade-in zoom-in-95">
+        <Popover.Content sideOffset={6} align="start" collisionPadding={8} className="z-50 w-64 rounded-xl border border-border bg-popover p-1 text-[13px] shadow-lg outline-none animate-in fade-in zoom-in-98 data-[side=bottom]:slide-in-from-top-1 data-[side=top]:slide-in-from-bottom-1 data-[side=left]:slide-in-from-right-1 data-[side=right]:slide-in-from-left-1 duration-150 ease-out-soft">
           {options.length > 7 && (
             <div className="relative mb-1">
               <Search className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-faint" />
