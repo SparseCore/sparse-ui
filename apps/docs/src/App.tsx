@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Blocks, BookOpen, Box, ChevronLeft, ChevronRight, Code2, Eye, LayoutTemplate, Palette, Sparkles, Wind } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Blocks, BookOpen, Box, ChevronLeft, ChevronRight, Code2, Eye, LayoutTemplate, Menu, Palette, Sparkles, Wind } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { CodeBlock } from '@/components/ui/code-block';
@@ -132,7 +132,7 @@ function ExampleBlock({ example }: { example: Example }) {
   const { Component } = example;
   return (
     <section id={example.id} className="scroll-mt-4 space-y-2">
-      <div className="flex items-end gap-3">
+      <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-end sm:gap-3">
         <div className="min-w-0 flex-1">
           <h3 className="text-[13px] font-medium">{example.title}</h3>
           {example.description && <p className="text-[12px] text-muted-foreground">{example.description}</p>}
@@ -149,7 +149,7 @@ function ExampleBlock({ example }: { example: Example }) {
         />
       </div>
       {view === 'preview' ? (
-        <div className="rounded-lg border border-border bg-card p-5">
+        <div className="rounded-lg border border-border bg-card p-5 max-sm:overflow-x-auto max-sm:p-4">
           <ErrorBoundary resetKey={example.id} onHome={() => location.reload()}>
             <Component />
           </ErrorBoundary>
@@ -179,7 +179,7 @@ function ItemPage({ item, go }: { item: Item; go(name: string): void }) {
         <p className="max-w-2xl text-[13px] text-muted-foreground">{item.description}</p>
       </div>
       {Demo && (
-        <div className="rounded-lg border border-border bg-card p-5">
+        <div className="rounded-lg border border-border bg-card p-5 max-sm:overflow-x-auto max-sm:p-4">
           <ErrorBoundary resetKey={item.name} onHome={() => location.reload()}>
             <Demo />
           </ErrorBoundary>
@@ -209,21 +209,55 @@ function ItemPage({ item, go }: { item: Item; go(name: string): void }) {
   );
 }
 
+/** True below Tailwind's md breakpoint (768px), where the sidebar becomes a drawer. */
+function useNarrow() {
+  const query = '(max-width: 767.98px)';
+  const [narrow, setNarrow] = useState(() => matchMedia(query).matches);
+  useEffect(() => {
+    const m = matchMedia(query);
+    const on = () => setNarrow(m.matches);
+    m.addEventListener('change', on);
+    return () => m.removeEventListener('change', on);
+  }, []);
+  return narrow;
+}
+
 export function App() {
   const [page, setPage] = useState(() => location.hash.slice(1) || 'overview');
   const [palette, setPalette] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
+  const narrow = useNarrow();
   const toast = useToast();
   useEffect(() => {
-    const on = () => setPage(location.hash.slice(1) || 'overview');
+    const on = () => {
+      setPage(location.hash.slice(1) || 'overview');
+      setNavOpen(false);
+    };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, []);
+  useEffect(() => {
+    if (!navOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setNavOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [navOpen]);
+  const drawerClosed = narrow && !navOpen;
   const go = (name: string) => {
     location.hash = name;
   };
   const item = ITEMS.find((i) => i.name === page);
   return (
     <div className="flex h-full">
+      {narrow && navOpen && <div aria-hidden className="fixed inset-0 z-30 bg-black/40 animate-in fade-in duration-150" onClick={() => setNavOpen(false)} />}
+      {/* Below 768px the sidebar slides in over the page; inert while closed, so Tab skips it. */}
+      <div
+        inert={drawerClosed}
+        className={cn(
+          'h-full max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-40 max-md:transition-transform max-md:duration-200 max-md:ease-out-soft motion-reduce:transition-none',
+          navOpen ? 'max-md:shadow-lg' : 'max-md:-translate-x-full',
+        )}
+      >
       <Sidebar
         header={
           <WorkspaceHeader
@@ -252,8 +286,17 @@ export function App() {
           </>
         }
       />
+      </div>
       <main className="min-w-0 flex-1">
-        <PageFrame title={item?.title ?? 'Overview'} actions={item && item.category !== 'foundation' ? <Pill tone="gray">{`sparse-ui add ${item.name}`}</Pill> : undefined}>
+        <PageFrame
+          leading={
+            narrow ? (
+              <Button variant="ghost" size="icon" aria-label="Open navigation" aria-expanded={navOpen} onClick={() => setNavOpen(true)} className="-ml-1.5">
+                <Menu />
+              </Button>
+            ) : undefined
+          }
+          title={item?.title ?? 'Overview'} actions={item && item.category !== 'foundation' ? <Pill tone="gray">{`sparse-ui add ${item.name}`}</Pill> : undefined}>
           {/* Keyed by page, so a new page starts at the top (Next at the bottom would keep the old scroll). */}
           <div key={page} className="min-h-0 flex-1 overflow-y-auto">
             {item ? <ItemPage item={item} go={go} /> : <Overview go={go} />}

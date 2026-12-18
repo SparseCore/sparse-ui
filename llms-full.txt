@@ -726,6 +726,9 @@ import { PageFrame, PageHeader } from '@/components/ui/page-frame';
 <PageFrame title="Documents" actions={<><Input placeholder="Filter" className="w-56" /><Button variant="primary"><Plus /> Add</Button></>} side={peek && <PeekPanel …/>}>
   <DataTable … />
 </PageFrame>
+
+// Narrow screens: put a menu button before the title that opens the sidebar as a drawer.
+<PageFrame title="Documents" leading={narrow && <Button variant="ghost" size="icon" aria-label="Open navigation" onClick={openNav}><Menu /></Button>}>…</PageFrame>
 ```
 
 ## HoverPreview (`hover-preview`)

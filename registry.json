@@ -682,7 +682,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "import { PageFrame, PageHeader } from '@/components/ui/page-frame';\n\n<PageFrame title=\"Documents\" actions={<><Input placeholder=\"Filter\" className=\"w-56\" /><Button variant=\"primary\"><Plus /> Add</Button></>} side={peek && <PeekPanel …/>}>\n  <DataTable … />\n</PageFrame>"
+      "docs": "import { PageFrame, PageHeader } from '@/components/ui/page-frame';\n\n<PageFrame title=\"Documents\" actions={<><Input placeholder=\"Filter\" className=\"w-56\" /><Button variant=\"primary\"><Plus /> Add</Button></>} side={peek && <PeekPanel …/>}>\n  <DataTable … />\n</PageFrame>\n\n// Narrow screens: put a menu button before the title that opens the sidebar as a drawer.\n<PageFrame title=\"Documents\" leading={narrow && <Button variant=\"ghost\" size=\"icon\" aria-label=\"Open navigation\" onClick={openNav}><Menu /></Button>}>…</PageFrame>"
     },
     {
       "name": "hover-preview",

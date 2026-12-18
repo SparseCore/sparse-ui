@@ -92,14 +92,14 @@ export function Database(props: DatabaseProps) {
           <span className="text-[12px] tabular-nums text-faint">{shown.length === rows.length ? rows.length : `${shown.length} of ${rows.length}`}</span>
         </div>
       )}
-      <div className="mb-2 flex h-8 items-center gap-1">
+      <div className="mb-2 flex min-h-8 flex-wrap items-center gap-1">
         {layouts.length > 1 &&
           LAYOUTS.filter(([id]) => layouts.includes(id)).map(([id, Icon, label]) => (
             <Button key={id} variant={layout === id ? 'subtle' : 'ghost'} size="sm" aria-pressed={layout === id} onClick={() => setView({ layout: id })}>
               <Icon /> {label}
             </Button>
           ))}
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ml-auto flex flex-wrap items-center gap-1">
           {toolbar}
           <FilterButton schema={schema} view={view} setView={setView} />
           {layout === 'table' && <PropertiesButton schema={schema} view={view} setView={setView} />}
@@ -510,7 +510,7 @@ function Pager({ total, all, page, pages, size, onPage, onSize }: { total: numbe
   const from = total ? page * (size || total) + 1 : 0;
   const to = size ? Math.min(total, (page + 1) * size) : total;
   return (
-    <div className="mt-1.5 flex h-8 items-center gap-2 text-[12px] text-muted-foreground">
+    <div className="mt-1.5 flex min-h-8 flex-wrap items-center gap-x-2 text-[12px] text-muted-foreground">
       <span className="tabular-nums">
         {from.toLocaleString()}–{to.toLocaleString()} of {total.toLocaleString()}
         {total !== all && <span className="text-faint"> (filtered from {all.toLocaleString()})</span>}
