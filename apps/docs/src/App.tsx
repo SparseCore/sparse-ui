@@ -7,6 +7,7 @@ import { ErrorBoundary } from '@/components/ui/error-boundary';
 import { Pill } from '@/components/ui/pill';
 import { SectionLabel } from '@/components/ui/section-label';
 import { NavItem, NavSection, Sidebar, WorkspaceHeader } from '@/components/ui/sidebar';
+import { FontToggle } from '@/components/ui/theme-switch';
 import { PageFrame } from '@/components/ui/page-frame';
 import { useToast } from '@/components/ui/toast';
 import { Tip } from '@/components/ui/tooltip';
@@ -46,7 +47,7 @@ function Overview({ go }: { go(name: string): void }) {
       <div className="space-y-2">
         <div className="font-heading text-[20px]">sparse-ui</div>
         <p className="max-w-xl text-[13px] text-muted-foreground">
-          Copy-in React components in the SparseCore look: dense, calm, exact. Warm neutrals, colour only for meaning, Inter + Space Mono, Lucide icons, light and dark. Tailwind 4 and Radix underneath. You own the code.
+          Copy-in React components in the SparseCore look: dense, calm, exact. Warm neutrals, colour only for meaning, Space Grotesk (or Inter) with Space Mono for code, Lucide icons, light and dark. Tailwind 4 and Radix underneath. You own the code.
         </p>
       </div>
       <div className="space-y-2">
@@ -244,7 +245,12 @@ export function App() {
             </NavSection>
           );
         })}
-        footer={<span className="flex-1 px-2 text-[12px] text-faint">PolyForm Noncommercial · SparseCore</span>}
+        footer={
+          <>
+            <span className="min-w-0 flex-1 truncate px-2 text-[12px] text-faint" title="PolyForm Noncommercial license, SparseCore">SparseCore · Noncommercial</span>
+            <FontToggle />
+          </>
+        }
       />
       <main className="min-w-0 flex-1">
         <PageFrame title={item?.title ?? 'Overview'} actions={item && item.category !== 'foundation' ? <Pill tone="gray">{`sparse-ui add ${item.name}`}</Pill> : undefined}>

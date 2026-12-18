@@ -4,7 +4,7 @@ import { Dialog as D } from 'radix-ui';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 
-/** Sits at top 12%, rounded-xl, 14px Space Mono title. Put actions in a right-aligned row at the end of `children`. */
+/** Sits at top 12%, rounded-xl, 14px font-heading title. Put actions in a right-aligned row at the end of `children`. */
 export function Dialog({
   open,
   onOpenChange,

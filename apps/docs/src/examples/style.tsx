@@ -97,7 +97,7 @@ const TYPE_SCALE = [
 ];
 
 /** Type scale
- * Fixed steps only: 13px Inter body, Space Mono for titles, numbers and IDs. */
+ * Fixed steps only: 13px body and 500-weight titles in the interface font (Space Grotesk or Inter), Space Mono for IDs. */
 export function TypeScale() {
   return (
     <div className="max-w-2xl divide-y divide-border rounded-lg border border-border">

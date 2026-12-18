@@ -4,7 +4,7 @@ import type { ComponentProps } from 'react';
 import { DayPicker } from 'react-day-picker';
 import { cn } from '@/lib/utils';
 
-/** react-day-picker v9 in our tokens: 32px days, Space Mono month title, today ringed, Monday first. */
+/** react-day-picker v9 in our tokens: 32px days, month title in font-heading, today ringed, Monday first. */
 export function Calendar({ className, classNames, showOutsideDays = true, ...props }: ComponentProps<typeof DayPicker>) {
   return (
     <DayPicker

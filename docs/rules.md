@@ -64,9 +64,11 @@ what happens, the red button repeats the verb ("Delete row"). Never `window.conf
 
 ## Type
 
-Root 14px. Inter for UI (`font-sans`, `cv11` + `ss01` on globally). Space Mono (`font-heading`, `font-mono`)
-for titles, IDs, numbers in tiles and code. Titles use Space Mono at its regular weight (400): hierarchy comes
-from size and colour, not weight. Never `font-bold`; `font-medium` (500) for emphasis, `font-semibold` (600) at most.
+Root 14px. One interface font for text and titles: Space Grotesk by default, Inter when the app sets
+`<html data-font="inter">` (`applyFont`, `FontSwitch`). Never name a font in a component: use `font-sans` for text and
+`font-heading` for titles, both read `--font-ui`. Space Mono (`font-mono`) is for code, IDs and dates in tables.
+Titles are weight 500 with -0.01em tracking (set on `.font-heading`); hierarchy comes from size and colour.
+`cv11` + `ss01` are on globally for Inter; they do not change Space Grotesk. Never `font-bold`; `font-medium` (500) for emphasis, `font-semibold` (600) at most.
 Six sizes only, no half pixels: 11, 12, 13, 14, 16, 20.
 
 | Role | Class |
@@ -159,6 +161,6 @@ at 1280×800 and at 1024 wide: truncate with `truncate` + `title`. A side panel 
 
 ## Done checklist
 
-Screenshot at 1280×800 in light and dark, then check: 13px Inter body and Space Mono titles; h-8 rows; one
+Screenshot at 1280×800 in light and dark, then check: 13px body and 500-weight titles in the interface font; h-8 rows; one
 primary button; every status is a pill with an icon; Lucide only; hairlines; no native pickers; nothing
 overlaps or wraps; empty/loading/error states exist; Ctrl/⌘K and Esc work; focus rings visible; console clean.

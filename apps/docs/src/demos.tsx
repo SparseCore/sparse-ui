@@ -610,8 +610,8 @@ function StyleDemo() {
         ))}
       </Row>
       <div className="space-y-1">
-        <div className="font-heading text-[20px]">Hero 22 Space Mono</div>
-        <div className="font-heading text-[14px]">Page title 14 Space Mono</div>
+        <div className="font-heading text-[20px]">Hero 20</div>
+        <div className="font-heading text-[14px]">Page title 14</div>
         <div className="text-[13px]">Body 13 Inter — rows, buttons, inputs. 0123456789</div>
         <div className="text-[13px] text-muted-foreground">Cards and descriptions 12.5</div>
         <div className="text-[12px] font-medium text-faint">Section label 11.5 faint</div>

@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 /* PATTERN. Use when a screen needs a title and page actions. Not for full-bleed
    surfaces such as a canvas: use a floating toolbar there. */
 
-/** h-12, Space Mono 14px title, actions on the right. */
+/** h-12, 14px font-heading title, actions on the right. */
 export function PageHeader({ title, children }: { title: ReactNode; children?: ReactNode }) {
   return (
     <header className="flex h-12 shrink-0 items-center gap-3 overflow-hidden border-b border-border px-6">

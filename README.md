@@ -1,7 +1,7 @@
 # sparse-ui
 
 **Copy-in React components in the SparseCore look: dense, calm, exact.**
-Warm neutrals, colour only for meaning, Inter + Space Mono, Lucide icons, light and dark.
+Warm neutrals, colour only for meaning, Space Grotesk (or Inter) with Space Mono for code, Lucide icons, light and dark.
 Tailwind 4 and Radix underneath. Like [shadcn/ui](https://ui.shadcn.com), a CLI copies each component's
 source into your app, so you own the code. Unlike most kits, it ships the design **rules** too, written for
 the AI agents that will use it.

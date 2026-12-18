@@ -1,6 +1,6 @@
 import { Search, Settings } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { ThemeSwitch, ThemeToggle } from '@/components/ui/theme-switch';
+import { FontSwitch, FontToggle, ThemeSwitch, ThemeToggle } from '@/components/ui/theme-switch';
 import { Tip } from '@/components/ui/tooltip';
 
 /** Theme switch
@@ -20,6 +20,13 @@ export function InSettings() {
           <div className="text-[12px] text-muted-foreground">How the app looks on this device</div>
         </div>
         <ThemeSwitch />
+      </div>
+      <div className="flex items-center gap-4 px-3 py-2.5">
+        <div className="min-w-0 flex-1">
+          <div className="text-[13px] font-medium">Font</div>
+          <div className="text-[12px] text-muted-foreground">Inter is quieter and fits a little more text</div>
+        </div>
+        <FontSwitch />
       </div>
       <div className="flex items-center gap-4 px-3 py-2.5">
         <div className="min-w-0 flex-1">
@@ -49,6 +56,17 @@ export function Toggle() {
         </Button>
       </Tip>
       <ThemeToggle />
+    </div>
+  );
+}
+
+/** Font switch
+ * Space Grotesk is the default; Inter swaps the whole interface, titles included. Code stays in Space Mono. */
+export function Font() {
+  return (
+    <div className="flex items-center gap-3">
+      <FontSwitch />
+      <FontToggle />
     </div>
   );
 }

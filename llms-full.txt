@@ -6,9 +6,9 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog �
 
 ## Foundation (installed by `init`)
 
-- style: SparseCore tokens: Tailwind 4 @theme names, oklch colours for light and .dark, Inter + Space Mono, 14px root, hairlines, thin scrollbars, reduced motion. `init` installs it.
+- style: SparseCore tokens: Tailwind 4 @theme names, oklch colours for light and .dark, Space Grotesk (Inter as an option) + Space Mono for code, 14px root, hairlines, thin scrollbars, reduced motion. `init` installs it.
 - utils: cn() class merge, plus day() "14 Mar 2031", relative() "3 min ago", plural(), message(), shortPath(), modKey.
-- theme: Light / dark / system theme kept in localStorage and applied as .dark on <html>.
+- theme: Light / dark / system theme kept in localStorage and applied as .dark on <html>; interface font (Space Grotesk or Inter) applied as data-font.
 - code-languages: findLanguage("ts") → a CodeMirror parser loaded on demand, languageLabel(), and copyText() with a fallback for webviews. Shared by CodeBlock, CodeEditor and Editor.
 
 ## Primitives (use in every app)
@@ -27,15 +27,15 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog �
 - empty: Empty state: 32px faint icon, title, one sentence saying what to do next. `framed`: a dashed card over a faint dot grid, where the list would be a card.
 - section-label: h-6 12px faint group label with an optional right-side action.
 - card: The surface for one thing: rounded-xl, hairline border, shadow-xs. `lift` raises it 1px with a soft shadow on hover, for cards with actions. `as` sets the tag (div, article, section, li).
-- dialog: Modal at top 12%, rounded-xl, 14px Space Mono title, ghost close button. DialogActions for the button row.
+- dialog: Modal at top 12%, rounded-xl, 14px font-heading title, ghost close button. DialogActions for the button row.
 - menu: Dropdown menu: h-8 items with muted icons, shortcuts, check items, labels, separators, submenus, danger items.
 - popover: Floating card on a trigger (288px default width), popover background, hairline border.
 - tabs: Tab strip: `line` (h-9 toolbar with underline) or `segmented` (h-8 view switch). Optional icon and count.
-- calendar: react-day-picker v9 in the tokens: 32px days, Space Mono month, today ringed in signal, Monday first.
+- calendar: react-day-picker v9 in the tokens: 32px days, font-heading month, today ringed in signal, Monday first.
 - date-picker: Popover calendar with Today / Tomorrow / Clear. Values are YYYY-MM-DD or null; shown as "14 Mar 2031". Never <input type="date">.
 - toast: Bottom-right toasts. Success vanishes after 3.5s; errors stay until dismissed.
 - error-boundary: A broken screen shows the error and a way back instead of a blank window. Resets when resetKey changes.
-- theme-switch: System / Light / Dark segmented switch for settings, and a 28px light/dark icon toggle for tight chrome.
+- theme-switch: System / Light / Dark segmented switch and a 28px light/dark toggle; FontSwitch and FontToggle pick Space Grotesk or Inter for the whole interface.
 - confirm: One app-wide "are you sure" dialog behind a promise. Every delete or remove asks first; focus starts on Cancel.
 - action-menu: One list of actions shown as a "⋯" dropdown and as a right-click menu, so both always offer the same things. Danger items are red with a separator.
 - table: Simple tables like Notion's: a read-only Table, and an EditableTable where you type in cells and add or delete rows and columns. Markdown (GFM) read/write helpers included.
@@ -66,10 +66,10 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog �
 
 - command-palette: Ctrl/⌘K palette (600px at top 14%). Binds the shortcut itself. Fits almost every app.
 - sidebar: PATTERN, only for apps with several top-level views: 248px sidebar with workspace header, search row, h-7 nav, collapsible sections, footer with theme toggle.
-- page-frame: PATTERN: h-12 page header with Space Mono title and actions, scrolling body, optional side preview.
+- page-frame: PATTERN: h-12 page header with a font-heading title and actions, scrolling body, optional side preview.
 - hover-preview: PATTERN: 320px hover card for names of records in text or lists.
 - pdf-viewer: Preview a PDF before downloading it: pages stacked in a scroll box, fit to width, zoom steps, page count and a Download button. pdf.js loads on first open. The file must be same-origin; proxy third-party files through your server.
-- stat: PATTERN: dashboard tile with a 12px label and a 20px Space Mono tabular value.
+- stat: PATTERN: dashboard tile with a 12px label and a 20px font-heading tabular value.
 - data-table: PATTERN: Notion-like grid table with sticky header, sortable columns, groups, selection, J/K/X/'/' keys and empty state.
 - peek-panel: PATTERN: resizable side preview (h-9 toolbar, saved width, leaves the list ≥ 440px).
 - month-calendar: PATTERN: a month grid (Monday first) with items on their dates. Drag an item to another day, + adds one, "+N more" folds busy days.
@@ -154,9 +154,11 @@ what happens, the red button repeats the verb ("Delete row"). Never `window.conf
 
 ## Type
 
-Root 14px. Inter for UI (`font-sans`, `cv11` + `ss01` on globally). Space Mono (`font-heading`, `font-mono`)
-for titles, IDs, numbers in tiles and code. Titles use Space Mono at its regular weight (400): hierarchy comes
-from size and colour, not weight. Never `font-bold`; `font-medium` (500) for emphasis, `font-semibold` (600) at most.
+Root 14px. One interface font for text and titles: Space Grotesk by default, Inter when the app sets
+`<html data-font="inter">` (`applyFont`, `FontSwitch`). Never name a font in a component: use `font-sans` for text and
+`font-heading` for titles, both read `--font-ui`. Space Mono (`font-mono`) is for code, IDs and dates in tables.
+Titles are weight 500 with -0.01em tracking (set on `.font-heading`); hierarchy comes from size and colour.
+`cv11` + `ss01` are on globally for Inter; they do not change Space Grotesk. Never `font-bold`; `font-medium` (500) for emphasis, `font-semibold` (600) at most.
 Six sizes only, no half pixels: 11, 12, 13, 14, 16, 20.
 
 | Role | Class |
@@ -249,7 +251,7 @@ at 1280×800 and at 1024 wide: truncate with `truncate` + `title`. A side panel 
 
 ## Done checklist
 
-Screenshot at 1280×800 in light and dark, then check: 13px Inter body and Space Mono titles; h-8 rows; one
+Screenshot at 1280×800 in light and dark, then check: 13px body and 500-weight titles in the interface font; h-8 rows; one
 primary button; every status is a pill with an icon; Lucide only; hairlines; no native pickers; nothing
 overlaps or wraps; empty/loading/error states exist; Ctrl/⌘K and Esc work; focus rings visible; console clean.
 
@@ -259,10 +261,10 @@ overlaps or wraps; empty/loading/error states exist; Ctrl/⌘K and Esc work; foc
 
 ## Style tokens (`style`)
 
-SparseCore tokens: Tailwind 4 @theme names, oklch colours for light and .dark, Inter + Space Mono, 14px root, hairlines, thin scrollbars, reduced motion. `init` installs it.
+SparseCore tokens: Tailwind 4 @theme names, oklch colours for light and .dark, Space Grotesk (Inter as an option) + Space Mono for code, 14px root, hairlines, thin scrollbars, reduced motion. `init` installs it.
 
 ```tsx
-Import once from the main stylesheet: `@import "./sparse.css";` (it imports tailwindcss itself). Use token classes only: bg-background, bg-card, bg-popover, bg-sidebar, bg-muted, bg-hover, text-foreground, text-muted-foreground, text-faint, border-border, border-input, ring-ring, bg-signal / bg-signal-soft / text-signal, and status pairs text-<hue> + bg-<hue>-soft for green, amber, red, blue, purple, teal, pink (gray-soft). Fonts: font-sans (Inter), font-heading and font-mono (Space Mono). Never raw hex.
+Import once from the main stylesheet: `@import "./sparse.css";` (it imports tailwindcss itself). Use token classes only: bg-background, bg-card, bg-popover, bg-sidebar, bg-muted, bg-hover, text-foreground, text-muted-foreground, text-faint, border-border, border-input, ring-ring, bg-signal / bg-signal-soft / text-signal, and status pairs text-<hue> + bg-<hue>-soft for green, amber, red, blue, purple, teal, pink (gray-soft). Fonts: font-sans and font-heading are the interface font, Space Grotesk by default and Inter with <html data-font="inter"> (applyFont / FontSwitch); font-mono is Space Mono for code, IDs and dates. Titles: font-heading, weight 500. Never raw hex.
 ```
 
 ## Utils (`utils`)
@@ -281,7 +283,7 @@ plural(n, 'file')          // "1 file" / "3 files"
 
 ## Theme (`theme`)
 
-Light / dark / system theme kept in localStorage and applied as .dark on <html>.
+Light / dark / system theme kept in localStorage and applied as .dark on <html>; interface font (Space Grotesk or Inter) applied as data-font.
 
 ```tsx
 // main.tsx
@@ -291,6 +293,10 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => appl
 
 // index.html <head>, to avoid a light flash:
 <script>const t=localStorage.getItem('theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')</script>
+// Interface font: call once at startup, next to applyTheme.
+import { applyFont, storedFont, setFont } from '@/lib/theme';
+applyFont(storedFont()); // Space Grotesk unless the user chose Inter
+setFont('inter');
 ```
 
 ## Code languages (`code-languages`)
@@ -477,7 +483,7 @@ import { Card } from '@/components/ui/card';
 
 ## Dialog (`dialog`)
 
-Modal at top 12%, rounded-xl, 14px Space Mono title, ghost close button. DialogActions for the button row.
+Modal at top 12%, rounded-xl, 14px font-heading title, ghost close button. DialogActions for the button row.
 
 ```tsx
 import { Dialog, DialogActions } from '@/components/ui/dialog';
@@ -533,7 +539,7 @@ import { Tabs } from '@/components/ui/tabs';
 
 ## Calendar (`calendar`)
 
-react-day-picker v9 in the tokens: 32px days, Space Mono month, today ringed in signal, Monday first.
+react-day-picker v9 in the tokens: 32px days, font-heading month, today ringed in signal, Monday first.
 
 ```tsx
 import { Calendar } from '@/components/ui/calendar';
@@ -575,15 +581,19 @@ import { ErrorBoundary } from '@/components/ui/error-boundary';
 <ErrorBoundary resetKey={route} onHome={() => navigate('/')}><Screen /></ErrorBoundary>
 ```
 
-## ThemeSwitch / ThemeToggle (`theme-switch`)
+## ThemeSwitch / FontSwitch (`theme-switch`)
 
-System / Light / Dark segmented switch for settings, and a 28px light/dark icon toggle for tight chrome.
+System / Light / Dark segmented switch and a 28px light/dark toggle; FontSwitch and FontToggle pick Space Grotesk or Inter for the whole interface.
 
 ```tsx
 import { ThemeSwitch, ThemeToggle } from '@/components/ui/theme-switch';
 
 <Field label="Theme" group><ThemeSwitch /></Field>
 <ThemeToggle />
+// Interface font for the whole app (titles included); saved in localStorage.
+import { FontSwitch, FontToggle } from '@/components/ui/theme-switch';
+<FontSwitch />  // Space Grotesk | Inter
+// At startup, next to applyTheme: applyFont(storedFont());
 ```
 
 ## Confirm (`confirm`)
@@ -708,7 +718,7 @@ import { NavItem, NavSection, Sidebar, WorkspaceHeader } from '@/components/ui/s
 
 ## PageFrame / PageHeader (`page-frame`)
 
-PATTERN: h-12 page header with Space Mono title and actions, scrolling body, optional side preview.
+PATTERN: h-12 page header with a font-heading title and actions, scrolling body, optional side preview.
 
 ```tsx
 import { PageFrame, PageHeader } from '@/components/ui/page-frame';
@@ -749,7 +759,7 @@ import { PdfViewer } from '@/components/ui/pdf-viewer';
 
 ## Stat (`stat`)
 
-PATTERN: dashboard tile with a 12px label and a 20px Space Mono tabular value.
+PATTERN: dashboard tile with a 12px label and a 20px font-heading tabular value.
 
 ```tsx
 import { Stat } from '@/components/ui/stat';

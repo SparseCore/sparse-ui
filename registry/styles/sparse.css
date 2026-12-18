@@ -1,12 +1,13 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fontsource-variable/space-grotesk";
 @import "@fontsource-variable/inter";
 @import "@fontsource/space-mono/400.css";
 @import "@fontsource/space-mono/700.css";
 @custom-variant dark (&:is(.dark *));
 @theme inline {
-  --font-heading: "Space Mono", ui-monospace, monospace;
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-ui);
+  --font-sans: var(--font-ui);
   --font-mono: "Space Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --color-signal: var(--signal);
   --color-signal-soft: var(--signal-soft);
@@ -53,6 +54,9 @@
    Light first, .dark overrides. */
 :root {
   color-scheme: light;
+  /* Interface font: Space Grotesk by default, Inter with <html data-font="inter"> (see lib/theme.ts). Code,
+     IDs and dates stay in Space Mono (font-mono). */
+  --font-ui: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
   --signal: oklch(0.53 0.2 37);
   --signal-soft: oklch(0.62 0.22 37 / 15%);
   --background: oklch(0.992 0.003 85);
@@ -87,6 +91,9 @@
   --pink-soft: oklch(0.65 0.2 350 / 17%);
   --gray-soft: oklch(0.5 0.01 60 / 11%);
   --float-shadow: 0 12px 32px oklch(0.2 0.01 60 / 9%), 0 2px 6px oklch(0.2 0.01 60 / 5%);
+}
+[data-font="inter"] {
+  --font-ui: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 }
 .dark {
   color-scheme: dark;
@@ -140,6 +147,10 @@
     font-size: 14px;
     -webkit-font-smoothing: antialiased;
     font-feature-settings: "cv11", "ss01";
+  }
+  .font-heading {
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
   body {
     @apply bg-background text-foreground font-sans;

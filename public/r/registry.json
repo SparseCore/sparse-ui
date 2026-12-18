@@ -7,12 +7,13 @@
       "name": "style",
       "type": "registry:file",
       "title": "Style tokens",
-      "description": "SparseCore tokens: Tailwind 4 @theme names, oklch colours for light and .dark, Inter + Space Mono, 14px root, hairlines, thin scrollbars, reduced motion. `init` installs it.",
+      "description": "SparseCore tokens: Tailwind 4 @theme names, oklch colours for light and .dark, Space Grotesk (Inter as an option) + Space Mono for code, 14px root, hairlines, thin scrollbars, reduced motion. `init` installs it.",
       "devDependencies": [
         "tailwindcss",
         "tw-animate-css"
       ],
       "dependencies": [
+        "@fontsource-variable/space-grotesk",
         "@fontsource-variable/inter",
         "@fontsource/space-mono"
       ],
@@ -23,7 +24,7 @@
           "target": "~/src/styles/sparse.css"
         }
       ],
-      "docs": "Import once from the main stylesheet: `@import \"./sparse.css\";` (it imports tailwindcss itself). Use token classes only: bg-background, bg-card, bg-popover, bg-sidebar, bg-muted, bg-hover, text-foreground, text-muted-foreground, text-faint, border-border, border-input, ring-ring, bg-signal / bg-signal-soft / text-signal, and status pairs text-<hue> + bg-<hue>-soft for green, amber, red, blue, purple, teal, pink (gray-soft). Fonts: font-sans (Inter), font-heading and font-mono (Space Mono). Never raw hex.",
+      "docs": "Import once from the main stylesheet: `@import \"./sparse.css\";` (it imports tailwindcss itself). Use token classes only: bg-background, bg-card, bg-popover, bg-sidebar, bg-muted, bg-hover, text-foreground, text-muted-foreground, text-faint, border-border, border-input, ring-ring, bg-signal / bg-signal-soft / text-signal, and status pairs text-<hue> + bg-<hue>-soft for green, amber, red, blue, purple, teal, pink (gray-soft). Fonts: font-sans and font-heading are the interface font, Space Grotesk by default and Inter with <html data-font=\"inter\"> (applyFont / FontSwitch); font-mono is Space Mono for code, IDs and dates. Titles: font-heading, weight 500. Never raw hex.",
       "categories": [
         "foundation"
       ]
@@ -52,14 +53,14 @@
       "name": "theme",
       "type": "registry:lib",
       "title": "Theme",
-      "description": "Light / dark / system theme kept in localStorage and applied as .dark on <html>.",
+      "description": "Light / dark / system theme kept in localStorage and applied as .dark on <html>; interface font (Space Grotesk or Inter) applied as data-font.",
       "files": [
         {
           "path": "registry/lib/theme.ts",
           "type": "registry:lib"
         }
       ],
-      "docs": "// main.tsx\nimport { applyTheme, storedTheme } from '@/lib/theme';\napplyTheme(storedTheme());\nmatchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(storedTheme()));\n\n// index.html <head>, to avoid a light flash:\n<script>const t=localStorage.getItem('theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')</script>",
+      "docs": "// main.tsx\nimport { applyTheme, storedTheme } from '@/lib/theme';\napplyTheme(storedTheme());\nmatchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(storedTheme()));\n\n// index.html <head>, to avoid a light flash:\n<script>const t=localStorage.getItem('theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')</script>\n// Interface font: call once at startup, next to applyTheme.\nimport { applyFont, storedFont, setFont } from '@/lib/theme';\napplyFont(storedFont()); // Space Grotesk unless the user chose Inter\nsetFont('inter');",
       "categories": [
         "foundation"
       ]
@@ -361,7 +362,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "Modal at top 12%, rounded-xl, 14px Space Mono title, ghost close button. DialogActions for the button row.",
+      "description": "Modal at top 12%, rounded-xl, 14px font-heading title, ghost close button. DialogActions for the button row.",
       "dependencies": [
         "radix-ui",
         "lucide-react"
@@ -451,7 +452,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "react-day-picker v9 in the tokens: 32px days, Space Mono month, today ringed in signal, Monday first.",
+      "description": "react-day-picker v9 in the tokens: 32px days, font-heading month, today ringed in signal, Monday first.",
       "dependencies": [
         "react-day-picker@^9",
         "lucide-react"
@@ -539,8 +540,8 @@
     {
       "name": "theme-switch",
       "type": "registry:ui",
-      "title": "ThemeSwitch / ThemeToggle",
-      "description": "System / Light / Dark segmented switch for settings, and a 28px light/dark icon toggle for tight chrome.",
+      "title": "ThemeSwitch / FontSwitch",
+      "description": "System / Light / Dark segmented switch and a 28px light/dark toggle; FontSwitch and FontToggle pick Space Grotesk or Inter for the whole interface.",
       "dependencies": [
         "lucide-react"
       ],
@@ -554,7 +555,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "import { ThemeSwitch, ThemeToggle } from '@/components/ui/theme-switch';\n\n<Field label=\"Theme\" group><ThemeSwitch /></Field>\n<ThemeToggle />",
+      "docs": "import { ThemeSwitch, ThemeToggle } from '@/components/ui/theme-switch';\n\n<Field label=\"Theme\" group><ThemeSwitch /></Field>\n<ThemeToggle />\n// Interface font for the whole app (titles included); saved in localStorage.\nimport { FontSwitch, FontToggle } from '@/components/ui/theme-switch';\n<FontSwitch />  // Space Grotesk | Inter\n// At startup, next to applyTheme: applyFont(storedFont());",
       "categories": [
         "primitive"
       ]
@@ -743,7 +744,7 @@
       "name": "page-frame",
       "type": "registry:ui",
       "title": "PageFrame / PageHeader",
-      "description": "PATTERN: h-12 page header with Space Mono title and actions, scrolling body, optional side preview.",
+      "description": "PATTERN: h-12 page header with a font-heading title and actions, scrolling body, optional side preview.",
       "files": [
         {
           "path": "registry/ui/page-frame.tsx",
@@ -805,7 +806,7 @@
       "name": "stat",
       "type": "registry:ui",
       "title": "Stat",
-      "description": "PATTERN: dashboard tile with a 12px label and a 20px Space Mono tabular value.",
+      "description": "PATTERN: dashboard tile with a 12px label and a 20px font-heading tabular value.",
       "dependencies": [
         "lucide-react"
       ],
