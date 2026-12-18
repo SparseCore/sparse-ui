@@ -89,7 +89,7 @@ export function Submenu() {
       <div className="flex h-8 w-72 items-center gap-2 rounded-md border border-border px-2 text-[13px]">
         <FileText className="size-4 text-muted-foreground" />
         <span className="min-w-0 flex-1 truncate">Invoice March.pdf</span>
-        <span className="text-[11.5px] text-faint">{folder}</span>
+        <span className="text-[12px] text-faint">{folder}</span>
       </div>
     </ContextMenu>
   );
@@ -120,7 +120,7 @@ export function CheckItems() {
     >
       <div className="flex h-28 w-72 flex-col items-center justify-center gap-1 rounded-lg border border-border bg-muted text-[12px] text-muted-foreground">
         <span>Right-click the canvas</span>
-        <span className="text-[11.5px] text-faint">
+        <span className="text-[12px] text-faint">
           Grid {grid ? 'on' : 'off'} · snap {snap ? 'on' : 'off'} · rulers {rulers ? 'on' : 'off'}
         </span>
       </div>

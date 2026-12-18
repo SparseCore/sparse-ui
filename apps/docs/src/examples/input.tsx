@@ -45,7 +45,7 @@ export function Disabled() {
   return (
     <div className="grid w-64 gap-2">
       <Input disabled defaultValue="Locked by Mara Quill" />
-      <Input readOnly defaultValue="ws_8f2k91" className="font-mono text-[11.5px] text-muted-foreground" />
+      <Input readOnly defaultValue="ws_8f2k91" className="font-mono text-[12px] text-muted-foreground" />
     </div>
   );
 }
@@ -66,8 +66,8 @@ export function Invalid() {
         onChange={(e) => setEmail(e.target.value)}
       />
       {bad && (
-        <p id="email-error" className="text-[11.5px] text-red">
-          Enter a full email address.
+        <p id="email-error" className="text-[12px] text-red">
+          Enter a full email address
         </p>
       )}
     </div>
@@ -105,7 +105,7 @@ export function CharacterCount() {
   return (
     <div className="w-80 space-y-1">
       <Textarea rows={3} maxLength={max} value={text} onChange={(e) => setText(e.target.value)} />
-      <div className={left < 20 ? 'text-right text-[11.5px] text-amber tabular-nums' : 'text-right text-[11.5px] text-faint tabular-nums'}>{left} left</div>
+      <div className={left < 20 ? 'text-right text-[12px] text-amber tabular-nums' : 'text-right text-[12px] text-faint tabular-nums'}>{left} left</div>
     </div>
   );
 }

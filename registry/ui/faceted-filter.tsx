@@ -118,7 +118,7 @@ export function FacetedFilter<T>({ facet, selection = none, counts, onChange }: 
     <Popover.Root onOpenChange={(o) => !o && setQ('')}>
       <div
         className={cn(
-          'inline-flex h-7 max-w-full items-center rounded-md border text-[12.5px] transition-colors',
+          'inline-flex h-7 max-w-full items-center rounded-md border text-[13px] transition-colors',
           active ? 'border-signal/40 bg-signal-soft text-signal' : 'border-dashed border-input text-muted-foreground hover:bg-hover hover:text-foreground',
         )}
       >
@@ -141,7 +141,7 @@ export function FacetedFilter<T>({ facet, selection = none, counts, onChange }: 
         )}
       </div>
       <Popover.Portal>
-        <Popover.Content sideOffset={6} align="start" collisionPadding={8} className="z-50 w-64 rounded-lg border border-border bg-popover p-1 text-[13px] shadow-lg outline-none animate-in fade-in zoom-in-95">
+        <Popover.Content sideOffset={6} align="start" collisionPadding={8} className="z-50 w-64 rounded-xl border border-border bg-popover p-1 text-[13px] shadow-lg outline-none animate-in fade-in zoom-in-95">
           {options.length > 7 && (
             <div className="relative mb-1">
               <Search className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-faint" />
@@ -150,13 +150,13 @@ export function FacetedFilter<T>({ facet, selection = none, counts, onChange }: 
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder={`Search ${facet.label.toLowerCase()}`}
-                className="h-7 w-full rounded bg-hover pl-7 pr-2 text-[12.5px] outline-none placeholder:text-faint"
+                className="h-7 w-full rounded-lg bg-hover pl-7 pr-2 text-[13px] outline-none placeholder:text-faint"
                 aria-label={`Search ${facet.label}`}
               />
             </div>
           )}
           {facet.multi && (
-            <div className="mb-1 flex items-center gap-1 px-1 text-[11.5px] text-muted-foreground" role="radiogroup" aria-label="Match">
+            <div className="mb-1 flex items-center gap-1 px-1 text-[12px] text-muted-foreground" role="radiogroup" aria-label="Match">
               <span>Match</span>
               {(['any', 'all'] as const).map((m) => (
                 <button
@@ -184,22 +184,22 @@ export function FacetedFilter<T>({ facet, selection = none, counts, onChange }: 
                   role="option"
                   aria-selected={on}
                   onClick={() => toggle(o.id)}
-                  className={cn('flex h-7 w-full items-center gap-2 rounded px-1.5 text-left outline-none hover:bg-hover focus-visible:bg-hover', !on && counts && n === 0 && 'opacity-50')}
+                  className={cn('flex h-7 w-full items-center gap-2 rounded-lg px-1.5 text-left outline-none hover:bg-hover focus-visible:bg-hover', !on && counts && n === 0 && 'opacity-50')}
                 >
                   <span className={cn('flex size-3.5 shrink-0 items-center justify-center rounded-[4px] border', on ? 'border-signal bg-signal text-white' : 'border-input')}>
                     {on && <Check className="size-2.5" strokeWidth={3.5} />}
                   </span>
                   <OptionMark option={o} />
                   <span className="min-w-0 flex-1 truncate">{o.label}</span>
-                  {counts && <span className="shrink-0 text-[11.5px] tabular-nums text-faint">{n}</span>}
+                  {counts && <span className="shrink-0 text-[12px] tabular-nums text-faint">{n}</span>}
                 </button>
               );
             })}
-            {shown.length === 0 && <div className="px-2 py-4 text-center text-[12.5px] text-muted-foreground">Nothing matches “{q.trim()}”</div>}
+            {shown.length === 0 && <div className="px-2 py-4 text-center text-[13px] text-muted-foreground">Nothing matches “{q.trim()}”</div>}
           </div>
           {active && (
             <div className="mt-1 border-t border-border pt-1">
-              <button type="button" onClick={clear} className="flex h-7 w-full items-center gap-1.5 rounded px-1.5 text-[12.5px] text-muted-foreground outline-none hover:bg-hover hover:text-foreground focus-visible:bg-hover">
+              <button type="button" onClick={clear} className="flex h-7 w-full items-center gap-1.5 rounded-lg px-1.5 text-[13px] text-muted-foreground outline-none hover:bg-hover hover:text-foreground focus-visible:bg-hover">
                 <X className="size-3.5" /> Clear {facet.label.toLowerCase()}
               </button>
             </div>

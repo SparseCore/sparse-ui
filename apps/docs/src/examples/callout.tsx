@@ -18,9 +18,9 @@ export function Basic() {
 export function Tones() {
   return (
     <div className="grid max-w-lg gap-2">
-      <Callout tone="note">Changes sync to your other devices within a minute.</Callout>
-      <Callout tone="tip">Press Ctrl K to jump to any page by name.</Callout>
-      <Callout tone="warning">This space is shared with 12 people outside your team.</Callout>
+      <Callout tone="note">Changes sync to your other devices within a minute</Callout>
+      <Callout tone="tip">Press Ctrl K to jump to any page by name</Callout>
+      <Callout tone="warning">This space is shared with 12 people outside your team</Callout>
       <Callout tone="danger">The last backup failed. Your files are safe, but newer changes are not backed up.</Callout>
     </div>
   );
@@ -32,7 +32,7 @@ export function WithTitle() {
   return (
     <div className="grid max-w-lg gap-2">
       <Callout tone="warning" title="This deletes 12 rows">
-        They go to the trash and stay there for 30 days.
+        They go to the trash and stay there for 30 days
       </Callout>
       <Callout tone="note" title="Import finished with 3 skipped rows">
         Rows without a title were skipped. Add a title and import the file again to bring them in.
@@ -64,7 +64,7 @@ export function WithAction() {
         </Button>
       }
     >
-      The last 4 changes are only on this device.
+      The last 4 changes are only on this device
     </Callout>
   );
 }
@@ -101,7 +101,7 @@ export function InForm() {
   const toast = useToast();
   return (
     <div className="max-w-md space-y-3 rounded-lg border border-border bg-card p-4">
-      <div className="font-heading text-[14px] font-bold">Transfer ownership</div>
+      <div className="font-heading text-[14px]">Transfer ownership</div>
       <Callout tone="warning">You become an editor. Only the new owner can give it back.</Callout>
       <div className="flex justify-end gap-2">
         <Button>Cancel</Button>

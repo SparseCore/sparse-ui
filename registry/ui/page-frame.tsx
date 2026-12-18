@@ -7,7 +7,7 @@ import type { ReactNode } from 'react';
 export function PageHeader({ title, children }: { title: ReactNode; children?: ReactNode }) {
   return (
     <header className="flex h-12 shrink-0 items-center gap-3 overflow-hidden border-b border-border px-6">
-      <h1 className="shrink-0 truncate font-heading text-[14px] font-bold">{title}</h1>
+      <h1 className="shrink-0 truncate font-heading text-[14px]">{title}</h1>
       <div className="ml-auto flex min-w-0 items-center gap-1.5">{children}</div>
     </header>
   );

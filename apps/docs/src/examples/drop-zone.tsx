@@ -20,7 +20,7 @@ export function Basic() {
         <div key={i} className="flex h-8 items-center gap-2 rounded-md bg-muted px-2 text-[13px]">
           <FileText className="size-3.5 shrink-0 text-muted-foreground" />
           <span className="min-w-0 flex-1 truncate">{f.name}</span>
-          <span className="text-[11.5px] tabular-nums text-faint">{fileSize(f.size)}</span>
+          <span className="text-[12px] tabular-nums text-faint">{fileSize(f.size)}</span>
         </div>
       ))}
     </div>
@@ -98,7 +98,7 @@ export function UploadList() {
         <div key={u.id} className="flex items-center gap-2 rounded-md border border-border px-2 py-1.5">
           <FileText className="size-4 shrink-0 text-muted-foreground" />
           <div className="min-w-0 flex-1">
-            <div className="flex justify-between gap-2 text-[12.5px]">
+            <div className="flex justify-between gap-2 text-[13px]">
               <span className="truncate">{u.name}</span>
               <span className="shrink-0 tabular-nums text-faint">{u.sent < 1 ? `${Math.round(u.sent * 100)}%` : fileSize(u.size)}</span>
             </div>
@@ -136,7 +136,7 @@ export function Disabled() {
   return (
     <div className="w-96 space-y-1.5">
       <DropZone disabled onFiles={() => {}} />
-      <div className="text-[11.5px] text-faint">Storage is full. Delete some files to add new ones.</div>
+      <div className="text-[12px] text-faint">Storage is full. Delete some files to add new ones.</div>
     </div>
   );
 }
@@ -149,7 +149,7 @@ export function OverArea() {
     <FileDrop multiple onFiles={(f) => setFiles((all) => [...all, ...f])} label="Drop to attach to this note" className="w-96">
       <div className="rounded-md border border-border p-4 text-[13px]">
         <div className="font-medium">Kickoff notes</div>
-        <p className="mt-1 text-muted-foreground">Drag files from your desktop over this note to attach them.</p>
+        <p className="mt-1 text-muted-foreground">Drag files from your desktop over this note to attach them</p>
         <div className="mt-3 space-y-1">
           {files.map((f, i) => (
             <div key={i} className="flex h-7 items-center gap-2 rounded-md bg-muted px-2 text-[12px]">
@@ -158,7 +158,7 @@ export function OverArea() {
               <span className="tabular-nums text-faint">{fileSize(f.size)}</span>
             </div>
           ))}
-          {!files.length && <div className="text-[11.5px] text-faint">No attachments</div>}
+          {!files.length && <div className="text-[12px] text-faint">No attachments</div>}
         </div>
       </div>
     </FileDrop>

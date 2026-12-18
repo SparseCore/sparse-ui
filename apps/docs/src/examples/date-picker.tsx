@@ -18,7 +18,7 @@ export function InForm() {
   const [renew, setRenew] = useState<string | null>(null);
   return (
     <div className="w-64">
-      <Field label="Renewal date" hint="We remind you 30 days before.">
+      <Field label="Renewal date" hint="We remind you 30 days before">
         <DateField value={renew} onChange={setRenew} className="w-full" placeholder="No renewal date" />
       </Field>
     </div>
@@ -41,7 +41,7 @@ export function StartEnd() {
           <DateField value={end} onChange={setEnd} className={cn('w-40', backwards && 'border-red')} />
         </Field>
       </div>
-      {backwards && <div className="text-[11.5px] text-red">The end is before the start.</div>}
+      {backwards && <div className="text-[12px] text-red">The end is before the start</div>}
     </div>
   );
 }

@@ -6,11 +6,11 @@ import { useId, type ReactNode } from 'react';
 export function Field({ label, hint, error, group, children }: { label: string; hint?: ReactNode; error?: ReactNode; group?: boolean; children: ReactNode }) {
   const id = useId();
   const below = error ? (
-    <span role="alert" className="block text-[11.5px] text-red">
+    <span role="alert" className="block text-[12px] text-red">
       {error}
     </span>
   ) : (
-    hint && <span className="block text-[11.5px] text-faint">{hint}</span>
+    hint && <span className="block text-[12px] text-faint">{hint}</span>
   );
   if (group)
     return (

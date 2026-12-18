@@ -65,7 +65,7 @@ export function Loading() {
   }, [run]);
   return (
     <div className="w-80 space-y-2">
-      <div className="h-[133px] rounded-md border border-border">
+      <div className="h-[133px] rounded-lg border border-border">
         {loaded ? (
           <div className="divide-y divide-border">
             {DOCS.map((d) => (

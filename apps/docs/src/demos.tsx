@@ -152,7 +152,7 @@ function InputDemo() {
 function FieldDemo() {
   return (
     <div className="grid max-w-sm gap-3">
-      <Field label="Workspace name" hint="Shown in the sidebar and window title.">
+      <Field label="Workspace name" hint="Shown in the sidebar and window title">
         <Input defaultValue="Acme Docs" />
       </Field>
     </div>
@@ -251,7 +251,7 @@ function DialogDemo() {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Rename page</Button>
-      <Dialog open={open} onOpenChange={setOpen} title="Rename page" description="Links to this page keep working." width={420}>
+      <Dialog open={open} onOpenChange={setOpen} title="Rename page" description="Links to this page keep working" width={420}>
         <Field label="Name">
           <Input autoFocus defaultValue="Quarterly plan" />
         </Field>
@@ -415,7 +415,7 @@ function PaletteDemo() {
     <>
       <Row>
         <Button onClick={() => setOpen(true)}>Open palette</Button>
-        <span className="flex items-center gap-1 text-[11.5px] text-faint">
+        <span className="flex items-center gap-1 text-[12px] text-faint">
           or <Kbd>{modKey}</Kbd>
           <Kbd>K</Kbd>
         </span>
@@ -445,7 +445,7 @@ function HoverDemo() {
               <FileText className="size-10 text-faint" strokeWidth={1.25} />
             </div>
             <div className="space-y-2 p-3">
-              <div className="font-heading text-[14px] font-bold">{doc.title}</div>
+              <div className="font-heading text-[14px]">{doc.title}</div>
               <Pill tone="amber" icon={CalendarClock}>
                 Expiring
               </Pill>
@@ -528,7 +528,7 @@ function PeekDemo() {
           cur && (
             <PeekPanel label={cur.title} onClose={() => setPeek(undefined)}>
               <div className="space-y-3 p-4">
-                <div className="font-heading text-[16px] font-bold">{cur.title}</div>
+                <div className="font-heading text-[16px]">{cur.title}</div>
                 <SectionLabel>Properties</SectionLabel>
                 <Prop icon={User} label="Owner">
                   {cur.owner}
@@ -569,7 +569,7 @@ function PageFrameDemo() {
         }
       >
         <Empty icon={FileText} title="No documents yet">
-          Drop files here or press Add files.
+          Drop files here or press Add files
         </Empty>
       </PageFrame>
     </div>
@@ -579,11 +579,11 @@ function PageFrameDemo() {
 function UtilsDemo() {
   return (
     <div className="grid max-w-md grid-cols-[160px_1fr] gap-y-1 text-[13px]">
-      <code className="font-mono text-[11.5px] text-muted-foreground">day('2031-03-14')</code>
+      <code className="font-mono text-[12px] text-muted-foreground">day('2031-03-14')</code>
       <span>{day('2031-03-14')}</span>
-      <code className="font-mono text-[11.5px] text-muted-foreground">relative(10 min ago)</code>
+      <code className="font-mono text-[12px] text-muted-foreground">relative(10 min ago)</code>
       <span>{relative(new Date(Date.now() - 600_000).toISOString())}</span>
-      <code className="font-mono text-[11.5px] text-muted-foreground">modKey</code>
+      <code className="font-mono text-[12px] text-muted-foreground">modKey</code>
       <span>{modKey}</span>
     </div>
   );
@@ -610,11 +610,11 @@ function StyleDemo() {
         ))}
       </Row>
       <div className="space-y-1">
-        <div className="font-heading text-[22px] font-bold">Hero 22 Space Mono</div>
-        <div className="font-heading text-[14px] font-bold">Page title 14 Space Mono</div>
+        <div className="font-heading text-[20px]">Hero 22 Space Mono</div>
+        <div className="font-heading text-[14px]">Page title 14 Space Mono</div>
         <div className="text-[13px]">Body 13 Inter — rows, buttons, inputs. 0123456789</div>
-        <div className="text-[12.5px] text-muted-foreground">Cards and descriptions 12.5</div>
-        <div className="text-[11.5px] font-medium text-faint">Section label 11.5 faint</div>
+        <div className="text-[13px] text-muted-foreground">Cards and descriptions 12.5</div>
+        <div className="text-[12px] font-medium text-faint">Section label 11.5 faint</div>
       </div>
     </div>
   );
@@ -646,7 +646,7 @@ export const demos: Record<string, () => ReactNode> = {
       <span className="w-4" />
       <Kbd>J</Kbd>
       <Kbd>K</Kbd>
-      <span className="text-[11.5px] text-faint">move</span>
+      <span className="text-[12px] text-faint">move</span>
       <Kbd>Esc</Kbd>
     </Row>
   ),
@@ -669,7 +669,7 @@ export const demos: Record<string, () => ReactNode> = {
   ),
   empty: () => (
     <Empty icon={Inbox} title="Inbox is empty">
-      New files you drop on the window land here for review.
+      New files you drop on the window land here for review
     </Empty>
   ),
   'section-label': () => (

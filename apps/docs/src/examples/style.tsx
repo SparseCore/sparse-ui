@@ -21,8 +21,8 @@ export function Surfaces() {
       {SURFACES.map((s) => (
         <div key={s.token} className="min-w-0 space-y-1">
           <div className={cn('h-12 rounded-md border border-border', s.className)} />
-          <div className="font-mono text-[11.5px]">{s.className}</div>
-          <div className="truncate text-[11.5px] text-faint">{s.use}</div>
+          <div className="font-mono text-[12px]">{s.className}</div>
+          <div className="truncate text-[12px] text-faint">{s.use}</div>
         </div>
       ))}
     </div>
@@ -36,19 +36,19 @@ export function Text() {
     <div className="w-96 space-y-1.5 rounded-lg border border-border bg-card p-3 text-[13px]">
       <div className="flex justify-between gap-3">
         <span className="text-foreground">Lease agreement</span>
-        <code className="font-mono text-[11.5px] text-faint">text-foreground</code>
+        <code className="font-mono text-[12px] text-faint">text-foreground</code>
       </div>
       <div className="flex justify-between gap-3">
         <span className="text-muted-foreground">Signed by both parties</span>
-        <code className="font-mono text-[11.5px] text-faint">text-muted-foreground</code>
+        <code className="font-mono text-[12px] text-faint">text-muted-foreground</code>
       </div>
       <div className="flex justify-between gap-3">
         <span className="text-faint">Updated 3 min ago</span>
-        <code className="font-mono text-[11.5px] text-faint">text-faint</code>
+        <code className="font-mono text-[12px] text-faint">text-faint</code>
       </div>
       <div className="flex justify-between gap-3">
         <span className="text-signal">Open the original</span>
-        <code className="font-mono text-[11.5px] text-faint">text-signal</code>
+        <code className="font-mono text-[12px] text-faint">text-signal</code>
       </div>
     </div>
   );
@@ -76,7 +76,7 @@ export function StatusColours() {
             {s.label}
           </Pill>
           <span className="text-[12px] text-muted-foreground">
-            <code className="font-mono text-[11.5px] text-faint">{s.tone}</code> {s.use}
+            <code className="font-mono text-[12px] text-faint">{s.tone}</code> {s.use}
           </span>
         </div>
       ))}
@@ -85,15 +85,15 @@ export function StatusColours() {
 }
 
 const TYPE_SCALE = [
-  { className: 'font-heading text-[22px] font-bold', role: 'Hero title', sample: 'Quarterly plan' },
-  { className: 'font-heading text-[20px] font-bold tabular-nums leading-none', role: 'Stat value', sample: '48,210' },
-  { className: 'font-heading text-[16px] font-bold', role: 'Panel title', sample: 'Lease agreement' },
-  { className: 'font-heading text-[14px] font-bold', role: 'Page and dialog title', sample: 'Delete "Lease agreement"?' },
+  { className: 'font-heading text-[20px]', role: 'Hero title', sample: 'Quarterly plan' },
+  { className: 'font-heading text-[20px] tabular-nums leading-none', role: 'Stat value', sample: '48,210' },
+  { className: 'font-heading text-[16px]', role: 'Panel title', sample: 'Lease agreement' },
+  { className: 'font-heading text-[14px]', role: 'Page and dialog title', sample: 'Delete "Lease agreement"?' },
   { className: 'text-[13px]', role: 'Body, rows, buttons', sample: 'Signed by both parties on 14 Mar 2031' },
-  { className: 'text-[12.5px] text-muted-foreground', role: 'Cards, descriptions', sample: 'Renews every year unless cancelled' },
+  { className: 'text-[13px] text-muted-foreground', role: 'Cards, descriptions', sample: 'Renews every year unless cancelled' },
   { className: 'text-[12px]', role: 'Table headers, pills', sample: 'Owner' },
-  { className: 'text-[11.5px] text-faint', role: 'Section labels, hints', sample: 'Properties' },
-  { className: 'font-mono text-[11.5px]', role: 'IDs, codes', sample: 'ws_8f2k91' },
+  { className: 'text-[12px] text-faint', role: 'Section labels, hints', sample: 'Properties' },
+  { className: 'font-mono text-[12px]', role: 'IDs, codes', sample: 'ws_8f2k91' },
 ];
 
 /** Type scale
@@ -103,7 +103,7 @@ export function TypeScale() {
     <div className="max-w-2xl divide-y divide-border rounded-lg border border-border">
       {TYPE_SCALE.map((t) => (
         <div key={t.role} className="flex min-h-10 items-center gap-4 px-3 py-1.5">
-          <span className="w-40 shrink-0 text-[11.5px] text-faint">{t.role}</span>
+          <span className="w-40 shrink-0 text-[12px] text-faint">{t.role}</span>
           <span className={cn('min-w-0 flex-1 truncate', t.className)}>{t.sample}</span>
         </div>
       ))}
@@ -136,7 +136,7 @@ export function Sizes() {
         {HEIGHTS.map((h) => (
           <div key={h.className} className="flex items-center gap-3">
             <div className={cn('w-16 shrink-0 rounded-md border border-border bg-muted', h.className)} />
-            <code className="w-10 font-mono text-[11.5px]">{h.className}</code>
+            <code className="w-10 font-mono text-[12px]">{h.className}</code>
             <span className="text-[12px] text-muted-foreground">{h.use}</span>
           </div>
         ))}
@@ -145,8 +145,8 @@ export function Sizes() {
         {RADII.map((r) => (
           <div key={r.className} className="space-y-1">
             <div className={cn('h-14 w-24 border border-border bg-card shadow-xs', r.className)} />
-            <code className="block font-mono text-[11.5px]">{r.className}</code>
-            <span className="text-[11.5px] text-faint">{r.use}</span>
+            <code className="block font-mono text-[12px]">{r.className}</code>
+            <span className="text-[12px] text-faint">{r.use}</span>
           </div>
         ))}
       </div>

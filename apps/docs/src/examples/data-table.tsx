@@ -201,7 +201,7 @@ export function Filter() {
           <Search className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-faint" />
           <Input ref={search} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filter" aria-label="Filter documents" className="pl-7" />
         </div>
-        <span className="text-[11.5px] tabular-nums text-faint">{plural(rows.length, 'result')}</span>
+        <span className="text-[12px] tabular-nums text-faint">{plural(rows.length, 'result')}</span>
       </div>
       <DataTable
         label="Documents"
@@ -233,7 +233,7 @@ export function EmptyTable() {
         emptyTitle="No documents yet"
         emptyText={
           <div className="flex flex-col items-center gap-3">
-            Drop files on the window, or add them from your computer.
+            Drop files on the window, or add them from your computer
             <Button variant="primary">
               <Plus /> Add files
             </Button>

@@ -22,8 +22,8 @@ export function Default() {
 export function WithHint() {
   return (
     <div className="w-72">
-      <Field label="URL slug" hint="Lowercase letters, numbers and dashes.">
-        <Input defaultValue="launch-plan" className="font-mono text-[11.5px]" />
+      <Field label="URL slug" hint="Lowercase letters, numbers and dashes">
+        <Input defaultValue="launch-plan" className="font-mono text-[12px]" />
       </Field>
     </div>
   );
@@ -36,7 +36,7 @@ export function WithError() {
   const empty = name.trim() === '';
   return (
     <div className="w-72">
-      <Field label="Project name" hint={empty ? <span className="text-red">Give the project a name.</span> : 'Shown in the sidebar.'}>
+      <Field label="Project name" hint={empty ? <span className="text-red">Give the project a name</span> : 'Shown in the sidebar.'}>
         <Input
           aria-invalid={empty}
           className={empty ? 'border-red focus-visible:border-red focus-visible:ring-red/25' : undefined}
@@ -61,7 +61,7 @@ export function OtherControls() {
           <option value="ivo">Ivo Brandt</option>
         </Select>
       </Field>
-      <Field label="Description" hint="Optional.">
+      <Field label="Description" hint="Optional">
         <Textarea rows={3} placeholder="What is this project for" />
       </Field>
     </div>
@@ -111,7 +111,7 @@ export function InForm() {
         save();
       }}
     >
-      <Field label="Name" hint="Try Roadmap to see an error.">
+      <Field label="Name" hint="Try Roadmap to see an error">
         <Input required value={name} onChange={(e) => setName(e.target.value)} />
       </Field>
       <Field label="Visibility">

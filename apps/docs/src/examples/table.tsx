@@ -75,7 +75,7 @@ export function EmptyRows() {
     return (
       <div className="max-w-xl rounded-lg border border-border">
         <Empty icon={Table2} title="No invoices yet">
-          <p className="mb-3">Invoices show here after your first payment.</p>
+          <p className="mb-3">Invoices show here after your first payment</p>
           <Button size="sm" onClick={() => setRows([['INV-0001', '14 Mar 2031', '€60.00']])}>
             <Plus /> Add a test invoice
           </Button>
@@ -111,7 +111,7 @@ export function Markdown() {
   return (
     <div className="grid max-w-xl gap-3">
       <EditableTable value={parseMarkdownTable(text)} onChange={(g) => setText(writeMarkdownTable(g))} />
-      <pre className="mr-7 overflow-x-auto rounded-md bg-muted p-3 font-mono text-[11.5px] leading-relaxed text-muted-foreground">{text}</pre>
+      <pre className="mr-7 overflow-x-auto rounded-md bg-muted p-3 font-mono text-[12px] leading-relaxed text-muted-foreground">{text}</pre>
     </div>
   );
 }

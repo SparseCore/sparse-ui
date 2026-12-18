@@ -17,7 +17,7 @@ export function InSettings() {
       <div className="flex items-center gap-4 px-3 py-2.5">
         <div className="min-w-0 flex-1">
           <div className="text-[13px] font-medium">Appearance</div>
-          <div className="text-[12px] text-muted-foreground">How the app looks on this device.</div>
+          <div className="text-[12px] text-muted-foreground">How the app looks on this device</div>
         </div>
         <ThemeSwitch />
       </div>

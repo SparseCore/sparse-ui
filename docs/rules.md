@@ -65,19 +65,18 @@ what happens, the red button repeats the verb ("Delete row"). Never `window.conf
 ## Type
 
 Root 14px. Inter for UI (`font-sans`, `cv11` + `ss01` on globally). Space Mono (`font-heading`, `font-mono`)
-for titles, IDs, numbers in tiles and code. Fixed steps only:
+for titles, IDs, numbers in tiles and code. Titles use Space Mono at its regular weight (400): hierarchy comes
+from size and colour, not weight. Never `font-bold`; `font-medium` (500) for emphasis, `font-semibold` (600) at most.
+Six sizes only, no half pixels: 11, 12, 13, 14, 16, 20.
 
 | Role | Class |
 | --- | --- |
-| Hero title | `font-heading text-[22px] font-bold` |
-| Stat value | `font-heading text-[20px] font-bold tabular-nums leading-none` |
-| Panel / detail title | `font-heading text-[16px] font-bold` |
-| Page / dialog title | `font-heading text-[14px] font-bold` |
-| Body, rows, buttons, inputs | `text-[13px]` |
-| Cards, descriptions | `text-[12.5px]` |
-| Table headers, pills, tooltips, field labels | `text-[12px]` |
-| Section labels, counts, hints | `text-[11.5px] text-faint` |
-| IDs, codes | `font-mono text-[11.5px]` |
+| Hero title, stat value | `font-heading text-[20px]` (+ `tabular-nums leading-none` for figures) |
+| Panel / detail title | `font-heading text-[16px]` |
+| Page / dialog title | `font-heading text-[14px]` |
+| Body, rows, buttons, inputs, descriptions | `text-[13px]` |
+| Table headers, pills, tooltips, field labels, section labels, counts, hints | `text-[12px]` (`text-faint` for meta) |
+| IDs, codes, tiny badges | `font-mono text-[12px]` / `text-[11px]` |
 
 ## Size and shape
 
@@ -85,8 +84,12 @@ for titles, IDs, numbers in tiles and code. Fixed steps only:
   pills `h-5`; section labels `h-6`; page and panel headers `h-12`; panel toolbars `h-9`.
 - Gaps `gap-1`…`gap-3`. Icons: `size-4` in nav and buttons, `size-3.5` in headers, rows and dense controls,
   `size-3` in pills, `size-8 strokeWidth={1.5}` for empty states. **Lucide only.**
-- Radius: `rounded` 4px, `rounded-md` 6px controls, `rounded-lg` 8px row lists and menus, `rounded-xl` 12px cards
-  (`<Card>`, `<Stat>`) and dialogs.
+- Radius by size, and nested radius adds up (inner = outer − padding, never under 4px): `rounded` 4px keycaps and
+  tags; `rounded-md` 6px for `h-7` and smaller controls and for segments inside a `p-0.5` switch; `rounded-lg` 8px
+  for `h-8` controls (inputs, selects, `size="md"` buttons), segmented switches, row lists, and rows inside a `p-1`
+  menu; `rounded-xl` 12px for cards (`<Card>`, `<Stat>`), menus, popovers, toasts and dialogs.
+- Spacing on the 4px grid (2px nudges inside small controls). An odd value stays only when it exactly fits, such as
+  a 31px bar inside a 32px header with a 1px border.
 - `border-border` hairlines everywhere. Shadows: `shadow-xs` on controls and cards, `shadow-md` only as the hover
   lift of a card with actions (`<Card lift>`), `shadow-lg`/`shadow-xl` on floating layers.
 - An empty list that would be a card uses `<Empty framed>`: a dashed card over a faint dot grid.
@@ -124,7 +127,8 @@ that loops.
 
 ## Words
 
-Plain, short, sentence case. No exclamation marks, no "Oops". Buttons name the action ("Add files", "Lock now").
+Plain, short, sentence case. No exclamation marks, no "Oops". Labels, titles, hints, captions, toasts and
+one-sentence empty states end without a period; only text of several sentences keeps its periods. Buttons name the action ("Add files", "Lock now").
 No `…` in labels, menu items or placeholders ("Rename", "Filter", not "Rename…"). Dates "14 Mar 2031" (`day()`), relative "3 min ago" (`relative()`).
 
 ## States

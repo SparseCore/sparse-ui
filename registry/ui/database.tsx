@@ -88,8 +88,8 @@ export function Database(props: DatabaseProps) {
     <div className={cn('min-w-0', className)}>
       {title && (
         <div className="mb-1 flex h-8 items-center gap-2">
-          <div className="min-w-0 truncate font-heading text-[15px] font-bold">{title}</div>
-          <span className="text-[11.5px] tabular-nums text-faint">{shown.length === rows.length ? rows.length : `${shown.length} of ${rows.length}`}</span>
+          <div className="min-w-0 truncate font-heading text-[16px]">{title}</div>
+          <span className="text-[12px] tabular-nums text-faint">{shown.length === rows.length ? rows.length : `${shown.length} of ${rows.length}`}</span>
         </div>
       )}
       <div className="mb-2 flex h-8 items-center gap-1">
@@ -137,7 +137,7 @@ export function Database(props: DatabaseProps) {
                     .filter((c) => c.kind !== 'text')
                     .slice(0, 3)
                     .map((c) => (
-                      <span key={c.id} className="flex max-w-40 shrink-0 justify-end overflow-hidden text-[12.5px] text-muted-foreground">
+                      <span key={c.id} className="flex max-w-40 shrink-0 justify-end overflow-hidden text-[13px] text-muted-foreground">
                         <PropValueView def={c} value={r.props[c.id]} />
                       </span>
                     ))}
@@ -578,7 +578,7 @@ function BoardLayout({ schema, view, onViewChange: setView, onRowsChange, onOpen
   if (!group)
     return (
       <Empty icon={Kanban} title="Nothing to group by">
-        Add a Status or Select column in the table to see a board.
+        Add a Status or Select column in the table to see a board
       </Empty>
     );
   const lanes = [{ key: '', option: null as SelectOption | null }, ...group.options.map((o) => ({ key: o.name, option: o as SelectOption | null }))];
@@ -615,7 +615,7 @@ function BoardLayout({ schema, view, onViewChange: setView, onRowsChange, onOpen
             >
               <div className="flex h-7 items-center gap-2 px-1">
                 {option ? <Pill tone={option.color}>{option.name}</Pill> : <span className="text-[12px] text-muted-foreground">No {group.name.toLowerCase()}</span>}
-                <span className="text-[11.5px] tabular-nums text-faint">{items.length}</span>
+                <span className="text-[12px] tabular-nums text-faint">{items.length}</span>
               </div>
               {items.map((r) => (
                 <ActionContextMenu key={r.id} actions={menu(r)}>
@@ -648,7 +648,7 @@ function BoardLayout({ schema, view, onViewChange: setView, onRowsChange, onOpen
                   </button>
                 </ActionContextMenu>
               ))}
-              <button type="button" onClick={() => void add(key ? { [group.id]: key } : {})} className="flex h-7 items-center gap-1.5 rounded-md px-1.5 text-[12.5px] text-faint hover:bg-hover hover:text-muted-foreground">
+              <button type="button" onClick={() => void add(key ? { [group.id]: key } : {})} className="flex h-7 items-center gap-1.5 rounded-md px-1.5 text-[13px] text-faint hover:bg-hover hover:text-muted-foreground">
                 <Plus className="size-3.5" /> New
               </button>
             </div>
@@ -667,7 +667,7 @@ function CalendarLayout({ schema, view, onViewChange: setView, onRowsChange, onO
   if (!col)
     return (
       <Empty icon={Calendar} title="No date column">
-        Add a Date column in the table to place rows on a calendar.
+        Add a Date column in the table to place rows on a calendar
       </Empty>
     );
   const status = schema.find((c) => c.kind === 'status' || c.kind === 'select');

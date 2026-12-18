@@ -43,7 +43,7 @@ export function Fallback() {
   return (
     <div className="flex items-center gap-2">
       <Avatar name="Tomás Vidal" src="data:image/png;base64,broken" size="md" />
-      <span className="text-[12px] text-muted-foreground">This photo cannot be read, so the initials stay.</span>
+      <span className="text-[12px] text-muted-foreground">This photo cannot be read, so the initials stay</span>
     </div>
   );
 }

@@ -14,7 +14,7 @@ export function Labels() {
     <Table
       className="max-w-md"
       header={['Info string', 'Label']}
-      rows={infos.map((info) => [<code className="font-mono text-[11.5px]">{info || '(empty)'}</code>, languageLabel(info)])}
+      rows={infos.map((info) => [<code className="font-mono text-[12px]">{info || '(empty)'}</code>, languageLabel(info)])}
     />
   );
 }
@@ -76,12 +76,12 @@ export function LoadParser() {
           Load parser
         </Button>
       </div>
-      <div className="flex h-7 items-center gap-2 text-[12.5px]">
+      <div className="flex h-7 items-center gap-2 text-[13px]">
         <FileCode className="size-3.5 text-faint" />
         {lang ? (
           <>
             <span className="font-medium">{lang.name}</span>
-            <span className="truncate font-mono text-[11.5px] text-faint">{lang.extensions.map((e) => `.${e}`).join(' ')}</span>
+            <span className="truncate font-mono text-[12px] text-faint">{lang.extensions.map((e) => `.${e}`).join(' ')}</span>
             {status === 'ready' && (
               <Pill tone="green" icon={Check}>
                 Loaded

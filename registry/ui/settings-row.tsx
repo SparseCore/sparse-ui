@@ -4,15 +4,15 @@ import { cn } from '@/lib/utils';
 
 /* PATTERN. A settings page: sections of rows, each with a label and hint on the left and its control on the
    right (stacked on narrow screens). One setting per row; the control saves on change, no Save button.
-   <SettingsSection title="Appearance"><SettingsRow label="Theme" hint="Follows the system by default."><ThemeSwitch /></SettingsRow></SettingsSection> */
+   <SettingsSection title="Appearance"><SettingsRow label="Theme" hint="Follows the system by default"><ThemeSwitch /></SettingsRow></SettingsSection> */
 
 export function SettingsSection({ title, description, children, className }: { title?: ReactNode; description?: ReactNode; children: ReactNode; className?: string }) {
   return (
     <section className={cn('space-y-2', className)}>
       {(title || description) && (
         <header>
-          {title && <h2 className="text-[13.5px] font-semibold">{title}</h2>}
-          {description && <p className="mt-0.5 text-[12.5px] text-muted-foreground">{description}</p>}
+          {title && <h2 className="text-[14px] font-semibold">{title}</h2>}
+          {description && <p className="mt-0.5 text-[13px] text-muted-foreground">{description}</p>}
         </header>
       )}
       <div className="rounded-xl border border-border bg-card px-4 shadow-xs">{children}</div>

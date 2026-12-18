@@ -9,7 +9,7 @@ export function Basic() {
   return (
     <Card as="article" className="max-w-md">
       <header className="flex items-center gap-2 border-b border-border px-4 py-3">
-        <span className="flex-1 font-heading text-[14px] font-bold">Lead feed, Starter</span>
+        <span className="flex-1 font-heading text-[14px]">Lead feed, Starter</span>
         <span className="font-mono text-muted-foreground tabular-nums">$79.00/mo</span>
         <Pill tone="green">Active</Pill>
       </header>
@@ -36,15 +36,15 @@ export function Lift() {
         <Card as="li" lift key={plan.name} className="flex list-none flex-col gap-2 p-4">
           <span className="flex items-center gap-2">
             <Package className="size-4 text-signal" />
-            <span className="font-heading text-[14px] font-bold">{plan.name}</span>
+            <span className="font-heading text-[14px]">{plan.name}</span>
           </span>
-          <span className="font-heading text-[20px] leading-none font-bold tabular-nums">
+          <span className="font-heading text-[20px] leading-none tabular-nums">
             {plan.price}
             <span className="font-sans text-[12px] font-normal text-muted-foreground"> / month</span>
           </span>
           <ul className="flex flex-col gap-1">
             {plan.features.map((f) => (
-              <li key={f} className="flex items-center gap-2 text-[12.5px]">
+              <li key={f} className="flex items-center gap-2 text-[13px]">
                 <Check className="size-3.5 text-green" /> {f}
               </li>
             ))}
@@ -64,7 +64,7 @@ export function Sections() {
   return (
     <Card as="article" className="max-w-md">
       <header className="flex items-center gap-2 border-b border-border px-4 py-3">
-        <span className="flex-1 font-heading text-[14px] font-bold">Weekly report</span>
+        <span className="flex-1 font-heading text-[14px]">Weekly report</span>
         <Pill tone="blue">Setting up</Pill>
       </header>
       <ul className="divide-y divide-border">

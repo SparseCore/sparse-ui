@@ -12,8 +12,8 @@ import { cn } from '@/lib/utils';
    A type change converts every row's value. */
 
 const KINDS: PropKind[] = ['text', 'number', 'select', 'multi_select', 'status', 'date', 'checkbox', 'person', 'url'];
-const item = 'flex h-8 cursor-default select-none items-center gap-2 rounded-md px-2 outline-none data-[highlighted]:bg-hover data-[disabled]:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground';
-const panel = 'z-50 rounded-lg border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100';
+const item = 'flex h-8 cursor-default select-none items-center gap-2 rounded-lg px-2 outline-none data-[highlighted]:bg-hover data-[disabled]:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground';
+const panel = 'z-50 rounded-xl border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100';
 
 export const newColumnId = () => `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
 
@@ -138,7 +138,7 @@ export function ColumnHeader({
                 e.stopPropagation();
                 if (e.key === 'Enter' && name.trim()) update({ name: name.trim() });
               }}
-              className="mb-1 h-8 w-full rounded-md border border-input bg-card px-2 outline-none focus:border-ring"
+              className="mb-1 h-8 w-full rounded-lg border border-input bg-card px-2 outline-none focus:border-ring"
             />
             <DropdownMenu.Sub>
               <DropdownMenu.SubTrigger className={cn(item, 'data-[state=open]:bg-hover')}>
@@ -289,7 +289,7 @@ function OptionsEditor({ col, onChange, onRename, onRemove }: { col: PropDef; on
             taken={(n) => col.options.some((x) => x.name === n && x.name !== o.name)}
           />
         ))}
-        {!col.options.length && <div className="px-2 py-1.5 text-faint">No options yet.</div>}
+        {!col.options.length && <div className="px-2 py-1.5 text-faint">No options yet</div>}
       </div>
       <div className="mt-1 flex items-center gap-1 border-t border-border pt-1">
         <input

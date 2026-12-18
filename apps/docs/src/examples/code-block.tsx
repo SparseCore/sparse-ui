@@ -48,7 +48,7 @@ export function MarkedLines() {
     image: postgres:17`;
   return (
     <div className="flex max-w-xl flex-col gap-2">
-      <p className="text-[12.5px] text-muted-foreground">
+      <p className="text-[13px] text-muted-foreground">
         <span className="font-medium text-foreground">Step 2.</span> Point the API at the database and lower the log level.
       </p>
       <CodeBlock language="yaml" title="compose.yaml" lineNumbers highlightLines={[7, 8]} code={code} />

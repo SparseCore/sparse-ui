@@ -68,12 +68,12 @@ export function CodeBlock({ code, language, title, compact, lineNumbers, highlig
   return (
     <div className={cn('sparse-code group/code relative min-w-0 overflow-hidden rounded-lg border border-border bg-code', className)}>
       {!compact && (
-        <div className="flex h-8 items-center gap-2 border-b border-border/70 pl-3 pr-1.5 text-[11.5px] text-muted-foreground">
+        <div className="flex h-8 items-center gap-2 border-b border-border/70 pl-3 pr-1.5 text-[12px] text-muted-foreground">
           <span className={cn('min-w-0 flex-1 truncate', title && 'font-mono')}>{title ?? languageLabel(language ?? '')}</span>
           <CopyButton text={text} label={copyLabel} withText />
         </div>
       )}
-      <pre className={cn('overflow-x-auto py-2.5 font-mono text-[12.5px] leading-[1.6] text-foreground', !rows && 'px-3', compact && 'pr-10', wrap && 'whitespace-pre-wrap break-words')}>
+      <pre className={cn('overflow-x-auto py-2.5 font-mono text-[13px] leading-[1.6] text-foreground', !rows && 'px-3', compact && 'pr-10', wrap && 'whitespace-pre-wrap break-words')}>
         <code className={cn(rows && 'table w-full')}>
           {rows
             ? lines.map((l, i) => (
@@ -115,7 +115,7 @@ export function CopyButton({ text, label = 'Copy', withText, className }: { text
         timer.current = window.setTimeout(() => setState('idle'), 1400);
       }}
       className={cn(
-        'inline-flex h-6 shrink-0 items-center gap-1 rounded px-1.5 text-[11.5px] text-muted-foreground outline-none hover:bg-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/25 [&_svg]:size-3.5',
+        'inline-flex h-6 shrink-0 items-center gap-1 rounded px-1.5 text-[12px] text-muted-foreground outline-none hover:bg-hover hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/25 [&_svg]:size-3.5',
         !withText && 'w-6 justify-center bg-card px-0 shadow-xs',
         className,
       )}

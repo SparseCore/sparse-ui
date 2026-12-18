@@ -24,7 +24,7 @@ export function Basic() {
     <div ref={scroll} className="h-64 w-[28rem] overflow-auto rounded-md border border-border">
       {renderRows(v, (i) => (
         <div key={ROWS[i]!.id} ref={v.measure} data-index={i} className="flex h-8 items-center gap-3 border-b border-border px-2 text-[13px]">
-          <span className="font-mono text-[11.5px] text-faint">{ROWS[i]!.id}</span>
+          <span className="font-mono text-[12px] text-faint">{ROWS[i]!.id}</span>
           <span className="min-w-0 flex-1 truncate">{ROWS[i]!.title}</span>
         </div>
       ))}
@@ -46,7 +46,7 @@ export function StickyHeader() {
       </div>
       {renderRows(v, (i) => (
         <div key={ROWS[i]!.id} ref={v.measure} data-index={i} className="flex h-8 items-center gap-3 border-b border-border px-2 text-[13px] hover:bg-hover">
-          <span className="w-20 font-mono text-[11.5px] text-faint">{ROWS[i]!.id}</span>
+          <span className="w-20 font-mono text-[12px] text-faint">{ROWS[i]!.id}</span>
           <span className="min-w-0 flex-1 truncate">{ROWS[i]!.title}</span>
           <span className="tabular-nums">€{ROWS[i]!.amount.toFixed(2)}</span>
         </div>
@@ -97,13 +97,13 @@ export function Filter() {
         {shown.length ? (
           renderRows(v, (i) => (
             <div key={shown[i]!.id} ref={v.measure} data-index={i} className="flex h-8 items-center gap-3 border-b border-border px-2 text-[13px]">
-              <span className="font-mono text-[11.5px] text-faint">{shown[i]!.id}</span>
+              <span className="font-mono text-[12px] text-faint">{shown[i]!.id}</span>
               <span className="min-w-0 flex-1 truncate">{shown[i]!.title}</span>
             </div>
           ))
         ) : (
           <Empty icon={SearchX} title="No documents match">
-            Try a client name, like Contoso.
+            Try a client name, like Contoso
           </Empty>
         )}
       </div>

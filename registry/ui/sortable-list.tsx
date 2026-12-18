@@ -66,7 +66,7 @@ export function SortableList<T>({ items, getId, onReorder, renderItem, handleLab
               if (dragging !== null && gap !== null) commit(dragging, gap);
               end();
             }}
-            className={cn('group relative flex min-h-8 items-center gap-1.5 rounded-md text-[13px]', dragging === i && 'opacity-40', itemClassName)}
+            className={cn('group relative flex min-h-8 items-center gap-1.5 rounded-lg text-[13px]', dragging === i && 'opacity-40', itemClassName)}
           >
             {gap === i && dragging !== null && gap !== dragging && gap !== dragging + 1 && <span className="pointer-events-none absolute inset-x-0 -top-px h-0.5 rounded bg-signal" />}
             {gap === i + 1 && i === items.length - 1 && dragging !== null && dragging !== i && <span className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 rounded bg-signal" />}

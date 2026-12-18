@@ -149,7 +149,7 @@ export function FilterButton({ schema, view, setView }: { schema: PropDef[]; vie
         </Button>
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align="end" sideOffset={4} collisionPadding={8} className="z-50 w-[460px] max-w-[calc(100vw-16px)] rounded-lg border border-border bg-popover p-2 text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
+        <Popover.Content align="end" sideOffset={4} collisionPadding={8} className="z-50 w-[460px] max-w-[calc(100vw-16px)] rounded-xl border border-border bg-popover p-2 text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
           {filters.length === 0 && <div className="px-1 py-2 text-muted-foreground">No filters. Rows that match every filter are shown.</div>}
           <div className="space-y-1.5">
             {filters.map((f, i) => {
@@ -243,19 +243,19 @@ export function PropertiesButton({ schema, view, setView }: { schema: PropDef[];
         </Button>
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align="end" sideOffset={4} collisionPadding={8} className="z-50 w-60 rounded-lg border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
+        <Popover.Content align="end" sideOffset={4} collisionPadding={8} className="z-50 w-60 rounded-xl border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
           {schema.map((c) => {
             const Icon = KIND_ICON[c.kind];
             const off = hidden.has(c.id);
             return (
-              <button type="button" key={c.id} onClick={() => toggle(c.id)} className="flex h-8 w-full items-center gap-2 rounded-md px-2 hover:bg-hover" aria-pressed={!off}>
+              <button type="button" key={c.id} onClick={() => toggle(c.id)} className="flex h-8 w-full items-center gap-2 rounded-lg px-2 hover:bg-hover" aria-pressed={!off}>
                 <Icon className="size-3.5 text-muted-foreground" />
                 <span className={cn('min-w-0 flex-1 truncate text-left', off && 'text-faint')}>{c.name}</span>
                 {off ? <EyeOff className="size-3.5 text-faint" /> : <Eye className="size-3.5 text-muted-foreground" />}
               </button>
             );
           })}
-          {!schema.length && <div className="px-2 py-2 text-faint">No columns yet.</div>}
+          {!schema.length && <div className="px-2 py-2 text-faint">No columns yet</div>}
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>

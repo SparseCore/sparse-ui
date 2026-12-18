@@ -57,7 +57,7 @@ paths; keep them together in the ui folder. `editor.tsx` imports `editor.css` it
 
 - Token classes only (`bg-card`, `text-muted-foreground`, `text-faint`, `border-border`, `bg-signal`,
   `text-green` + `bg-green-soft` …). No raw hex, no zinc/slate greys, no gradients, glass or glow.
-- 13px body (`text-[13px]`), Space Mono titles (`font-heading text-[14px] font-bold`), `h-8` rows and inputs,
+- 13px body (`text-[13px]`), Space Mono titles at 400 (`font-heading text-[14px]`), `h-8` rows and inputs,
   `h-7` small buttons, `h-5` pills, `h-12` headers. Never bigger "for readability".
 - One `variant="primary"` button per view. Colour only for status, groups, AI (purple) or the primary action.
 - Lucide icons only, `size-4` / `size-3.5` / `size-3`.

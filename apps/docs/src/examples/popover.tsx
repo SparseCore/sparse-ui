@@ -20,7 +20,7 @@ export function Basic() {
         </Button>
       }
     >
-      <div className="mb-2 font-heading text-[14px] font-bold">Launch plan</div>
+      <div className="mb-2 font-heading text-[14px]">Launch plan</div>
       <div className="grid grid-cols-[80px_1fr] gap-y-1.5 text-[12px]">
         <span className="text-faint">Owner</span>
         <span>Mara Lind</span>
@@ -49,7 +49,7 @@ export function FilterOptions() {
       trigger={
         <Button>
           <Filter /> Status
-          <span className="text-[11.5px] tabular-nums text-faint">{on.length}</span>
+          <span className="text-[12px] tabular-nums text-faint">{on.length}</span>
         </Button>
       }
       className="w-56"
@@ -115,11 +115,11 @@ export function Placement() {
     <div className="flex flex-wrap items-center gap-2">
       {(['top', 'right', 'bottom', 'left'] as const).map((side) => (
         <Popover key={side} side={side} align="center" trigger={<Button className="capitalize">{side}</Button>} className="w-48">
-          <p className="text-[12.5px] text-muted-foreground">Opens on the {side} of its trigger.</p>
+          <p className="text-[13px] text-muted-foreground">Opens on the {side} of its trigger.</p>
         </Popover>
       ))}
       <Popover align="end" trigger={<Button>Aligned to end</Button>} className="w-48">
-        <p className="text-[12.5px] text-muted-foreground">Its right edge lines up with the trigger.</p>
+        <p className="text-[13px] text-muted-foreground">Its right edge lines up with the trigger</p>
       </Popover>
     </div>
   );

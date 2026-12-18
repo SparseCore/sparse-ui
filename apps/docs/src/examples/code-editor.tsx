@@ -14,7 +14,7 @@ function checkConfig(text: string): CodeIssue[] {
   const issues: CodeIssue[] = [];
   const lines = text.split('\n');
   lines.forEach((line, i) => {
-    if (line.includes('\t')) issues.push({ line: i + 1, message: 'YAML does not allow tabs for indentation: use two spaces.' });
+    if (line.includes('\t')) issues.push({ line: i + 1, message: 'YAML does not allow tabs for indentation: use two spaces' });
     const key = /^(\w+):/.exec(line)?.[1];
     if (key && !KNOWN_KEYS.includes(key)) issues.push({ line: i + 1, severity: 'warning', message: `Unknown key "${key}": it is ignored.` });
   });
@@ -101,7 +101,7 @@ export function QueryEditor() {
   return (
     <div className="flex max-w-xl flex-col gap-2">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[11.5px] text-faint">overdue.sql</span>
+        <span className="font-mono text-[12px] text-faint">overdue.sql</span>
         <Button variant="primary" onClick={run}>
           <Play /> Run
         </Button>
@@ -109,15 +109,15 @@ export function QueryEditor() {
       <CodeEditor aria-label="Query" className="h-32" language="sql" value={sql} onChange={setSql} onSave={run} />
       {result &&
         ('error' in result ? (
-          <p className="text-[12.5px] text-red">{result.error}</p>
+          <p className="text-[13px] text-red">{result.error}</p>
         ) : (
           <>
             <Table
               header={['ID', 'Customer', 'Total']}
               align={['start', 'start', 'end']}
-              rows={result.rows.map((r) => [<span className="font-mono text-[11.5px]">{r.id}</span>, r.customer, `€${r.total.toLocaleString('en')}`])}
+              rows={result.rows.map((r) => [<span className="font-mono text-[12px]">{r.id}</span>, r.customer, `€${r.total.toLocaleString('en')}`])}
             />
-            <span className="text-[11.5px] text-faint">{result.rows.length} rows</span>
+            <span className="text-[12px] text-faint">{result.rows.length} rows</span>
           </>
         ))}
     </div>
@@ -132,7 +132,7 @@ export function ReadOnly() {
   return (
     <div className="flex max-w-xl flex-col gap-2">
       <div className="flex items-center justify-between">
-        <span className="flex items-center gap-1.5 font-mono text-[11.5px] text-faint">
+        <span className="flex items-center gap-1.5 font-mono text-[12px] text-faint">
           {locked && <Lock className="size-3" />} deploy.sh
         </span>
         <span className="flex items-center gap-2 text-[12px] text-muted-foreground">
@@ -154,7 +154,7 @@ export function SaveShortcut() {
   return (
     <div className="flex max-w-xl flex-col gap-2">
       <div className="flex h-7 items-center justify-between">
-        <span className="font-mono text-[11.5px] text-faint">config.toml</span>
+        <span className="font-mono text-[12px] text-faint">config.toml</span>
         {dirty ? (
           <Button onClick={() => setSaved(text)}>Save</Button>
         ) : (

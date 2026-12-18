@@ -130,7 +130,7 @@
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
-      "description": "Form field wrapper: 12px label above, 11.5px faint hint below.",
+      "description": "Form field wrapper: 12px label above, 12px faint hint below.",
       "files": [
         {
           "path": "registry/ui/field.tsx",
@@ -212,7 +212,7 @@
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
-      "description": "10.5px key hint. One key per Kbd.",
+      "description": "11px key hint. One key per Kbd.",
       "registryDependencies": [
         "utils"
       ],
@@ -326,7 +326,7 @@
       "name": "section-label",
       "type": "registry:ui",
       "title": "SectionLabel",
-      "description": "h-6 11.5px faint group label with an optional right-side action.",
+      "description": "h-6 12px faint group label with an optional right-side action.",
       "files": [
         {
           "path": "registry/ui/section-label.tsx",
@@ -769,7 +769,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "import { HoverPreview } from '@/components/ui/hover-preview';\n\n<HoverPreview card={() => (\n  <>\n    <div className=\"h-36 bg-muted\" />\n    <div className=\"space-y-2 p-3\"><div className=\"font-heading text-[14px] font-bold\">{doc.title}</div><Pill tone=\"green\">Valid</Pill></div>\n  </>\n)}>\n  <button className=\"truncate hover:underline\">{doc.title}</button>\n</HoverPreview>",
+      "docs": "import { HoverPreview } from '@/components/ui/hover-preview';\n\n<HoverPreview card={() => (\n  <>\n    <div className=\"h-36 bg-muted\" />\n    <div className=\"space-y-2 p-3\"><div className=\"font-heading text-[14px]\">{doc.title}</div><Pill tone=\"green\">Valid</Pill></div>\n  </>\n)}>\n  <button className=\"truncate hover:underline\">{doc.title}</button>\n</HoverPreview>",
       "categories": [
         "pattern"
       ]

@@ -31,7 +31,7 @@ export function Basic() {
         }
       >
         <Empty icon={FileText} title="No documents yet">
-          Drop files here or press Add files.
+          Drop files here or press Add files
         </Empty>
       </PageFrame>
     </div>
@@ -67,7 +67,7 @@ export function ScrollingBody() {
             <button key={n.id} type="button" className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-left text-[13px] hover:bg-hover">
               <FileText className="size-4 shrink-0 text-muted-foreground" />
               <span className="min-w-0 flex-1 truncate">{n.title}</span>
-              <span className="text-[11.5px] tabular-nums text-faint">{relative(new Date(n.edited).toISOString())}</span>
+              <span className="text-[12px] tabular-nums text-faint">{relative(new Date(n.edited).toISOString())}</span>
             </button>
           ))}
         </div>
@@ -153,10 +153,10 @@ export function PageActions() {
       >
         {deleted ? (
           <Empty icon={Trash2} title="Page moved to the trash">
-            Restore it from Trash within 30 days.
+            Restore it from Trash within 30 days
           </Empty>
         ) : (
-          <div className="px-6 py-4 text-[13px] text-muted-foreground">Freeze the branch, run the smoke tests, then write the release notes.</div>
+          <div className="px-6 py-4 text-[13px] text-muted-foreground">Freeze the branch, run the smoke tests, then write the release notes</div>
         )}
       </PageFrame>
     </div>
@@ -214,7 +214,7 @@ export function HeaderWithTabs() {
       />
       {tab === 'open' ? (
         <Empty icon={FileText} title="No open issues">
-          New issues from the team land here.
+          New issues from the team land here
         </Empty>
       ) : (
         <div className="px-6 py-4 text-[13px] text-muted-foreground">42 closed issues.</div>

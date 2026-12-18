@@ -51,7 +51,7 @@ export function IconPicker({ value, onChange, children }: { value: string | null
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger asChild>{children}</Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align="start" sideOffset={6} collisionPadding={8} className="z-50 w-[304px] rounded-lg border border-border bg-popover p-2 shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
+        <Popover.Content align="start" sideOffset={6} collisionPadding={8} className="z-50 w-[304px] rounded-xl border border-border bg-popover p-2 shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
           <div className="mb-2 flex items-center gap-1">
             {ICON_TONES.map((t) => (
               <button

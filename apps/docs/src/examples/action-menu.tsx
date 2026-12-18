@@ -65,7 +65,7 @@ export function List() {
       },
     },
   ];
-  if (docs.length === 0) return <Empty icon={FileText} title="No documents">Add a document to see its actions here.</Empty>;
+  if (docs.length === 0) return <Empty icon={FileText} title="No documents">Add a document to see its actions here</Empty>;
   return (
     <div className="w-full max-w-sm">
       {docs.map((d) => (
@@ -120,7 +120,7 @@ export function ContextOnly() {
   ];
   return (
     <ActionContextMenu actions={actions}>
-      <div className="flex h-32 w-full max-w-sm items-center justify-center rounded-lg border border-dashed border-border text-[12.5px] text-faint">Right-click here</div>
+      <div className="flex h-32 w-full max-w-sm items-center justify-center rounded-lg border border-dashed border-border text-[13px] text-faint">Right-click here</div>
     </ActionContextMenu>
   );
 }

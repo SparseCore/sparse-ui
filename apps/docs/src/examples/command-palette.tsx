@@ -25,7 +25,7 @@ export function Basic() {
       <Button onClick={() => setOpen(true)}>
         <Search /> Open palette
       </Button>
-      <span className="flex items-center gap-1 text-[11.5px] text-faint">
+      <span className="flex items-center gap-1 text-[12px] text-faint">
         or <Kbd>{modKey}</Kbd>
         <Kbd>K</Kbd> in your app
       </span>
@@ -148,7 +148,7 @@ export function SearchRecords() {
                   <Command.Item key={p.id} value={p.id} onSelect={() => openPage(p)} className={paletteItemClass}>
                     {query ? <FileText /> : <Clock />}
                     <span className="min-w-0 flex-1 truncate">{p.title}</span>
-                    <span className="text-[11.5px] text-faint">{p.space}</span>
+                    <span className="text-[12px] text-faint">{p.space}</span>
                   </Command.Item>
                 ))}
               </Command.Group>
@@ -193,7 +193,7 @@ export function ForSelection() {
       <div className="rounded-lg border border-border bg-background p-1">
         {pages.length === 0 ? (
           <Empty icon={FileText} title="No pages left">
-            Create a page from the sidebar.
+            Create a page from the sidebar
           </Empty>
         ) : (
           pages.map((p) => (
@@ -205,7 +205,7 @@ export function ForSelection() {
             >
               <FileText className="size-4 shrink-0 text-muted-foreground" />
               <span className="min-w-0 flex-1 truncate">{p.title}</span>
-              <span className="text-[11.5px] text-faint">{p.space}</span>
+              <span className="text-[12px] text-faint">{p.space}</span>
             </button>
           ))
         )}
@@ -231,7 +231,7 @@ export function SearchTrigger() {
   ];
   return (
     <div className="flex h-12 items-center gap-3 rounded-lg border border-border bg-background px-4">
-      <span className="font-heading text-[14px] font-bold">Pages</span>
+      <span className="font-heading text-[14px]">Pages</span>
       <button
         type="button"
         onClick={() => setOpen(true)}

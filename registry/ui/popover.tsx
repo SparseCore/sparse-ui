@@ -25,7 +25,7 @@ export function Popover({
     <P.Root open={open} onOpenChange={onOpenChange}>
       <P.Trigger asChild>{trigger}</P.Trigger>
       <P.Portal>
-        <P.Content align={align} side={side} sideOffset={4} collisionPadding={8} className={cn('z-50 w-72 rounded-lg border border-border bg-popover p-3 text-[13px] shadow-lg outline-none animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100', className)}>
+        <P.Content align={align} side={side} sideOffset={4} collisionPadding={8} className={cn('z-50 w-72 rounded-xl border border-border bg-popover p-3 text-[13px] shadow-lg outline-none animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100', className)}>
           {children}
         </P.Content>
       </P.Portal>

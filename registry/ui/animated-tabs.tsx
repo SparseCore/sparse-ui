@@ -18,7 +18,7 @@ export function AnimatedTabs({ value, onValueChange, items, variant = 'line', cl
   return (
     <T.Root value={value} onValueChange={onValueChange}>
       <LayoutGroup id={id}>
-        <T.List aria-label={ariaLabel} className={cn(seg ? 'inline-flex h-8 items-center gap-0.5 rounded-md bg-muted p-0.5' : 'flex h-9 items-stretch gap-3 border-b border-border', className)}>
+        <T.List aria-label={ariaLabel} className={cn(seg ? 'inline-flex h-8 items-center gap-0.5 rounded-lg bg-muted p-0.5' : 'flex h-9 items-stretch gap-3 border-b border-border', className)}>
           {items.map((t) => {
             const on = t.value === value;
             return (
@@ -27,8 +27,8 @@ export function AnimatedTabs({ value, onValueChange, items, variant = 'line', cl
                 value={t.value}
                 disabled={t.disabled}
                 className={cn(
-                  'relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-[5px] text-[13px] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-foreground [&_svg]:size-3.5 [&_svg]:shrink-0',
-                  seg ? 'h-7 rounded-[5px] px-2.5' : 'px-0.5 data-[state=active]:font-medium',
+                  'relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-md text-[13px] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:text-foreground [&_svg]:size-3.5 [&_svg]:shrink-0',
+                  seg ? 'h-7 rounded-md px-2.5' : 'px-0.5 data-[state=active]:font-medium',
                 )}
               >
                 {on && (
@@ -36,14 +36,14 @@ export function AnimatedTabs({ value, onValueChange, items, variant = 'line', cl
                     layoutId="indicator"
                     transition={transition}
                     aria-hidden
-                    className={seg ? 'absolute inset-0 rounded-[5px] bg-card shadow-xs' : 'absolute inset-x-0 -bottom-px h-0.5 bg-foreground'}
+                    className={seg ? 'absolute inset-0 rounded-md bg-card shadow-xs' : 'absolute inset-x-0 -bottom-px h-0.5 bg-foreground'}
                   />
                 )}
                 {/* Above the sliding segment. */}
                 <span className="relative inline-flex items-center gap-1.5">
                   {t.icon}
                   {t.label}
-                  {t.count !== undefined && <span className="text-[11.5px] font-normal tabular-nums text-faint">{t.count}</span>}
+                  {t.count !== undefined && <span className="text-[12px] font-normal tabular-nums text-faint">{t.count}</span>}
                 </span>
               </T.Trigger>
             );

@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 // Small avatars overlap less and get a thinner ring, so the next one's initials stay readable.
 const STACK = { xs: '-space-x-1 [&>*]:ring-[1.5px]', sm: '-space-x-1 [&>*]:ring-[1.5px]', md: '-space-x-1.5 [&>*]:ring-2', lg: '-space-x-2 [&>*]:ring-2' };
 
-const SIZE = { xs: 'size-5 text-[9.5px]', sm: 'size-6 text-[10.5px]', md: 'size-8 text-[12px]', lg: 'size-10 text-[14px]' };
+const SIZE = { xs: 'size-5 text-[11px]', sm: 'size-6 text-[11px]', md: 'size-8 text-[12px]', lg: 'size-10 text-[14px]' };
 
 export function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);

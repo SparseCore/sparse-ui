@@ -146,7 +146,7 @@ export function AsFilters() {
         <Stat icon={CalendarClock} label="Expiring" value={count('expiring')} tone="text-amber" active={filter === 'expiring'} onClick={() => setFilter(filter === 'expiring' ? null : 'expiring')} />
         <Stat icon={CalendarX2} label="Expired" value={count('expired')} tone="text-red" active={filter === 'expired'} onClick={() => setFilter(filter === 'expired' ? null : 'expired')} />
       </div>
-      <div className="flex h-7 items-center gap-2 text-[11.5px] text-faint">
+      <div className="flex h-7 items-center gap-2 text-[12px] text-faint">
         {filter ? `Showing ${filter} documents` : 'Showing all documents'}
         {filter && (
           <Button variant="ghost" size="sm" className="ml-auto" onClick={() => setFilter(null)}>

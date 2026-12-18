@@ -54,7 +54,7 @@ export function Basic() {
         {FACETS.map((f) => (
           <FacetedFilter key={f.param} facet={f} selection={sel[f.param]} counts={counts.get(f.param)} onChange={(s) => setSel({ ...sel, [f.param]: s })} />
         ))}
-        <span className="ml-auto text-[11.5px] tabular-nums text-faint">{plural(rows.length, 'document')}</span>
+        <span className="ml-auto text-[12px] tabular-nums text-faint">{plural(rows.length, 'document')}</span>
       </div>
       <div className="rounded-lg border border-border bg-card">
         {rows.length === 0 ? (
@@ -101,7 +101,7 @@ export function Counts() {
           </span>
         ))}
       </div>
-      <div className="text-[11.5px] text-faint">{plural(rows.length, 'document')} shown</div>
+      <div className="text-[12px] text-faint">{plural(rows.length, 'document')} shown</div>
     </div>
   );
 }
@@ -159,7 +159,7 @@ export function InTheUrl() {
       </div>
       <div className="flex h-8 items-center gap-2 rounded-md bg-muted px-2.5">
         <Link2 className="size-3.5 shrink-0 text-faint" />
-        <code className="min-w-0 flex-1 truncate font-mono text-[11.5px]" title={query}>
+        <code className="min-w-0 flex-1 truncate font-mono text-[12px]" title={query}>
           /docs{query ? `?${decodeURIComponent(query)}` : ''}
         </code>
         <Button size="sm" variant="ghost" onClick={() => setRestored(readSelection(FACETS, new URLSearchParams(query)))}>
@@ -167,7 +167,7 @@ export function InTheUrl() {
         </Button>
       </div>
       {restored && (
-        <div className="text-[11.5px] text-faint">
+        <div className="text-[12px] text-faint">
           Read back:{' '}
           {activeFacets(restored) === 0
             ? 'no filters'
@@ -210,7 +210,7 @@ export function ManyOptions() {
   return (
     <div className="flex items-center gap-3">
       <FacetedFilter facet={ownerFacet} selection={sel.owner} counts={counts.get('owner')} onChange={(s) => setSel({ owner: s })} />
-      <span className="text-[11.5px] tabular-nums text-faint">{plural(rows.length, 'task')}</span>
+      <span className="text-[12px] tabular-nums text-faint">{plural(rows.length, 'task')}</span>
     </div>
   );
 }
@@ -229,7 +229,7 @@ export function AboveTable() {
         {facets.map((f) => (
           <FacetedFilter key={f.param} facet={f} selection={sel[f.param]} counts={counts.get(f.param)} onChange={(s) => setSel({ ...sel, [f.param]: s })} />
         ))}
-        <span className="ml-auto text-[11.5px] tabular-nums text-faint">
+        <span className="ml-auto text-[12px] tabular-nums text-faint">
           {rows.length} of {DOCS.length}
         </span>
       </div>

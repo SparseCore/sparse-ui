@@ -21,7 +21,7 @@ export interface ToggleItem {
 type Props = { items: ToggleItem[]; className?: string; 'aria-label'?: string } & ({ multiple?: false; value: string; onValueChange(v: string): void } | { multiple: true; value: string[]; onValueChange(v: string[]): void });
 
 const item =
-  'inline-flex h-7 min-w-7 items-center justify-center gap-1.5 rounded-[5px] px-2 text-[12.5px] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50 data-[state=on]:bg-card data-[state=on]:text-foreground data-[state=on]:shadow-xs [&_svg]:size-4 [&_svg]:shrink-0';
+  'inline-flex h-7 min-w-7 items-center justify-center gap-1.5 rounded-md px-2 text-[13px] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-50 data-[state=on]:bg-card data-[state=on]:text-foreground data-[state=on]:shadow-xs [&_svg]:size-4 [&_svg]:shrink-0';
 
 export function ToggleGroup(props: Props) {
   const { items, className } = props;
@@ -31,7 +31,7 @@ export function ToggleGroup(props: Props) {
       {(!i.icon || i.showLabel) && i.label}
     </T.Item>
   ));
-  const root = cn('inline-flex items-center gap-0.5 rounded-md bg-muted p-0.5', className);
+  const root = cn('inline-flex items-center gap-0.5 rounded-lg bg-muted p-0.5', className);
   if (props.multiple)
     return (
       <T.Root type="multiple" value={props.value} onValueChange={props.onValueChange} aria-label={props['aria-label']} className={root}>

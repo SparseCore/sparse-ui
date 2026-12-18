@@ -23,7 +23,7 @@ export function WithDescription() {
       <Checkbox checked={share} onCheckedChange={setShare} className="mt-0.5" />
       <span>
         <span className="block text-[13px]">Share with my team</span>
-        <span className="block text-[12.5px] text-muted-foreground">Everyone in Acme can open and comment, not edit.</span>
+        <span className="block text-[13px] text-muted-foreground">Everyone in Acme can open and comment, not edit</span>
       </span>
     </label>
   );

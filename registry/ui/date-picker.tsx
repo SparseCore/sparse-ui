@@ -34,7 +34,7 @@ export function DatePicker({ value, onChange, children, align = 'start' }: { val
     >
       <Popover.Trigger asChild>{children}</Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align={align} sideOffset={4} collisionPadding={8} className="z-50 rounded-lg border border-border bg-popover shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100" aria-label="Choose a date">
+        <Popover.Content align={align} sideOffset={4} collisionPadding={8} className="z-50 rounded-xl border border-border bg-popover shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100" aria-label="Choose a date">
           <Calendar mode="single" selected={selected} month={month} onMonthChange={setMonth} onSelect={(d) => d && pick(toIso(d))} autoFocus />
           <div className="flex items-center gap-1 border-t border-border p-1.5">
             <Button variant="ghost" size="sm" onClick={() => pick(toIso(new Date()))}>
@@ -70,7 +70,7 @@ export function DateField({ value, onChange, className, placeholder = 'Pick a da
       <button
         type="button"
         aria-label={label ?? placeholder}
-        className={cn('flex h-8 items-center gap-1.5 rounded-md border border-input bg-card px-2 text-left text-[13px] shadow-xs outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25', className)}
+        className={cn('flex h-8 items-center gap-1.5 rounded-lg border border-input bg-card px-2 text-left text-[13px] shadow-xs outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25', className)}
       >
         <CalendarDays className="size-3.5 shrink-0 text-muted-foreground" />
         <span className={cn('truncate tabular-nums', !value && 'text-faint')}>{value ? day(value) : placeholder}</span>

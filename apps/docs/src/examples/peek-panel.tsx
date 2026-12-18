@@ -72,7 +72,7 @@ function DocDetails({ doc }: { doc: Doc }) {
   const s = STATUS[doc.status];
   return (
     <div className="space-y-3 p-4">
-      <div className="font-heading text-[16px] font-bold">{doc.title}</div>
+      <div className="font-heading text-[16px]">{doc.title}</div>
       <div>
         <SectionLabel>Properties</SectionLabel>
         <Prop icon={User} label="Owner">
@@ -201,18 +201,18 @@ export function PlainList() {
           >
             <span className="flex w-full items-center gap-2 text-[13px]">
               <span className="min-w-0 flex-1 truncate font-medium">{n.title}</span>
-              <span className="text-[11.5px] tabular-nums text-faint">{relative(new Date(n.edited).toISOString())}</span>
+              <span className="text-[12px] tabular-nums text-faint">{relative(new Date(n.edited).toISOString())}</span>
             </span>
-            <span className="truncate text-[12.5px] text-muted-foreground">{n.body}</span>
+            <span className="truncate text-[13px] text-muted-foreground">{n.body}</span>
           </button>
         ))}
       </div>
       {note && (
         <PeekPanel label={note.title} onClose={() => setPeek(undefined)}>
           <div className="space-y-2 p-4">
-            <div className="font-heading text-[16px] font-bold">{note.title}</div>
+            <div className="font-heading text-[16px]">{note.title}</div>
             <Textarea value={note.body} onChange={(e) => edit(e.target.value)} aria-label="Note" rows={6} />
-            <div className="text-[11.5px] text-faint">Saved {relative(new Date(note.edited).toISOString())}</div>
+            <div className="text-[12px] text-faint">Saved {relative(new Date(note.edited).toISOString())}</div>
           </div>
         </PeekPanel>
       )}
@@ -247,7 +247,7 @@ export function WithTabs() {
                 <DocDetails doc={doc} />
               ) : (
                 <Empty icon={History} title="No activity yet">
-                  Edits and comments on this document show up here.
+                  Edits and comments on this document show up here
                 </Empty>
               )}
             </PeekPanel>

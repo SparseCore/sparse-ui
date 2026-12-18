@@ -41,14 +41,14 @@ export function Select({ value, onChange, children, className, disabled, id, 'ar
         </S.Icon>
       </S.Trigger>
       <S.Portal>
-        <S.Content position="popper" sideOffset={4} className="z-[60] max-h-[min(var(--radix-select-content-available-height),320px)] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-lg border border-border bg-popover text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
+        <S.Content position="popper" sideOffset={4} className="z-[60] max-h-[min(var(--radix-select-content-available-height),320px)] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-xl border border-border bg-popover text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
           <S.Viewport className="p-1">
             {opts.map((o) => (
               <S.Item
                 key={o.value || EMPTY}
                 value={o.value === '' ? EMPTY : o.value}
                 disabled={o.disabled}
-                className="relative flex h-8 cursor-default select-none items-center rounded-md pl-2 pr-7 outline-none data-[disabled]:opacity-50 data-[highlighted]:bg-hover"
+                className="relative flex h-8 cursor-default select-none items-center rounded-lg pl-2 pr-7 outline-none data-[disabled]:opacity-50 data-[highlighted]:bg-hover"
               >
                 <S.ItemText>{o.label}</S.ItemText>
                 <S.ItemIndicator className="absolute right-2 flex items-center">

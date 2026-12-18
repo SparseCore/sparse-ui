@@ -57,7 +57,7 @@ export function PerPanel() {
     <div className="grid w-full grid-cols-2 gap-3">
       <div className="h-64 rounded-md border border-border p-3">
         <div className="mb-2 text-[12px] font-medium text-muted-foreground">Notes</div>
-        <p className="text-[13px]">This panel keeps working.</p>
+        <p className="text-[13px]">This panel keeps working</p>
         <Button className="mt-3" onClick={() => setBroken(true)} disabled={broken}>
           Break the other panel
         </Button>

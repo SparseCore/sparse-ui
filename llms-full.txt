@@ -15,17 +15,17 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog �
 
 - button: Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px. `loading` keeps the label, shows a spinner and disables it.
 - input: h-8 13px field on card background with a ring focus. Exports fieldClass for custom triggers.
-- field: Form field wrapper: 12px label above, 11.5px faint hint below.
+- field: Form field wrapper: 12px label above, 12px faint hint below.
 - select: Themed popover select with the API of a native <select> (value, onChange(e), <option> children). Never the OS list.
 - checkbox: 16px Radix checkbox, signal fill when checked, minus for indeterminate.
 - switch: 32×18 toggle, signal when on. label is the accessible name.
-- kbd: 10.5px key hint. One key per Kbd.
+- kbd: 11px key hint. One key per Kbd.
 - tooltip: Inverted 12px tooltip after 350ms. Wrap the app once in TooltipProvider.
 - pill: h-5 soft status pill in a meaningful tone, plus #tag pills with a stable hashed colour.
 - highlight: Marks search terms in text with an amber tint.
 - prop: Notion-style property row: icon + 128px label, then value chips or an inline editor.
 - empty: Empty state: 32px faint icon, title, one sentence saying what to do next. `framed`: a dashed card over a faint dot grid, where the list would be a card.
-- section-label: h-6 11.5px faint group label with an optional right-side action.
+- section-label: h-6 12px faint group label with an optional right-side action.
 - card: The surface for one thing: rounded-xl, hairline border, shadow-xs. `lift` raises it 1px with a soft shadow on hover, for cards with actions. `as` sets the tag (div, article, section, li).
 - dialog: Modal at top 12%, rounded-xl, 14px Space Mono title, ghost close button. DialogActions for the button row.
 - menu: Dropdown menu: h-8 items with muted icons, shortcuts, check items, labels, separators, submenus, danger items.
@@ -155,19 +155,18 @@ what happens, the red button repeats the verb ("Delete row"). Never `window.conf
 ## Type
 
 Root 14px. Inter for UI (`font-sans`, `cv11` + `ss01` on globally). Space Mono (`font-heading`, `font-mono`)
-for titles, IDs, numbers in tiles and code. Fixed steps only:
+for titles, IDs, numbers in tiles and code. Titles use Space Mono at its regular weight (400): hierarchy comes
+from size and colour, not weight. Never `font-bold`; `font-medium` (500) for emphasis, `font-semibold` (600) at most.
+Six sizes only, no half pixels: 11, 12, 13, 14, 16, 20.
 
 | Role | Class |
 | --- | --- |
-| Hero title | `font-heading text-[22px] font-bold` |
-| Stat value | `font-heading text-[20px] font-bold tabular-nums leading-none` |
-| Panel / detail title | `font-heading text-[16px] font-bold` |
-| Page / dialog title | `font-heading text-[14px] font-bold` |
-| Body, rows, buttons, inputs | `text-[13px]` |
-| Cards, descriptions | `text-[12.5px]` |
-| Table headers, pills, tooltips, field labels | `text-[12px]` |
-| Section labels, counts, hints | `text-[11.5px] text-faint` |
-| IDs, codes | `font-mono text-[11.5px]` |
+| Hero title, stat value | `font-heading text-[20px]` (+ `tabular-nums leading-none` for figures) |
+| Panel / detail title | `font-heading text-[16px]` |
+| Page / dialog title | `font-heading text-[14px]` |
+| Body, rows, buttons, inputs, descriptions | `text-[13px]` |
+| Table headers, pills, tooltips, field labels, section labels, counts, hints | `text-[12px]` (`text-faint` for meta) |
+| IDs, codes, tiny badges | `font-mono text-[12px]` / `text-[11px]` |
 
 ## Size and shape
 
@@ -175,8 +174,12 @@ for titles, IDs, numbers in tiles and code. Fixed steps only:
   pills `h-5`; section labels `h-6`; page and panel headers `h-12`; panel toolbars `h-9`.
 - Gaps `gap-1`…`gap-3`. Icons: `size-4` in nav and buttons, `size-3.5` in headers, rows and dense controls,
   `size-3` in pills, `size-8 strokeWidth={1.5}` for empty states. **Lucide only.**
-- Radius: `rounded` 4px, `rounded-md` 6px controls, `rounded-lg` 8px row lists and menus, `rounded-xl` 12px cards
-  (`<Card>`, `<Stat>`) and dialogs.
+- Radius by size, and nested radius adds up (inner = outer − padding, never under 4px): `rounded` 4px keycaps and
+  tags; `rounded-md` 6px for `h-7` and smaller controls and for segments inside a `p-0.5` switch; `rounded-lg` 8px
+  for `h-8` controls (inputs, selects, `size="md"` buttons), segmented switches, row lists, and rows inside a `p-1`
+  menu; `rounded-xl` 12px for cards (`<Card>`, `<Stat>`), menus, popovers, toasts and dialogs.
+- Spacing on the 4px grid (2px nudges inside small controls). An odd value stays only when it exactly fits, such as
+  a 31px bar inside a 32px header with a 1px border.
 - `border-border` hairlines everywhere. Shadows: `shadow-xs` on controls and cards, `shadow-md` only as the hover
   lift of a card with actions (`<Card lift>`), `shadow-lg`/`shadow-xl` on floating layers.
 - An empty list that would be a card uses `<Empty framed>`: a dashed card over a faint dot grid.
@@ -214,7 +217,8 @@ that loops.
 
 ## Words
 
-Plain, short, sentence case. No exclamation marks, no "Oops". Buttons name the action ("Add files", "Lock now").
+Plain, short, sentence case. No exclamation marks, no "Oops". Labels, titles, hints, captions, toasts and
+one-sentence empty states end without a period; only text of several sentences keeps its periods. Buttons name the action ("Add files", "Lock now").
 No `…` in labels, menu items or placeholders ("Rename", "Filter", not "Rename…"). Dates "14 Mar 2031" (`day()`), relative "3 min ago" (`relative()`).
 
 ## States
@@ -327,7 +331,7 @@ import { Input, Textarea } from '@/components/ui/input';
 
 ## Field (`field`)
 
-Form field wrapper: 12px label above, 11.5px faint hint below.
+Form field wrapper: 12px label above, 12px faint hint below.
 
 ```tsx
 import { Field } from '@/components/ui/field';
@@ -375,7 +379,7 @@ import { Switch } from '@/components/ui/switch';
 
 ## Kbd (`kbd`)
 
-10.5px key hint. One key per Kbd.
+11px key hint. One key per Kbd.
 
 ```tsx
 import { Kbd } from '@/components/ui/kbd';
@@ -444,7 +448,7 @@ import { Empty } from '@/components/ui/empty';
 
 ## SectionLabel (`section-label`)
 
-h-6 11.5px faint group label with an optional right-side action.
+h-6 12px faint group label with an optional right-side action.
 
 ```tsx
 import { SectionLabel } from '@/components/ui/section-label';
@@ -717,7 +721,7 @@ import { HoverPreview } from '@/components/ui/hover-preview';
 <HoverPreview card={() => (
   <>
     <div className="h-36 bg-muted" />
-    <div className="space-y-2 p-3"><div className="font-heading text-[14px] font-bold">{doc.title}</div><Pill tone="green">Valid</Pill></div>
+    <div className="space-y-2 p-3"><div className="font-heading text-[14px]">{doc.title}</div><Pill tone="green">Valid</Pill></div>
   </>
 )}>
   <button className="truncate hover:underline">{doc.title}</button>

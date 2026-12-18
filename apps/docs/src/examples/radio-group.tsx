@@ -93,7 +93,7 @@ export function InForm() {
       className="grid max-w-sm gap-4"
       onSubmit={(e) => {
         e.preventDefault();
-        if (when === 'later' && !date) return toast('Pick a date to send it on.', 'error');
+        if (when === 'later' && !date) return toast('Pick a date to send it on', 'error');
         toast(when === 'now' ? `Sent "${name}"` : `"${name}" will be sent on ${day(date)}`);
       }}
     >

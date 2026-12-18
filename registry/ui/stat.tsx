@@ -12,7 +12,7 @@ export function Stat({ icon: Icon, label, value, tone = 'text-muted-foreground',
       <span className="flex items-center gap-1.5 text-[12px] text-muted-foreground">
         <Icon className={cn('size-3.5', tone)} /> {label}
       </span>
-      <span className="font-heading text-[20px] font-bold tabular-nums leading-none">{value}</span>
+      <span className="font-heading text-[20px] tabular-nums leading-none">{value}</span>
     </>
   );
   const box = cn('flex flex-col gap-2 rounded-xl border border-border bg-card p-3 text-left shadow-xs', className);

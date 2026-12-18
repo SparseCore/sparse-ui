@@ -51,7 +51,7 @@ export function Basic() {
           <div className="flex items-center justify-between gap-4">
             <div>
               <div className="text-[13px]">Weekly digest</div>
-              <div className="text-[12px] text-muted-foreground">An email on Monday with what changed.</div>
+              <div className="text-[12px] text-muted-foreground">An email on Monday with what changed</div>
             </div>
             <Switch checked={digest} onChange={setDigest} label="Weekly digest" />
           </div>
@@ -79,7 +79,7 @@ export function LongForm() {
         open={open}
         onOpenChange={setOpen}
         title="New document"
-        description="Add the details now; you can attach the file later."
+        description="Add the details now; you can attach the file later"
         width={480}
         footer={
           <>
@@ -109,7 +109,7 @@ export function LongForm() {
               <option value="receipt">Receipt</option>
             </Select>
           </Field>
-          <Field label="Expires" hint="We remind you 30 days before.">
+          <Field label="Expires" hint="We remind you 30 days before">
             <DateField value={expires} onChange={setExpires} className="w-full" placeholder="Never" />
           </Field>
           <Field label="Notes">

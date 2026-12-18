@@ -23,7 +23,7 @@ export function Basic() {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Rename</Button>
-      <Dialog open={open} onOpenChange={setOpen} title="Rename page" description="Links to this page keep working." width={420}>
+      <Dialog open={open} onOpenChange={setOpen} title="Rename page" description="Links to this page keep working" width={420}>
         <Field label="Name">
           <Input autoFocus value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && name.trim() && save()} />
         </Field>
@@ -106,7 +106,7 @@ export function Async() {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Invite member</Button>
-      <Dialog open={open} onOpenChange={setOpen} title="Invite member" description="They get an email with a link to join this workspace." width={420}>
+      <Dialog open={open} onOpenChange={setOpen} title="Invite member" description="They get an email with a link to join this workspace" width={420}>
         <Field label="Email">
           <Input autoFocus type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@company.com" />
         </Field>

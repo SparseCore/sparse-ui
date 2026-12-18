@@ -91,7 +91,7 @@ export function ColorPicker({
         aria-label={`${label}: ${name}`}
         title={`${label}: ${name}`}
         className={cn(
-          'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border border-input bg-card text-[12.5px] text-muted-foreground shadow-xs outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring/25',
+          'inline-flex h-7 shrink-0 items-center gap-1.5 rounded-md border border-input bg-card text-[13px] text-muted-foreground shadow-xs outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring/25',
           compact ? 'w-7 justify-center' : 'pl-1.5 pr-2',
         )}
       >
@@ -99,8 +99,8 @@ export function ColorPicker({
         {!compact && <span className="min-w-12 text-left">{name}</span>}
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content sideOffset={6} align="start" collisionPadding={8} className="z-50 w-[196px] rounded-lg border border-border bg-popover p-2.5 shadow-lg outline-none animate-in fade-in zoom-in-95">
-          <div className="mb-2 text-[11.5px] font-medium text-faint">{label}</div>
+        <Popover.Content sideOffset={6} align="start" collisionPadding={8} className="z-50 w-[196px] rounded-xl border border-border bg-popover p-2.5 shadow-lg outline-none animate-in fade-in zoom-in-95">
+          <div className="mb-2 text-[12px] font-medium text-faint">{label}</div>
           <Swatches
             value={value}
             allowDefault={allowDefault}

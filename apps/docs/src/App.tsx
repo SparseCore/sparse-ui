@@ -44,7 +44,7 @@ function Overview({ go }: { go(name: string): void }) {
   return (
     <div className="mx-auto max-w-3xl space-y-6 px-6 py-8">
       <div className="space-y-2">
-        <div className="font-heading text-[22px] font-bold">sparse-ui</div>
+        <div className="font-heading text-[20px]">sparse-ui</div>
         <p className="max-w-xl text-[13px] text-muted-foreground">
           Copy-in React components in the SparseCore look: dense, calm, exact. Warm neutrals, colour only for meaning, Inter + Space Mono, Lucide icons, light and dark. Tailwind 4 and Radix underneath. You own the code.
         </p>
@@ -88,7 +88,7 @@ function PrevNext({ at, go, compact }: { at: string; go(name: string): void; com
             <ChevronLeft />
           </Button>
         </Tip>
-        <span className="min-w-12 text-center text-[11.5px] tabular-nums text-faint">
+        <span className="min-w-12 text-center text-[12px] tabular-nums text-faint">
           {i + 1} / {ORDER.length}
         </span>
         <Tip label={next ? `Next: ${titleOf(next)}` : 'This is the last page'}>
@@ -103,7 +103,7 @@ function PrevNext({ at, go, compact }: { at: string; go(name: string): void; com
     <nav aria-label="Previous and next" className="flex gap-2 border-t border-border pt-5">
       {prev ? (
         <button type="button" onClick={() => go(prev)} className={cn(card, 'items-start text-left')}>
-          <span className="flex items-center gap-1 text-[11.5px] text-faint">
+          <span className="flex items-center gap-1 text-[12px] text-faint">
             <ArrowLeft className="size-3" /> Previous
           </span>
           <span className="max-w-full truncate text-[13px] font-medium">{titleOf(prev)}</span>
@@ -113,7 +113,7 @@ function PrevNext({ at, go, compact }: { at: string; go(name: string): void; com
       )}
       {next ? (
         <button type="button" onClick={() => go(next)} className={cn(card, 'items-end text-right')}>
-          <span className="flex items-center gap-1 text-[11.5px] text-faint">
+          <span className="flex items-center gap-1 text-[12px] text-faint">
             Next <ArrowRight className="size-3" />
           </span>
           <span className="max-w-full truncate text-[13px] font-medium">{titleOf(next)}</span>
@@ -169,7 +169,7 @@ function ItemPage({ item, go }: { item: Item; go(name: string): void }) {
     <div className="mx-auto max-w-4xl space-y-5 px-6 py-6">
       <div className="space-y-1.5">
         <div className="flex items-center gap-2">
-          <span className="min-w-0 truncate font-heading text-[16px] font-bold">{item.title}</span>
+          <span className="min-w-0 truncate font-heading text-[16px]">{item.title}</span>
           {item.category === 'pattern' && <Pill tone="amber">Pattern</Pill>}
           <div className="ml-auto">
             <PrevNext at={item.name} go={go} compact />
@@ -187,7 +187,7 @@ function ItemPage({ item, go }: { item: Item; go(name: string): void }) {
       <div className="space-y-1">
         <SectionLabel>Install</SectionLabel>
         <Code label="Copy command" language="sh">{install}</Code>
-        {item.registryDependencies?.length ? <div className="text-[11.5px] text-faint">Also installs: {item.registryDependencies.join(', ')}</div> : null}
+        {item.registryDependencies?.length ? <div className="text-[12px] text-faint">Also installs: {item.registryDependencies.join(', ')}</div> : null}
       </div>
       {examples.length > 0 && (
         <div className="space-y-6">
@@ -244,7 +244,7 @@ export function App() {
             </NavSection>
           );
         })}
-        footer={<span className="flex-1 px-2 text-[11.5px] text-faint">PolyForm Noncommercial · SparseCore</span>}
+        footer={<span className="flex-1 px-2 text-[12px] text-faint">PolyForm Noncommercial · SparseCore</span>}
       />
       <main className="min-w-0 flex-1">
         <PageFrame title={item?.title ?? 'Overview'} actions={item && item.category !== 'foundation' ? <Pill tone="gray">{`sparse-ui add ${item.name}`}</Pill> : undefined}>

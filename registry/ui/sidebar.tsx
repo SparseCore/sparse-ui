@@ -21,7 +21,7 @@ export function NavItem({ icon, label, count, active, onClick, trailing, depth =
       <span className="flex size-4 shrink-0 items-center justify-center [&_svg]:size-4">{icon}</span>
       <span className="min-w-0 flex-1 truncate">{label}</span>
       {trailing}
-      {count !== undefined && count > 0 && <span className="text-[11.5px] tabular-nums text-faint">{count}</span>}
+      {count !== undefined && count > 0 && <span className="text-[12px] tabular-nums text-faint">{count}</span>}
     </button>
   );
 }
@@ -31,7 +31,7 @@ export function NavSection({ title, children, initiallyOpen = true }: { title: s
   const [open, setOpen] = useState(initiallyOpen);
   return (
     <div className="mt-4">
-      <button type="button" onClick={() => setOpen(!open)} className="group flex h-6 w-full items-center gap-1 px-2 text-[11.5px] font-medium text-faint hover:text-muted-foreground">
+      <button type="button" onClick={() => setOpen(!open)} className="group flex h-6 w-full items-center gap-1 px-2 text-[12px] font-medium text-faint hover:text-muted-foreground">
         {title}
         <ChevronRight className={cn('size-3 opacity-0 transition group-hover:opacity-100', open && 'rotate-90')} />
       </button>
@@ -49,15 +49,15 @@ export function WorkspaceHeader({ name, detail, icon: Icon, menu }: { name: stri
           <Icon className="size-3.5" />
         </span>
         <div className="min-w-0 flex-1 leading-tight">
-          <div className="truncate font-heading text-[13px] font-bold">{name}</div>
+          <div className="truncate font-heading text-[13px]">{name}</div>
           <div className="truncate text-[11px] text-muted-foreground">{detail}</div>
         </div>
         <ChevronsUpDown className="size-3.5 shrink-0 text-faint" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content align="start" sideOffset={4} className="z-50 w-64 rounded-lg border border-border bg-card p-1 text-[13px] shadow-lg animate-in fade-in">
+        <DropdownMenu.Content align="start" sideOffset={4} className="z-50 w-64 rounded-xl border border-border bg-card p-1 text-[13px] shadow-lg animate-in fade-in">
           {menu.map((m) => (
-            <DropdownMenu.Item key={m.label} onSelect={m.onSelect} className="flex h-8 cursor-default items-center gap-2 rounded-md px-2 outline-none data-[highlighted]:bg-hover">
+            <DropdownMenu.Item key={m.label} onSelect={m.onSelect} className="flex h-8 cursor-default items-center gap-2 rounded-lg px-2 outline-none data-[highlighted]:bg-hover">
               <m.icon className="size-4 text-muted-foreground" /> {m.label}
             </DropdownMenu.Item>
           ))}

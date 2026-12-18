@@ -14,7 +14,7 @@ export function Basic() {
           <NamedIcon icon={icon} />
         </Button>
       </IconPicker>
-      <span className="font-mono text-[11.5px] text-muted-foreground">{icon ?? 'null'}</span>
+      <span className="font-mono text-[12px] text-muted-foreground">{icon ?? 'null'}</span>
     </div>
   );
 }
@@ -46,7 +46,7 @@ export function PageTitle() {
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="Untitled"
-          className="min-w-0 flex-1 bg-transparent font-heading text-[22px] font-bold outline-none placeholder:text-faint"
+          className="min-w-0 flex-1 bg-transparent font-heading text-[20px] outline-none placeholder:text-faint"
         />
       </div>
     </div>
@@ -93,7 +93,7 @@ export function Drawing() {
       {stored.map((icon, i) => (
         <div key={i} className="flex h-8 items-center gap-1.5 rounded-md border border-border px-2">
           <NamedIcon icon={icon} />
-          <span className="font-mono text-[11.5px] text-muted-foreground">{icon ?? 'null'}</span>
+          <span className="font-mono text-[12px] text-muted-foreground">{icon ?? 'null'}</span>
         </div>
       ))}
     </div>

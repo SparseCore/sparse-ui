@@ -18,7 +18,7 @@ export function Calendar({ className, classNames, showOutsideDays = true, ...pro
         button_previous: 'flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-hover hover:text-foreground disabled:opacity-40',
         button_next: 'flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-hover hover:text-foreground disabled:opacity-40',
         month_caption: 'flex h-8 items-center justify-center',
-        caption_label: 'font-heading text-[13px] font-bold tabular-nums',
+        caption_label: 'font-heading text-[13px] tabular-nums',
         month_grid: 'w-full border-collapse',
         weekdays: 'flex',
         weekday: 'flex h-7 w-8 items-center justify-center text-[11px] font-medium text-faint',

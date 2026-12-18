@@ -69,7 +69,7 @@ export function AddRemove() {
         />
         {tasks.length === 0 && (
           <Empty icon={ListTodo} title="No tasks">
-            Type a task above and press Enter.
+            Type a task above and press Enter
           </Empty>
         )}
       </div>
@@ -164,7 +164,7 @@ export function Reorder() {
         itemClassName="border-b border-border last:border-b-0"
         renderItem={(s, i) => (
           <div className="group flex h-8 items-center gap-2 bg-card px-2.5 text-[13px]">
-            <span className="w-4 shrink-0 text-[11.5px] tabular-nums text-faint">{i + 1}</span>
+            <span className="w-4 shrink-0 text-[12px] tabular-nums text-faint">{i + 1}</span>
             <span className="min-w-0 flex-1 truncate">{s}</span>
             <Button variant="ghost" size="icon-sm" aria-label={`Move ${s} up`} disabled={i === 0} onClick={() => move(i, -1)}>
               <ArrowUp />

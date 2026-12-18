@@ -63,7 +63,7 @@ export function WithPanel() {
           { value: 'spam', label: 'Spam', count: 0, disabled: true },
         ]}
       />
-      <ul role="tabpanel" className="h-24 space-y-1 py-2.5 text-[12.5px]">
+      <ul role="tabpanel" className="h-24 space-y-1 py-2.5 text-[13px]">
         {INBOX[tab].map((m) => (
           <li key={m} className="truncate">
             {m}

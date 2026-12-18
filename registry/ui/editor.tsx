@@ -65,7 +65,7 @@ export interface PageLink {
 
 const highlight = HighlightStyle.define([
   // Each colour can be overridden with a --pg-* variable (see editor.css).
-  { tag: t.strong, fontWeight: '650', color: 'var(--pg-bold, inherit)' },
+  { tag: t.strong, fontWeight: '600', color: 'var(--pg-bold, inherit)' },
   { tag: t.emphasis, fontStyle: 'italic', color: 'var(--pg-italic, inherit)' },
   { tag: t.strikethrough, textDecoration: 'line-through', color: 'var(--pg-strike, var(--faint))' },
   { tag: t.link, color: 'var(--pg-link, var(--signal))', textDecoration: 'underline' },
@@ -103,7 +103,7 @@ class ChipWidget extends WidgetType {
     el.dataset.link = this.kind;
     if (this.kind === 'title' && known && !known.has(this.id.toLowerCase())) {
       el.dataset.missing = 'true';
-      el.title = 'No page has this title yet.';
+      el.title = 'No page has this title yet';
     }
     el.innerHTML = SVG[this.kind];
     const text = document.createElement('span');

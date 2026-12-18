@@ -20,7 +20,7 @@ export function Disabled() {
     <div className="space-y-2 text-[13px]">
       <label className="flex items-center gap-2 text-muted-foreground">
         <Switch label="End-to-end encryption" checked disabled onChange={() => {}} /> End-to-end encryption
-        <span className="text-[11.5px] text-faint">Always on for this workspace</span>
+        <span className="text-[12px] text-faint">Always on for this workspace</span>
       </label>
       <label className="flex items-center gap-2 text-muted-foreground">
         <Switch label="Public link" checked={false} disabled onChange={() => {}} /> Public link
@@ -30,9 +30,9 @@ export function Disabled() {
 }
 
 const settings = [
-  { id: 'digest', label: 'Weekly summary', description: 'An email every Monday with what changed.' },
-  { id: 'mentions', label: 'Mentions', description: 'When someone writes @you in a page or comment.' },
-  { id: 'reminders', label: 'Due date reminders', description: 'A day before a task you own is due.' },
+  { id: 'digest', label: 'Weekly summary', description: 'An email every Monday with what changed' },
+  { id: 'mentions', label: 'Mentions', description: 'When someone writes @you in a page or comment' },
+  { id: 'reminders', label: 'Due date reminders', description: 'A day before a task you own is due' },
 ];
 
 /** Settings list
@@ -45,7 +45,7 @@ export function SettingsList() {
         <label key={s.id} className="flex items-center gap-3 px-3 py-2.5">
           <span className="min-w-0 flex-1">
             <span className="block text-[13px]">{s.label}</span>
-            <span className="block text-[12.5px] text-muted-foreground">{s.description}</span>
+            <span className="block text-[13px] text-muted-foreground">{s.description}</span>
           </span>
           <Switch label={s.label} checked={on[s.id] ?? false} onChange={(v) => setOn({ ...on, [s.id]: v })} />
         </label>
@@ -71,7 +71,7 @@ export function Optimistic() {
   return (
     <label className="flex items-center gap-2 text-[13px]">
       <Switch label="Beta features" checked={beta} onChange={change} /> Beta features
-      <span className="text-[11.5px] text-faint">Fails on purpose</span>
+      <span className="text-[12px] text-faint">Fails on purpose</span>
     </label>
   );
 }

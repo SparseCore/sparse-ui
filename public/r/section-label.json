@@ -3,12 +3,12 @@
   "name": "section-label",
   "type": "registry:ui",
   "title": "SectionLabel",
-  "description": "h-6 11.5px faint group label with an optional right-side action.",
+  "description": "h-6 12px faint group label with an optional right-side action.",
   "files": [
     {
       "path": "registry/ui/section-label.tsx",
       "type": "registry:ui",
-      "content": "import type { ReactNode } from 'react';\n\n/** h-6 11.5px faint group label, with an optional action on the right. */\nexport function SectionLabel({ children, right }: { children: ReactNode; right?: ReactNode }) {\n  return (\n    <div className=\"flex h-6 items-center gap-2 text-[11.5px] font-medium text-faint\">\n      <span className=\"flex-1\">{children}</span>\n      {right}\n    </div>\n  );\n}\n"
+      "content": "import type { ReactNode } from 'react';\n\n/** h-6 11.5px faint group label, with an optional action on the right. */\nexport function SectionLabel({ children, right }: { children: ReactNode; right?: ReactNode }) {\n  return (\n    <div className=\"flex h-6 items-center gap-2 text-[12px] font-medium text-faint\">\n      <span className=\"flex-1\">{children}</span>\n      {right}\n    </div>\n  );\n}\n"
     }
   ],
   "docs": "import { SectionLabel } from '@/components/ui/section-label';\n\n<SectionLabel right={<Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Add\"><Plus /></Button>}>Properties</SectionLabel>",

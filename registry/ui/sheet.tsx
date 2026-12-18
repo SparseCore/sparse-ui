@@ -27,8 +27,8 @@ export function Sheet({ open, onOpenChange, title, description, children, footer
         >
           <div className="flex items-start gap-2 border-b border-border px-4 py-3">
             <div className="min-w-0 flex-1">
-              <D.Title className="font-heading text-[14px] font-bold">{title}</D.Title>
-              {description && <div className="mt-1 text-[12.5px] text-muted-foreground">{description}</div>}
+              <D.Title className="font-heading text-[14px]">{title}</D.Title>
+              {description && <div className="mt-1 text-[13px] text-muted-foreground">{description}</div>}
             </div>
             <D.Close asChild>
               <Button variant="ghost" size="icon-sm" aria-label="Close">

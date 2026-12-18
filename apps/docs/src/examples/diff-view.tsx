@@ -85,7 +85,7 @@ export function FileHistory() {
               <span className="w-full truncate text-[13px]" title={c.message}>
                 {c.message}
               </span>
-              <span className="flex w-full items-center gap-1 text-[11.5px] text-faint">
+              <span className="flex w-full items-center gap-1 text-[12px] text-faint">
                 <GitCommitHorizontal className="size-3 shrink-0" />
                 <span className="font-mono">{c.id}</span>
                 <span className="min-w-0 flex-1 truncate">{c.author}</span>

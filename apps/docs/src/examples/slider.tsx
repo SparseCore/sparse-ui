@@ -73,7 +73,7 @@ export function Commit() {
   const [days, setDays] = useState([30]);
   return (
     <div className="w-72">
-      <Field label="Keep deleted pages for" hint="Saved when you let go.">
+      <Field label="Keep deleted pages for" hint="Saved when you let go">
         <div className="flex items-center gap-3">
           <Slider value={days} onValueChange={setDays} onValueCommit={([d]) => toast(`Deleted pages are kept for ${d} days`)} min={7} max={90} aria-label="Days to keep deleted pages" />
           <span className="w-16 shrink-0 whitespace-nowrap text-right font-mono text-[12px] tabular-nums">{days[0]} days</span>
@@ -93,7 +93,7 @@ export function Disabled() {
         <span className="font-mono tabular-nums">90%</span>
       </div>
       <Slider value={[90]} onValueChange={() => {}} disabled aria-label="Image quality" />
-      <div className="mt-1 text-[11.5px] text-faint">Turn on compression to change it.</div>
+      <div className="mt-1 text-[12px] text-faint">Turn on compression to change it</div>
     </div>
   );
 }

@@ -164,7 +164,7 @@ function ContextMenuDemo() {
   const [starred, setStarred] = useState<Set<string>>(new Set(['Q4 budget.xlsx']));
   return (
     <div className="max-w-md">
-      <p className="mb-2 text-[12px] text-muted-foreground">Right-click a file.</p>
+      <p className="mb-2 text-[12px] text-muted-foreground">Right-click a file</p>
       <div className="rounded-md border border-border">
         {FILES.map((f) => (
           <ContextMenu
@@ -233,7 +233,7 @@ function SortableDemo() {
         className="rounded-md border border-border"
         renderItem={(s, i) => (
           <div className="flex h-8 items-center gap-2">
-            <span className="w-4 text-right font-mono text-[11.5px] text-faint">{i + 1}</span>
+            <span className="w-4 text-right font-mono text-[12px] text-faint">{i + 1}</span>
             <span className="min-w-0 flex-1 truncate">{s.title}</span>
             <span className="text-[12px] text-faint">{s.owner}</span>
           </div>
@@ -326,7 +326,7 @@ function DropZoneDemo() {
       <FileDrop multiple onFiles={add} label="Drop to attach to this note">
         <div className="rounded-md border border-border p-4 text-[13px]">
           <div className="font-medium">A note</div>
-          <p className="mt-1 text-muted-foreground">Drag files from your desktop over this box: an overlay shows only while you drag.</p>
+          <p className="mt-1 text-muted-foreground">Drag files from your desktop over this box: an overlay shows only while you drag</p>
           {files.length > 0 && (
             <ul className="mt-3 space-y-1">
               {files.map((f, i) => (

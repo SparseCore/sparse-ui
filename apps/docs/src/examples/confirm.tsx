@@ -56,7 +56,7 @@ export function RemoveRow() {
       ))}
       {people.length === 0 && (
         <Empty icon={UserMinus} title="No members">
-          Invite someone to share this workspace.
+          Invite someone to share this workspace
         </Empty>
       )}
     </div>

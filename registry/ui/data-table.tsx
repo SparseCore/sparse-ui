@@ -191,7 +191,7 @@ export function DataTable<T extends { id: string }>({
       ) : (
         rows.map(row)
       )}
-      <div className="mt-3 flex items-center gap-3 text-[11.5px] text-faint">
+      <div className="mt-3 flex items-center gap-3 text-[12px] text-faint">
         <span className="flex items-center gap-1">
           <Kbd>J</Kbd>
           <Kbd>K</Kbd> move

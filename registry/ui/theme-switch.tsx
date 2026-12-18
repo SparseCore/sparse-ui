@@ -26,7 +26,7 @@ function useThemeState() {
 export function ThemeSwitch({ className }: { className?: string }) {
   const { theme } = useThemeState();
   return (
-    <div role="radiogroup" aria-label="Theme" className={cn('inline-flex h-8 items-center gap-0.5 rounded-md bg-muted p-0.5', className)}>
+    <div role="radiogroup" aria-label="Theme" className={cn('inline-flex h-8 items-center gap-0.5 rounded-lg bg-muted p-0.5', className)}>
       {OPTIONS.map((o) => (
         <button
           key={o.value}
@@ -35,7 +35,7 @@ export function ThemeSwitch({ className }: { className?: string }) {
           aria-checked={theme === o.value}
           title={o.label}
           onClick={() => setTheme(o.value)}
-          className={cn('inline-flex h-7 items-center gap-1.5 rounded-[5px] px-2 text-[13px] text-muted-foreground hover:text-foreground', theme === o.value && 'bg-card text-foreground shadow-xs')}
+          className={cn('inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-[13px] text-muted-foreground hover:text-foreground', theme === o.value && 'bg-card text-foreground shadow-xs')}
         >
           <o.icon className="size-3.5" />
           {o.label}

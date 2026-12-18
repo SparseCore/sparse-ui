@@ -34,7 +34,7 @@ function DocCard({ doc }: { doc: Doc }) {
         <FileText className="size-10 text-faint" strokeWidth={1.25} />
       </div>
       <div className="space-y-2 p-3">
-        <div className="truncate font-heading text-[14px] font-bold">{doc.title}</div>
+        <div className="truncate font-heading text-[14px]">{doc.title}</div>
         <div className="flex flex-wrap gap-1">
           <Pill tone={s.tone} icon={s.icon}>
             {s.label}
@@ -81,7 +81,7 @@ export function InList() {
           <button type="button" className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-left text-[13px] hover:bg-hover">
             <FileText className="size-4 shrink-0 text-blue" />
             <span className="min-w-0 flex-1 truncate">{d.title}</span>
-            <span className="text-[11.5px] tabular-nums text-faint">{day(d.expires)}</span>
+            <span className="text-[12px] tabular-nums text-faint">{day(d.expires)}</span>
           </button>
         </HoverPreview>
       ))}
@@ -109,7 +109,7 @@ export function Person() {
               <div className="flex items-center gap-2">
                 <Avatar name={p.name} size="lg" />
                 <div className="min-w-0">
-                  <div className="truncate font-heading text-[14px] font-bold">{p.name}</div>
+                  <div className="truncate font-heading text-[14px]">{p.name}</div>
                   <div className="truncate text-[12px] text-muted-foreground">{p.role}</div>
                 </div>
               </div>
@@ -152,7 +152,7 @@ export function Mention() {
       <div className="flex items-center gap-2">
         <Avatar name="Mara Quill" size="xs" />
         <span className="font-medium">Mara Quill</span>
-        <span className="text-[11.5px] text-faint">2 h ago</span>
+        <span className="text-[12px] text-faint">2 h ago</span>
       </div>
       <p className="pl-7 text-muted-foreground">
         This looks like the same cause as{' '}
@@ -165,8 +165,8 @@ export function Mention() {
                 side="top"
                 card={() => (
                   <div className="space-y-2 p-3">
-                    <div className="font-mono text-[11.5px] text-faint">{issue.id}</div>
-                    <div className="font-heading text-[14px] font-bold">{issue.title}</div>
+                    <div className="font-mono text-[12px] text-faint">{issue.id}</div>
+                    <div className="font-heading text-[14px]">{issue.title}</div>
                     <Pill tone={s.tone} icon={s.icon}>
                       {s.label}
                     </Pill>
@@ -179,7 +179,7 @@ export function Mention() {
                   </div>
                 )}
               >
-                <button type="button" className="rounded bg-muted px-1 font-mono text-[11.5px] text-foreground hover:bg-hover">
+                <button type="button" className="rounded bg-muted px-1 font-mono text-[12px] text-foreground hover:bg-hover">
                   {issue.id}
                 </button>
               </HoverPreview>

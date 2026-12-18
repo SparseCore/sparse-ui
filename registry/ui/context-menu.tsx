@@ -35,7 +35,7 @@ export function ContextMenuItem({ icon, shortcut, danger, className, children, .
     <C.Item className={cn(menuItemClass, danger && 'text-red data-[highlighted]:bg-red-soft [&_svg]:text-red', className)} {...props}>
       {icon}
       <span className="min-w-0 flex-1 truncate">{children}</span>
-      {shortcut && <span className="text-[11.5px] text-faint">{shortcut}</span>}
+      {shortcut && <span className="text-[12px] text-faint">{shortcut}</span>}
     </C.Item>
   );
 }
@@ -53,7 +53,7 @@ export function ContextMenuCheckItem({ icon, checked, onCheckedChange, children 
 }
 
 export function ContextMenuLabel({ children }: { children: ReactNode }) {
-  return <C.Label className="flex h-6 items-center px-2 text-[11.5px] font-medium text-faint">{children}</C.Label>;
+  return <C.Label className="flex h-6 items-center px-2 text-[12px] font-medium text-faint">{children}</C.Label>;
 }
 
 export function ContextMenuSeparator() {

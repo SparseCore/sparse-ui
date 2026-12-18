@@ -181,7 +181,7 @@ function SheetDemo() {
         onOpenChange={(o) => !o && setSide(null)}
         side={side ?? 'right'}
         title="Workspace settings"
-        description="Changes apply to everyone in the workspace."
+        description="Changes apply to everyone in the workspace"
         footer={
           <>
             <Button onClick={() => setSide(null)}>Cancel</Button>
@@ -199,7 +199,7 @@ function SheetDemo() {
             Email me a weekly summary
             <Switch checked={mail} onChange={setMail} label="Email me a weekly summary" />
           </div>
-          <Callout tone="note">Members see the new name the next time they open the app.</Callout>
+          <Callout tone="note">Members see the new name the next time they open the app</Callout>
         </div>
       </Sheet>
     </div>
@@ -234,9 +234,9 @@ function CollapsibleDemo() {
 function CalloutDemo() {
   return (
     <div className="grid max-w-xl gap-2">
-      <Callout tone="note">Members see changes the next time they open the app.</Callout>
-      <Callout tone="tip" title="Type / for blocks">Callouts, code, columns and images are one keystroke away.</Callout>
-      <Callout tone="warning" title="This deletes 12 rows">They go to the trash for 30 days.</Callout>
+      <Callout tone="note">Members see changes the next time they open the app</Callout>
+      <Callout tone="tip" title="Type / for blocks">Callouts, code, columns and images are one keystroke away</Callout>
+      <Callout tone="warning" title="This deletes 12 rows">They go to the trash for 30 days</Callout>
       <Callout tone="danger" title="Sync stopped" action={<Button size="sm">Retry</Button>}>
         The server did not answer. Your changes are safe on this device.
       </Callout>

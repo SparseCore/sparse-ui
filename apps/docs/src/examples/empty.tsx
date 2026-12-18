@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 export function Default() {
   return (
     <Empty icon={FileText} title="No documents yet">
-      Drop files here or press Add files.
+      Drop files here or press Add files
     </Empty>
   );
 }
@@ -20,7 +20,7 @@ export function WithAction() {
   return (
     <Empty icon={Upload} title="No files in this folder">
       <div className="flex flex-col items-center gap-3">
-        Upload a file or drag one in from your desktop.
+        Upload a file or drag one in from your desktop
         <Button variant="primary">
           <Plus /> Add files
         </Button>
@@ -76,7 +76,7 @@ export function ListThatEmpties() {
         </div>
       ) : (
         <Empty icon={Inbox} title="Inbox zero">
-          New mentions and assignments show up here.
+          New mentions and assignments show up here
         </Empty>
       )}
     </div>
@@ -89,7 +89,7 @@ export function Framed() {
   return (
     <div className="max-w-md">
       <Empty framed icon={Inbox} title="Nothing delivered yet">
-        Each delivery shows here with its files, after it is checked.
+        Each delivery shows here with its files, after it is checked
       </Empty>
     </div>
   );

@@ -16,7 +16,7 @@ export function Basic() {
         <Minus />
       </Button>
       <span className="w-20 text-center text-[13px]">
-        <AnimatedNumber value={seats} className="font-heading text-[16px] font-bold" /> seats
+        <AnimatedNumber value={seats} className="font-heading text-[16px]" /> seats
       </span>
       <Button size="icon" aria-label="Add a seat" onClick={() => setSeats((n) => n + 1)}>
         <Plus />

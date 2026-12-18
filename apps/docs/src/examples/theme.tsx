@@ -11,7 +11,7 @@ export function SettingsRow() {
     <div className="flex w-[520px] items-center justify-between gap-4 rounded-lg border border-border bg-card px-3 py-2.5">
       <div>
         <div className="text-[13px] font-medium">Appearance</div>
-        <div className="text-[12.5px] text-muted-foreground">System follows your computer's setting.</div>
+        <div className="text-[13px] text-muted-foreground">System follows your computer's setting</div>
       </div>
       <ThemeSwitch />
     </div>
@@ -23,7 +23,7 @@ export function SettingsRow() {
 export function SidebarFooter() {
   return (
     <div className="flex h-10 w-60 items-center gap-2 rounded-lg border border-border bg-sidebar px-2">
-      <span className="flex size-6 items-center justify-center rounded-md bg-muted font-heading text-[12px] font-bold">M</span>
+      <span className="flex size-6 items-center justify-center rounded-md bg-muted font-heading text-[12px]">M</span>
       <span className="min-w-0 flex-1 truncate text-[13px]">Mara Quill</span>
       <ThemeToggle />
     </div>
@@ -68,9 +68,9 @@ export function FollowSystem() {
   return (
     <div className="grid w-72 grid-cols-[120px_1fr] gap-y-1 text-[13px]">
       <span className="text-muted-foreground">Saved choice</span>
-      <code className="font-mono text-[11.5px] leading-5">{storedTheme()}</code>
+      <code className="font-mono text-[12px] leading-5">{storedTheme()}</code>
       <span className="text-muted-foreground">System scheme</span>
-      <code className="font-mono text-[11.5px] leading-5">{systemDark ? 'dark' : 'light'}</code>
+      <code className="font-mono text-[12px] leading-5">{systemDark ? 'dark' : 'light'}</code>
     </div>
   );
 }

@@ -115,7 +115,7 @@ export function PdfViewer({ src, fileName, className }: { src: string; fileName?
             <ChevronDown />
           </Button>
         </Tip>
-        <span className="min-w-12 text-[12.5px] tabular-nums text-muted-foreground" aria-live="polite">
+        <span className="min-w-12 text-[13px] tabular-nums text-muted-foreground" aria-live="polite">
           {pages ? `${current} / ${pages}` : ''}
         </span>
         <div className="mx-auto hidden items-center gap-0.5 @sm:flex">
@@ -124,7 +124,7 @@ export function PdfViewer({ src, fileName, className }: { src: string; fileName?
               <Minus />
             </Button>
           </Tip>
-          <span className="w-11 text-center text-[12.5px] tabular-nums text-muted-foreground">{doc ? `${Math.round(scale * 100)}%` : ''}</span>
+          <span className="w-11 text-center text-[13px] tabular-nums text-muted-foreground">{doc ? `${Math.round(scale * 100)}%` : ''}</span>
           <Tip label="Zoom in">
             <Button variant="ghost" size="icon" aria-label="Zoom in" disabled={!doc || scale >= ZOOM_STEPS.at(-1)!} onClick={() => step(1)}>
               <Plus />
@@ -142,7 +142,7 @@ export function PdfViewer({ src, fileName, className }: { src: string; fileName?
       <div ref={scroller} onScroll={track} className="relative min-h-0 flex-1 overflow-auto bg-hover">
         {failed ? (
           <Empty icon={FileWarning} title="This file can't be shown">
-            Download it to open it on your device.
+            Download it to open it on your device
           </Empty>
         ) : !doc ? (
           <div className="mx-auto flex max-w-[640px] flex-col gap-3 p-4" role="status" aria-label="Loading">

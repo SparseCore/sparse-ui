@@ -36,8 +36,8 @@ export function ListPreview() {
       </aside>
       <main className="flex min-w-0 flex-1 flex-col items-center justify-center gap-2 p-4 text-center">
         <open.icon className="size-8 text-faint" strokeWidth={1.5} />
-        <div className="max-w-full truncate font-heading text-[14px] font-bold">{open.name}</div>
-        <div className="text-[11.5px] text-faint">
+        <div className="max-w-full truncate font-heading text-[14px]">{open.name}</div>
+        <div className="text-[12px] text-faint">
           {open.size} · edited {open.edited}
         </div>
       </main>
@@ -52,15 +52,15 @@ export function Inspector() {
   return (
     <div className="flex h-56 w-full max-w-2xl overflow-hidden rounded-xl border border-border bg-card shadow-xs">
       <main className="min-w-0 flex-1 p-4">
-        <div className="font-heading text-[14px] font-bold">Lease agreement</div>
-        <p className="mt-1 text-[12.5px] text-muted-foreground">Twelve-month lease for the second floor, renewable each January with three months notice.</p>
+        <div className="font-heading text-[14px]">Lease agreement</div>
+        <p className="mt-1 text-[13px] text-muted-foreground">Twelve-month lease for the second floor, renewable each January with three months notice</p>
       </main>
       <aside style={{ width: panel.width }} className="relative shrink-0 bg-sidebar p-3">
         <ResizeHandle {...panel.handle} side="left" label="Resize the inspector" />
-        <div className="mb-2 flex items-center gap-1.5 text-[11.5px] font-medium text-faint">
+        <div className="mb-2 flex items-center gap-1.5 text-[12px] font-medium text-faint">
           <Info className="size-3.5" /> Details
         </div>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-[12.5px]">
+        <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-[13px]">
           <dt className="text-muted-foreground">Owner</dt>
           <dd className="truncate">Ines Costa</dd>
           <dt className="text-muted-foreground">Expires</dt>
@@ -100,7 +100,7 @@ export function ThreePanes() {
         ))}
         <ResizeHandle {...files.handle} side="right" label="Resize the files" />
       </section>
-      <main className="flex min-w-0 flex-1 items-center justify-center p-4 text-[12.5px] text-muted-foreground">Preview of Lease agreement.pdf</main>
+      <main className="flex min-w-0 flex-1 items-center justify-center p-4 text-[13px] text-muted-foreground">Preview of Lease agreement.pdf</main>
     </div>
   );
 }
@@ -113,7 +113,7 @@ export function ShowWidth() {
     <div className="w-full max-w-2xl space-y-2">
       <div className="flex h-40 overflow-hidden rounded-xl border border-border bg-card shadow-xs">
         <aside style={{ width: side.width }} className="relative flex shrink-0 items-center justify-center bg-sidebar">
-          <span className="font-heading text-[20px] font-bold tabular-nums leading-none">
+          <span className="font-heading text-[20px] tabular-nums leading-none">
             {side.width}
             <span className="ml-0.5 font-sans text-[12px] font-normal text-faint">px</span>
           </span>
@@ -121,7 +121,7 @@ export function ShowWidth() {
         </aside>
         <main className="flex-1" />
       </div>
-      <div className="flex items-center gap-2 text-[11.5px] text-faint">
+      <div className="flex items-center gap-2 text-[12px] text-faint">
         <span className="tabular-nums">
           {side.handle.min} to {Math.round(side.handle.max)} px
         </span>

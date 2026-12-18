@@ -18,7 +18,7 @@ export function ClassNames() {
       >
         <FileText className="size-4" /> Launch plan
       </button>
-      <code className="font-mono text-[11.5px] text-faint">{cn('px-2 text-[13px]', 'px-3', active && 'font-medium')}</code>
+      <code className="font-mono text-[12px] text-faint">{cn('px-2 text-[13px]', 'px-3', active && 'font-medium')}</code>
     </div>
   );
 }
@@ -97,7 +97,7 @@ export function Paths() {
       {PATHS.map((p) => (
         <div key={p} title={p} className="flex h-7 items-center gap-2 rounded-md px-2 text-[13px] hover:bg-hover">
           <FolderOpen className="size-3.5 shrink-0 text-muted-foreground" />
-          <span className="truncate font-mono text-[11.5px]">{shortPath(p)}</span>
+          <span className="truncate font-mono text-[12px]">{shortPath(p)}</span>
         </div>
       ))}
     </div>

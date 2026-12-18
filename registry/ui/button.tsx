@@ -17,7 +17,7 @@ export const buttonVariants = cva(
       },
       size: {
         sm: 'h-7 px-2 text-[13px]',
-        md: 'h-8 px-3 text-[13px]',
+        md: 'h-8 rounded-lg px-3 text-[13px]',
         icon: 'size-7',
         'icon-sm': 'size-6 [&_svg]:size-3.5',
       },

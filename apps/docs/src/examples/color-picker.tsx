@@ -14,7 +14,7 @@ export function Basic() {
   return (
     <div className="flex items-center gap-3">
       <ColorPicker value={color} onChange={setColor} label="Project colour" />
-      <span className="text-[11.5px] text-faint">
+      <span className="text-[12px] text-faint">
         value: {color ?? 'undefined'}, one of {COLOR_TONES.length} tones
       </span>
     </div>
@@ -80,7 +80,7 @@ export function NewProject() {
   const [color, setColor] = useState<Tone | undefined>('teal');
   return (
     <form className="w-72 space-y-3 rounded-xl border border-border bg-card p-4 shadow-xs" onSubmit={(e) => e.preventDefault()}>
-      <div className="font-heading text-[14px] font-bold">New project</div>
+      <div className="font-heading text-[14px]">New project</div>
       <Field label="Name">
         <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Project name" />
       </Field>

@@ -19,7 +19,7 @@ export const codeStyle = HighlightStyle.define([
 ]);
 
 export const codeTheme = EditorView.theme({
-  '&': { fontSize: '12.5px', color: 'var(--foreground)', backgroundColor: 'transparent' },
+  '&': { fontSize: '13px', color: 'var(--foreground)', backgroundColor: 'transparent' },
   '&.cm-focused': { outline: 'none' },
   '.cm-scroller': { fontFamily: 'var(--font-mono)', lineHeight: '1.6' },
   '.cm-content': { padding: '8px 0', caretColor: 'var(--foreground)' },
@@ -40,13 +40,13 @@ export const codeTheme = EditorView.theme({
   '.cm-lintRange-info': { backgroundImage: 'none', textDecoration: 'underline dotted var(--blue)', textUnderlineOffset: '3px' },
   '.cm-tooltip': { backgroundColor: 'var(--popover)', color: 'var(--popover-foreground)', border: '1px solid var(--border)', borderRadius: '6px', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)', overflow: 'hidden' },
   '.cm-tooltip-lint': { padding: '0' },
-  '.cm-diagnostic': { padding: '4px 10px', fontFamily: 'var(--font-sans)', fontSize: '12.5px', borderLeftWidth: '3px' },
+  '.cm-diagnostic': { padding: '4px 10px', fontFamily: 'var(--font-sans)', fontSize: '13px', borderLeftWidth: '3px' },
   '.cm-diagnostic-error': { borderLeftColor: 'var(--red)' },
   '.cm-diagnostic-warning': { borderLeftColor: 'var(--amber)' },
   '.cm-diagnostic-info': { borderLeftColor: 'var(--blue)' },
   '.cm-panels': { backgroundColor: 'var(--card)', color: 'var(--foreground)', borderColor: 'var(--border)' },
   '.cm-panels-top': { borderBottom: '1px solid var(--border)' },
-  '.cm-search': { fontFamily: 'var(--font-sans)', fontSize: '12.5px', padding: '6px 8px' },
+  '.cm-search': { fontFamily: 'var(--font-sans)', fontSize: '13px', padding: '6px 8px' },
   '.cm-search input, .cm-search button': { font: 'inherit', borderRadius: '4px' },
   '.cm-textfield': { border: '1px solid var(--input)', backgroundColor: 'var(--background)', padding: '2px 6px' },
   '.cm-button': { backgroundImage: 'none', backgroundColor: 'var(--card)', border: '1px solid var(--input)', padding: '2px 8px' },

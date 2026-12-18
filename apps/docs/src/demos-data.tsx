@@ -148,7 +148,7 @@ function ActionMenuDemo() {
           </div>
         </ActionContextMenu>
       ))}
-      <div className="px-2 py-1.5 text-[11.5px] text-faint">Right-click a row, or use its ⋯ button.</div>
+      <div className="px-2 py-1.5 text-[12px] text-faint">Right-click a row, or use its ⋯ button</div>
     </div>
   );
 }
@@ -167,7 +167,7 @@ function IconDemo() {
           <NamedIcon icon={icon} />
         </Button>
       </IconPicker>
-      <span className="font-mono text-[11.5px] text-muted-foreground">{icon ?? 'null'}</span>
+      <span className="font-mono text-[12px] text-muted-foreground">{icon ?? 'null'}</span>
     </div>
   );
 }

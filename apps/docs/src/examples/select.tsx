@@ -77,7 +77,7 @@ export function InForm() {
           <option value="fr">Français</option>
         </Select>
       </Field>
-      <Field label="Week starts on" hint="Used in calendars and date pickers.">
+      <Field label="Week starts on" hint="Used in calendars and date pickers">
         <Select value={week} onChange={(e) => setWeek(e.target.value)}>
           <option value="monday">Monday</option>
           <option value="sunday">Sunday</option>

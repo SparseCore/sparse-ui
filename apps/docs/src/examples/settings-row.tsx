@@ -16,8 +16,8 @@ export function Appearance() {
   const [size, setSize] = useState('default');
   const [compact, setCompact] = useState(false);
   return (
-    <SettingsSection title="Appearance" description="How the app looks on this device." className="w-full max-w-2xl">
-      <SettingsRow label="Theme" hint="Follows the system by default.">
+    <SettingsSection title="Appearance" description="How the app looks on this device" className="w-full max-w-2xl">
+      <SettingsRow label="Theme" hint="Follows the system by default">
         <ThemeSwitch />
       </SettingsRow>
       <SettingsRow label="Text size">
@@ -32,7 +32,7 @@ export function Appearance() {
           ]}
         />
       </SettingsRow>
-      <SettingsRow label="Compact rows" hint="Fits more rows on screen in lists and tables.">
+      <SettingsRow label="Compact rows" hint="Fits more rows on screen in lists and tables">
         <Switch label="Compact rows" checked={compact} onChange={setCompact} />
       </SettingsRow>
     </SettingsSection>
@@ -47,13 +47,13 @@ export function Notifications() {
   const [digest, setDigest] = useState('weekly');
   return (
     <SettingsSection title="Notifications" className="w-full max-w-2xl">
-      <SettingsRow label="Mentions" hint="When someone writes @you in a page or comment.">
+      <SettingsRow label="Mentions" hint="When someone writes @you in a page or comment">
         <Switch label="Mentions" checked={mentions} onChange={setMentions} />
       </SettingsRow>
-      <SettingsRow label="Due date reminders" hint="A day before a task you own is due.">
+      <SettingsRow label="Due date reminders" hint="A day before a task you own is due">
         <Switch label="Due date reminders" checked={reminders} onChange={setReminders} />
       </SettingsRow>
-      <SettingsRow label="Email summary" hint="What changed in your workspace.">
+      <SettingsRow label="Email summary" hint="What changed in your workspace">
         <Select aria-label="Email summary" value={digest} onChange={(e) => setDigest(e.target.value)} className="w-40">
           <option value="never">Never</option>
           <option value="daily">Daily</option>
@@ -72,14 +72,14 @@ export function Profile() {
   const [title, setTitle] = useState('Office manager');
   const save = () => toast('Profile saved');
   return (
-    <SettingsSection title="Profile" description="Shown to people in your workspace." className="w-full max-w-2xl">
+    <SettingsSection title="Profile" description="Shown to people in your workspace" className="w-full max-w-2xl">
       <SettingsRow label="Name">
         <Input aria-label="Name" value={name} onChange={(e) => setName(e.target.value)} onBlur={save} className="md:w-64" />
       </SettingsRow>
-      <SettingsRow label="Job title" hint="Optional.">
+      <SettingsRow label="Job title" hint="Optional">
         <Input aria-label="Job title" value={title} onChange={(e) => setTitle(e.target.value)} onBlur={save} placeholder="Job title" className="md:w-64" />
       </SettingsRow>
-      <SettingsRow label="Email" hint="Ask an admin to change it.">
+      <SettingsRow label="Email" hint="Ask an admin to change it">
         <Input aria-label="Email" value="mara@northwind.example" readOnly disabled className="md:w-64" />
       </SettingsRow>
     </SettingsSection>
@@ -97,12 +97,12 @@ export function DangerZone() {
   };
   return (
     <SettingsSection title="Danger zone" className="w-full max-w-2xl">
-      <SettingsRow label="Sign out everywhere" hint="Ends every session except this one.">
+      <SettingsRow label="Sign out everywhere" hint="Ends every session except this one">
         <Button onClick={() => toast('Signed out of 3 other sessions')}>
           <LogOut /> Sign out
         </Button>
       </SettingsRow>
-      <SettingsRow label="Delete workspace" hint="Removes every page, file and member." danger>
+      <SettingsRow label="Delete workspace" hint="Removes every page, file and member" danger>
         <Button variant="danger" onClick={remove}>
           <Trash2 /> Delete workspace
         </Button>
@@ -120,7 +120,7 @@ export function FullPage() {
   const toast = useToast();
   return (
     <div className="w-full max-w-2xl space-y-6">
-      <div className="font-heading text-[14px] font-bold">Settings</div>
+      <div className="font-heading text-[14px]">Settings</div>
       <SettingsSection title="General">
         <SettingsRow label="Theme">
           <ThemeSwitch />
@@ -132,14 +132,14 @@ export function FullPage() {
           </Select>
         </SettingsRow>
       </SettingsSection>
-      <SettingsSection title="Data" description="Stored on this device and synced to your account.">
+      <SettingsSection title="Data" description="Stored on this device and synced to your account">
         <SettingsRow label="Sync on start">
           <Switch label="Sync on start" checked={sync} onChange={setSync} />
         </SettingsRow>
-        <SettingsRow label="Usage statistics" hint="Anonymous counts of which features are used.">
+        <SettingsRow label="Usage statistics" hint="Anonymous counts of which features are used">
           <Switch label="Usage statistics" checked={analytics} onChange={setAnalytics} />
         </SettingsRow>
-        <SettingsRow label="Export" hint="All pages as Markdown in one zip file.">
+        <SettingsRow label="Export" hint="All pages as Markdown in one zip file">
           <Button onClick={() => toast('Export started')}>
             <Download /> Export data
           </Button>

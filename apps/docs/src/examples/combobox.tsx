@@ -137,11 +137,11 @@ export function InForm() {
       className="grid w-72 gap-3"
       onSubmit={(e) => {
         e.preventDefault();
-        if (!country) return toast('Choose a country to see the tax rules.', 'error');
+        if (!country) return toast('Choose a country to see the tax rules', 'error');
         toast(`Billing country set to ${COUNTRIES.find((c) => c.value === country)?.label}`);
       }}
     >
-      <Field label="Billing country" hint="Decides the tax on your invoices.">
+      <Field label="Billing country" hint="Decides the tax on your invoices">
         <Combobox options={COUNTRIES} value={country} onChange={setCountry} placeholder="Choose a country" emptyText="No country by that name." aria-label="Billing country" />
       </Field>
       <div>

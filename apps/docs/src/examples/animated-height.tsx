@@ -19,11 +19,11 @@ export function Disclosure() {
       </button>
       <AnimatedHeight>
         {open && (
-          <dl className="grid grid-cols-[100px_1fr] gap-y-1.5 border-t border-border px-3 py-2.5 text-[12.5px]">
+          <dl className="grid grid-cols-[100px_1fr] gap-y-1.5 border-t border-border px-3 py-2.5 text-[13px]">
             <dt className="text-muted-foreground">Carrier</dt>
             <dd>DHL Express</dd>
             <dt className="text-muted-foreground">Tracking</dt>
-            <dd className="font-mono text-[11.5px]">JD014600006281</dd>
+            <dd className="font-mono text-[12px]">JD014600006281</dd>
             <dt className="text-muted-foreground">Arrives</dt>
             <dd>18 Dec 2026</dd>
           </dl>
@@ -70,7 +70,7 @@ export function Advanced() {
       <AnimatedHeight>
         {advanced && (
           <div className="space-y-3 pb-0.5">
-            <Field label="Webhook URL" hint="We POST every change here.">
+            <Field label="Webhook URL" hint="We POST every change here">
               <Input placeholder="https://" />
             </Field>
             <Field label="Retention, days">
@@ -106,7 +106,7 @@ export function TabPanels() {
         ]}
       />
       <AnimatedHeight>
-        <ul className="space-y-1 py-2.5 text-[12.5px]">
+        <ul className="space-y-1 py-2.5 text-[13px]">
           {PANELS[tab]!.map((line) => (
             <li key={line} className="truncate">
               {line}

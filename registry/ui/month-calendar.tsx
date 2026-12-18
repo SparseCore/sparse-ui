@@ -59,7 +59,7 @@ export function MonthCalendar({ items, onOpen, onMove, onAdd, compact, header, w
   return (
     <div className="flex min-h-0 flex-col">
       <div className="mb-2 flex h-8 items-center gap-1">
-        <h3 className="mr-2 font-heading text-[14px] font-bold tabular-nums">
+        <h3 className="mr-2 font-heading text-[14px] tabular-nums">
           {MONTHS[cursor.getMonth()]} {cursor.getFullYear()}
         </h3>
         <Button variant="ghost" size="icon" aria-label="Previous month" onClick={() => shift(-1)}>
@@ -75,7 +75,7 @@ export function MonthCalendar({ items, onOpen, onMove, onAdd, compact, header, w
       </div>
       <div className="grid grid-cols-7 overflow-hidden rounded-lg border border-border">
         {DAYS.map((d) => (
-          <div key={d} className="flex h-7 items-center border-b border-border bg-muted/60 px-2 text-[11.5px] font-medium text-faint">
+          <div key={d} className="flex h-7 items-center border-b border-border bg-muted/60 px-2 text-[12px] font-medium text-faint">
             {d}
           </div>
         ))}
@@ -111,7 +111,7 @@ export function MonthCalendar({ items, onOpen, onMove, onAdd, compact, header, w
               <div className="flex h-5 items-center gap-1">
                 <span
                   className={cn(
-                    'flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11.5px] tabular-nums',
+                    'flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[12px] tabular-nums',
                     key === today ? 'bg-signal font-semibold text-white dark:text-black' : inMonth ? 'text-muted-foreground' : 'text-faint',
                   )}
                 >
@@ -136,7 +136,7 @@ export function MonthCalendar({ items, onOpen, onMove, onAdd, compact, header, w
                   onDragEnd={() => (setDrag(null), setOver(null))}
                   onClick={() => onOpen(it)}
                   title={it.title}
-                  className={cn('flex h-5 w-full min-w-0 items-center gap-1 rounded px-1 text-left text-[11.5px] hover:brightness-110', it.tone ?? 'bg-hover text-foreground', it.done && 'line-through opacity-60', drag?.id === it.id && 'opacity-40')}
+                  className={cn('flex h-5 w-full min-w-0 items-center gap-1 rounded px-1 text-left text-[12px] hover:brightness-110', it.tone ?? 'bg-hover text-foreground', it.done && 'line-through opacity-60', drag?.id === it.id && 'opacity-40')}
                 >
                   {it.icon}
                   <span className="truncate">{it.title || 'Untitled'}</span>

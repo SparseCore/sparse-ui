@@ -79,7 +79,7 @@ export function ClickToFilter() {
         ))}
         {!shown.length && (
           <Empty icon={SearchX} title="No pages with this tag">
-            Clear the filter to see all pages.
+            Clear the filter to see all pages
           </Empty>
         )}
       </div>
@@ -99,7 +99,7 @@ export function InHeader() {
   const [tags, setTags] = useState(['research']);
   return (
     <div className="w-[28rem] space-y-1.5 rounded-lg border border-border bg-card p-4">
-      <div className="font-heading text-[16px] font-bold">Interview notes, Lisbon</div>
+      <div className="font-heading text-[16px]">Interview notes, Lisbon</div>
       <div className="text-[12px] text-muted-foreground">Edited 3 min ago by Mara Quist</div>
       <TagEditor tags={tags} onChange={setTags} suggestions={SUGGESTIONS} />
     </div>

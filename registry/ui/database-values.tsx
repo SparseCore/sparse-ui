@@ -180,7 +180,7 @@ export function PropValueView({ def, value }: { def: PropDef; value: PropValue |
 
 /** An inline value editor. `onChange(null)` clears the value; new options go to `onOptions`. */
 export function PropEditor({ def, value, onChange, onOptions, className }: { def: PropDef; value: PropValue | undefined; onChange(v: PropValue): void; onOptions(o: SelectOption[]): void; className?: string }) {
-  const base = cn('flex h-8 min-w-0 w-full items-center rounded-md px-2 text-left text-[13px] hover:bg-hover', className);
+  const base = cn('flex h-8 min-w-0 w-full items-center rounded-lg px-2 text-left text-[13px] hover:bg-hover', className);
   switch (def.kind) {
     case 'checkbox':
       return (
@@ -271,7 +271,7 @@ function OptionPicker({ def, value, onChange, onOptions, className }: { def: Pro
         {chosen.length ? <PropValueView def={def} value={multi ? chosen : chosen[0]} /> : <span className="text-faint">Empty</span>}
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align="start" sideOffset={4} collisionPadding={8} className="z-50 w-60 rounded-lg border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
+        <Popover.Content align="start" sideOffset={4} collisionPadding={8} className="z-50 w-60 rounded-xl border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
           <input
             autoFocus
             value={q}
@@ -285,17 +285,17 @@ function OptionPicker({ def, value, onChange, onOptions, className }: { def: Pro
               }
             }}
             placeholder={def.kind === 'status' ? 'Find a status' : 'Find or create an option'}
-            className="mb-1 h-8 w-full rounded-md border border-input bg-card px-2 outline-none placeholder:text-faint focus:border-ring"
+            className="mb-1 h-8 w-full rounded-lg border border-input bg-card px-2 outline-none placeholder:text-faint focus:border-ring"
           />
           <div className="max-h-64 overflow-auto">
             {shown.map((o) => (
-              <button type="button" key={o.name} onClick={() => pick(o.name)} className="flex h-8 w-full items-center gap-2 rounded-md px-2 hover:bg-hover">
+              <button type="button" key={o.name} onClick={() => pick(o.name)} className="flex h-8 w-full items-center gap-2 rounded-lg px-2 hover:bg-hover">
                 <Pill tone={o.color}>{o.name}</Pill>
                 {chosen.includes(o.name) && <Check className="ml-auto size-3.5 text-signal" />}
               </button>
             ))}
             {q.trim() && !exact && (
-              <button type="button" onClick={create} className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-muted-foreground hover:bg-hover">
+              <button type="button" onClick={create} className="flex h-8 w-full items-center gap-2 rounded-lg px-2 text-muted-foreground hover:bg-hover">
                 Create <Pill tone={nextTone(def.options.length)}>{q.trim()}</Pill>
               </button>
             )}

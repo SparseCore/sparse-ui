@@ -75,7 +75,7 @@ export function Multiple() {
           { value: 'code', label: 'Code', icon: <Code /> },
         ]}
       />
-      <span className="text-[11.5px] text-faint">{marks.length ? marks.join(', ') : 'Plain text'}</span>
+      <span className="text-[12px] text-faint">{marks.length ? marks.join(', ') : 'Plain text'}</span>
     </div>
   );
 }
@@ -110,7 +110,7 @@ export function Controlled() {
   return (
     <div className="w-64 space-y-2">
       <div className="flex items-center justify-between">
-        <span className="text-[11.5px] text-faint">Today</span>
+        <span className="text-[12px] text-faint">Today</span>
         <ToggleGroup
           value={unit}
           onValueChange={setUnit}

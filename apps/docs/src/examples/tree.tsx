@@ -119,7 +119,7 @@ export function RightClickMenu() {
   return (
     <div className="w-64 rounded-lg border border-border bg-sidebar p-1.5">
       <Tree nodes={PAGES} wrapRow={(n, row) => <ActionContextMenu actions={actionsFor(n)}>{row}</ActionContextMenu>} />
-      <p className="px-2 pt-1.5 text-[11.5px] text-faint">Right-click a row.</p>
+      <p className="px-2 pt-1.5 text-[12px] text-faint">Right-click a row</p>
     </div>
   );
 }

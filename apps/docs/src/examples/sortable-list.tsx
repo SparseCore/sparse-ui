@@ -52,7 +52,7 @@ export function WithDetails() {
       itemClassName="border-b border-border px-1 last:border-b-0"
       renderItem={(s, i) => (
         <div className="flex h-8 items-center gap-2 pr-1">
-          <span className="w-4 text-right font-mono text-[11.5px] tabular-nums text-faint">{i + 1}</span>
+          <span className="w-4 text-right font-mono text-[12px] tabular-nums text-faint">{i + 1}</span>
           <span className="min-w-0 flex-1 truncate">{s.title}</span>
           <span className="text-[12px] text-faint">{s.owner}</span>
         </div>
@@ -79,7 +79,7 @@ export function Keyboard() {
         renderItem={(s) => s.title}
         itemClassName="px-1"
       />
-      <div aria-live="polite" className="text-[11.5px] text-faint">
+      <div aria-live="polite" className="text-[12px] text-faint">
         {said}
       </div>
     </div>
@@ -158,7 +158,7 @@ export function AddRemove() {
           />
         ) : (
           <Empty icon={ListOrdered} title="No steps">
-            Add the first step below.
+            Add the first step below
           </Empty>
         )}
       </div>
@@ -183,7 +183,7 @@ export function AddRemove() {
 export function Locked() {
   return (
     <div className="w-80 space-y-1.5">
-      <div className="flex items-center gap-1.5 text-[11.5px] text-faint">
+      <div className="flex items-center gap-1.5 text-[12px] text-faint">
         <Lock className="size-3" /> The order is locked while the release runs.
       </div>
       <SortableList items={STEPS.slice(0, 3)} getId={(s) => s.id} onReorder={() => {}} disabled renderItem={(s) => s.title} itemClassName="px-2" />

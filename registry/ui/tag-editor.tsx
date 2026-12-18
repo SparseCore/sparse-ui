@@ -80,11 +80,11 @@ export function TagEditor({
             if (!o) (setQ(''), setHi(0));
           }}
         >
-          <Popover.Trigger className="flex h-6 items-center gap-1 rounded-md px-1.5 text-[12.5px] text-faint outline-none hover:bg-hover hover:text-muted-foreground data-[state=open]:bg-hover">
+          <Popover.Trigger className="flex h-6 items-center gap-1 rounded-md px-1.5 text-[13px] text-faint outline-none hover:bg-hover hover:text-muted-foreground data-[state=open]:bg-hover">
             <Plus className="size-3.5" /> {tags.length ? 'Tag' : 'Add tag'}
           </Popover.Trigger>
           <Popover.Portal>
-            <Popover.Content align="start" sideOffset={4} collisionPadding={8} className="z-50 w-64 rounded-lg border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
+            <Popover.Content align="start" sideOffset={4} collisionPadding={8} className="z-50 w-64 rounded-xl border border-border bg-popover p-1 text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
               <input
                 autoFocus
                 aria-label="Tag name"
@@ -100,7 +100,7 @@ export function TagEditor({
                   } else if (e.key === 'Backspace' && !q && tags.length) void remove(tags[tags.length - 1]!);
                 }}
                 placeholder="Find or create a tag"
-                className="mb-1 h-8 w-full rounded-md border border-input bg-card px-2 outline-none placeholder:text-faint focus:border-ring"
+                className="mb-1 h-8 w-full rounded-lg border border-input bg-card px-2 outline-none placeholder:text-faint focus:border-ring"
               />
               <div className="max-h-64 overflow-auto">
                 {items.map((it, i) => (
@@ -109,11 +109,11 @@ export function TagEditor({
                     key={`${it.name}-${it.create ? 'new' : 'old'}`}
                     onMouseEnter={() => setHi(i)}
                     onClick={() => add(it.name)}
-                    className={cn('flex h-8 w-full items-center gap-2 rounded-md px-2 text-left', i === hi && 'bg-hover')}
+                    className={cn('flex h-8 w-full items-center gap-2 rounded-lg px-2 text-left', i === hi && 'bg-hover')}
                   >
                     {it.create && <span className="text-muted-foreground">Create</span>}
                     <TagPill tag={it.name} />
-                    {it.count !== undefined && <span className="ml-auto text-[11.5px] tabular-nums text-faint">{it.count}</span>}
+                    {it.count !== undefined && <span className="ml-auto text-[12px] tabular-nums text-faint">{it.count}</span>}
                   </button>
                 ))}
                 {!items.length && <div className="px-2 py-2 text-faint">{q ? 'Use letters, digits, - _ or /.' : 'No other tags yet. Type to create one.'}</div>}

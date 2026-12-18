@@ -65,7 +65,7 @@ export function TagFilter() {
           <TagPill key={t} tag={t} active={active === t} onClick={() => setActive(active === t ? undefined : t)} />
         ))}
       </div>
-      <div className="text-[11.5px] text-faint">{active ? `Showing documents tagged ${active}` : 'Showing all documents'}</div>
+      <div className="text-[12px] text-faint">{active ? `Showing documents tagged ${active}` : 'Showing all documents'}</div>
     </div>
   );
 }

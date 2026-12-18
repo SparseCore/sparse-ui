@@ -100,7 +100,7 @@ export function LongLabel() {
         2 Feb 2031
       </Prop>
       <Prop icon={Hash} label="Customer reference number">
-        <span className="font-mono text-[11.5px]">CR-20931</span>
+        <span className="font-mono text-[12px]">CR-20931</span>
       </Prop>
     </div>
   );

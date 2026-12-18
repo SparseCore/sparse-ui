@@ -198,7 +198,7 @@ export function Autosave() {
             Saved {relative(saved.at)}
           </Pill>
         )}
-        <span className="text-[11.5px] tabular-nums text-faint">{text.length.toLocaleString()} characters</span>
+        <span className="text-[12px] tabular-nums text-faint">{text.length.toLocaleString()} characters</span>
         <Button className="ml-auto" size="sm" variant="ghost" disabled={!dirty} onClick={() => ref.current?.setValue(saved.text)}>
           <RotateCcw /> Revert
         </Button>

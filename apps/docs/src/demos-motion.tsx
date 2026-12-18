@@ -37,7 +37,7 @@ function NumberDemo() {
         <Button size="sm" onClick={shake}>
           <Shuffle /> New numbers
         </Button>
-        <Note>Width stays put while it counts: the digits are tabular.</Note>
+        <Note>Width stays put while it counts: the digits are tabular</Note>
       </div>
     </div>
   );
@@ -99,7 +99,7 @@ function ListDemo() {
             </div>
           )}
         />
-        {visible.length === 0 && <div className="p-4 text-center text-[12.5px] text-faint">Nothing left to do.</div>}
+        {visible.length === 0 && <div className="p-4 text-center text-[13px] text-faint">Nothing left to do</div>}
       </div>
     </div>
   );
@@ -128,7 +128,7 @@ function HeightDemo() {
           </div>
         )}
       </AnimatedHeight>
-      <Note>The fields below move down smoothly instead of jumping.</Note>
+      <Note>The fields below move down smoothly instead of jumping</Note>
     </div>
   );
 }
@@ -159,7 +159,7 @@ function TabsDemo() {
           { value: 'board', label: 'Board', icon: <Columns3 /> },
         ]}
       />
-      <Note>Arrow keys move between tabs, as in Tabs.</Note>
+      <Note>Arrow keys move between tabs, as in Tabs</Note>
     </div>
   );
 }

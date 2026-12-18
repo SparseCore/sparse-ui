@@ -37,7 +37,7 @@ export function LiveSearch() {
               <FileText className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
               <div className="min-w-0">
                 <Highlight className="block truncate text-[13px]" text={p.title} terms={terms} />
-                <Highlight className="block truncate text-[12.5px] text-muted-foreground" text={p.excerpt} terms={terms} />
+                <Highlight className="block truncate text-[13px] text-muted-foreground" text={p.excerpt} terms={terms} />
               </div>
             </div>
           ))}

@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 
 /* An inline message in the page: a tip, a warning about what an action does, an error that stays.
    For a passing result use a toast; for a question that blocks, a Dialog.
-   <Callout tone="warning" title="This deletes 12 rows">They go to the trash for 30 days.</Callout> */
+   <Callout tone="warning" title="This deletes 12 rows">They go to the trash for 30 days</Callout> */
 
 const TONE: Record<'note' | 'tip' | 'warning' | 'danger', { box: string; icon: LucideIcon; text: string }> = {
   note: { box: 'bg-blue-soft', icon: Info, text: 'text-blue' },

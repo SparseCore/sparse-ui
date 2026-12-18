@@ -14,7 +14,7 @@ export function Collapsible({ title, count, actions, defaultOpen = true, open: o
   return (
     <C.Root open={open} onOpenChange={(v) => (onOpenChange ? onOpenChange(v) : setOwn(v))} className={className}>
       <div className="group flex h-7 items-center gap-1">
-        <C.Trigger className="flex h-7 min-w-0 flex-1 items-center gap-1 rounded-md px-1 text-left text-[12.5px] font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40">
+        <C.Trigger className="flex h-7 min-w-0 flex-1 items-center gap-1 rounded-md px-1 text-left text-[13px] font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40">
           <ChevronRight className={cn('size-3.5 shrink-0 text-faint transition-transform', open && 'rotate-90')} />
           <span className="truncate">{title}</span>
           {count !== undefined && <span className="text-faint">{count}</span>}

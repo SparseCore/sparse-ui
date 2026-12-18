@@ -3,7 +3,7 @@
   "name": "kbd",
   "type": "registry:ui",
   "title": "Kbd",
-  "description": "10.5px key hint. One key per Kbd.",
+  "description": "11px key hint. One key per Kbd.",
   "registryDependencies": [
     "@sparse/utils"
   ],
@@ -11,7 +11,7 @@
     {
       "path": "registry/ui/kbd.tsx",
       "type": "registry:ui",
-      "content": "import type { ReactNode } from 'react';\nimport { cn } from '@/lib/utils';\n\n/** A key hint. One key per Kbd: <Kbd>{modKey}</Kbd><Kbd>K</Kbd>. */\nexport function Kbd({ children, className }: { children: ReactNode; className?: string }) {\n  return (\n    <kbd className={cn('inline-flex h-[18px] min-w-[18px] items-center justify-center rounded border border-border bg-card px-1 font-sans text-[10.5px] font-medium text-muted-foreground', className)}>\n      {children}\n    </kbd>\n  );\n}\n"
+      "content": "import type { ReactNode } from 'react';\nimport { cn } from '@/lib/utils';\n\n/** A key hint. One key per Kbd: <Kbd>{modKey}</Kbd><Kbd>K</Kbd>. */\nexport function Kbd({ children, className }: { children: ReactNode; className?: string }) {\n  return (\n    <kbd className={cn('inline-flex h-[18px] min-w-[18px] items-center justify-center rounded border border-border bg-card px-1 font-sans text-[11px] font-medium text-muted-foreground', className)}>\n      {children}\n    </kbd>\n  );\n}\n"
     }
   ],
   "docs": "import { Kbd } from '@/components/ui/kbd';\nimport { modKey } from '@/lib/utils';\n\n<Kbd>{modKey}</Kbd><Kbd>K</Kbd>",

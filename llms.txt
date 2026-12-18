@@ -15,17 +15,17 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog â
 
 - button: Variants primary (signal, one per view), default (bordered), ghost (toolbars, icons), subtle, danger. Sizes sm h-7 (default), md h-8, icon 28px, icon-sm 24px. `loading` keeps the label, shows a spinner and disables it.
 - input: h-8 13px field on card background with a ring focus. Exports fieldClass for custom triggers.
-- field: Form field wrapper: 12px label above, 11.5px faint hint below.
+- field: Form field wrapper: 12px label above, 12px faint hint below.
 - select: Themed popover select with the API of a native <select> (value, onChange(e), <option> children). Never the OS list.
 - checkbox: 16px Radix checkbox, signal fill when checked, minus for indeterminate.
 - switch: 32Ã—18 toggle, signal when on. label is the accessible name.
-- kbd: 10.5px key hint. One key per Kbd.
+- kbd: 11px key hint. One key per Kbd.
 - tooltip: Inverted 12px tooltip after 350ms. Wrap the app once in TooltipProvider.
 - pill: h-5 soft status pill in a meaningful tone, plus #tag pills with a stable hashed colour.
 - highlight: Marks search terms in text with an amber tint.
 - prop: Notion-style property row: icon + 128px label, then value chips or an inline editor.
 - empty: Empty state: 32px faint icon, title, one sentence saying what to do next. `framed`: a dashed card over a faint dot grid, where the list would be a card.
-- section-label: h-6 11.5px faint group label with an optional right-side action.
+- section-label: h-6 12px faint group label with an optional right-side action.
 - card: The surface for one thing: rounded-xl, hairline border, shadow-xs. `lift` raises it 1px with a soft shadow on hover, for cards with actions. `as` sets the tag (div, article, section, li).
 - dialog: Modal at top 12%, rounded-xl, 14px Space Mono title, ghost close button. DialogActions for the button row.
 - menu: Dropdown menu: h-8 items with muted icons, shortcuts, check items, labels, separators, submenus, danger items.

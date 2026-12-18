@@ -21,7 +21,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode; onHome(): vo
       <div className="flex h-full flex-col items-center justify-center gap-3 p-8 text-center">
         <CircleAlert className="size-8 text-red" strokeWidth={1.5} />
         <div className="text-[14px] font-medium">This screen hit an error</div>
-        <pre className="max-w-xl whitespace-pre-wrap rounded-md bg-muted p-3 text-left font-mono text-[11.5px] text-muted-foreground">{this.state.error.message}</pre>
+        <pre className="max-w-xl whitespace-pre-wrap rounded-md bg-muted p-3 text-left font-mono text-[12px] text-muted-foreground">{this.state.error.message}</pre>
         <Button onClick={this.props.onHome}>Go home</Button>
       </div>
     );

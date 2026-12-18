@@ -39,8 +39,8 @@ interface Base {
 export type ComboboxProps = Base &
   ({ multiple?: false; value: string | null; onChange(value: string | null): void } | { multiple: true; value: string[]; onChange(value: string[]): void });
 
-const groupClass = '[&_[cmdk-group-heading]]:flex [&_[cmdk-group-heading]]:h-6 [&_[cmdk-group-heading]]:items-center [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:text-[11.5px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-faint';
-const itemClass = 'flex h-8 cursor-default select-none items-center gap-2 rounded-md px-2 outline-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-hover [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground';
+const groupClass = '[&_[cmdk-group-heading]]:flex [&_[cmdk-group-heading]]:h-6 [&_[cmdk-group-heading]]:items-center [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:text-[12px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-faint';
+const itemClass = 'flex h-8 cursor-default select-none items-center gap-2 rounded-lg px-2 outline-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-hover [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground';
 
 export function Combobox(props: ComboboxProps) {
   const { options, placeholder = 'Choose', searchPlaceholder = 'Search', emptyText = 'No matches.', onCreate, disabled, className } = props;
@@ -109,7 +109,7 @@ export function Combobox(props: ComboboxProps) {
         <ChevronsUpDown className="size-3.5 shrink-0 text-muted-foreground" />
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content align="start" sideOffset={4} collisionPadding={8} className="z-50 w-[max(var(--radix-popover-trigger-width),240px)] rounded-lg border border-border bg-popover text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
+        <Popover.Content align="start" sideOffset={4} collisionPadding={8} className="z-50 w-[max(var(--radix-popover-trigger-width),240px)] rounded-xl border border-border bg-popover text-[13px] shadow-lg animate-in fade-in zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=closed]:zoom-out-95 data-[state=closed]:duration-100">
           <Command loop>
             <Command.Input
               value={query}
@@ -129,7 +129,7 @@ export function Combobox(props: ComboboxProps) {
                     <Command.Item key={o.value} value={`${o.label} ${o.value}`} keywords={o.keywords} disabled={o.disabled} onSelect={() => pick(o.value)} className={itemClass}>
                       {o.icon}
                       <span className="min-w-0 flex-1 truncate">{o.label}</span>
-                      {o.detail && <span className="shrink-0 text-[11.5px] text-faint">{o.detail}</span>}
+                      {o.detail && <span className="shrink-0 text-[12px] text-faint">{o.detail}</span>}
                       <Check className={cn('!size-3.5 !text-signal', !chosen.includes(o.value) && 'invisible')} />
                     </Command.Item>
                   ))}
