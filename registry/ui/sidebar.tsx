@@ -40,17 +40,17 @@ export function NavSection({ title, children, initiallyOpen = true }: { title: s
   );
 }
 
-/** h-12 workspace header with a signal-coloured square logo and a menu. */
+/** h-12 workspace header: a signal-coloured logo tile, the name in Inter 14 medium (a wordmark, not a title) and a menu. */
 export function WorkspaceHeader({ name, detail, icon: Icon, menu }: { name: string; detail: string; icon: LucideIcon; menu: { label: string; icon: LucideIcon; onSelect(): void }[] }) {
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger className="flex h-12 w-full items-center gap-2 px-3 text-left outline-none hover:bg-hover">
-        <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-signal text-white dark:text-black">
-          <Icon className="size-3.5" />
+      <DropdownMenu.Trigger className="flex h-12 w-full items-center gap-2.5 px-3 text-left outline-none hover:bg-hover">
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-signal text-white dark:text-black">
+          <Icon className="size-4" />
         </span>
-        <div className="min-w-0 flex-1 leading-tight">
-          <div className="truncate font-heading text-[13px]">{name}</div>
-          <div className="truncate text-[11px] text-muted-foreground">{detail}</div>
+        <div className="min-w-0 flex-1">
+          <div className="truncate text-[14px] font-medium leading-5">{name}</div>
+          <div className="truncate text-[12px] leading-4 text-muted-foreground">{detail}</div>
         </div>
         <ChevronsUpDown className="size-3.5 shrink-0 text-faint" />
       </DropdownMenu.Trigger>
