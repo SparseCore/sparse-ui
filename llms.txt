@@ -26,7 +26,7 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog â
 - prop: Notion-style property row: icon + 128px label, then value chips or an inline editor.
 - empty: Empty state: 32px faint icon, title, one sentence saying what to do next. `framed`: a dashed card over a faint dot grid, where the list would be a card.
 - section-label: h-6 12px faint group label with an optional right-side action.
-- card: The surface for one thing: rounded-xl, hairline border, shadow-xs. `lift` raises it 1px with a soft shadow on hover, for cards with actions. `as` sets the tag (div, article, section, li).
+- card: The surface for one thing: rounded-xl, hairline border, no shadow. `lift` raises it 1px with a soft shadow on hover, for cards with actions. `notch` curves a corner in around a round NotchBadge (done, trend, count, owner, or a button that acts on the card). `as` sets the tag.
 - dialog: Modal at top 12%, rounded-xl, 14px font-heading title, ghost close button. DialogActions for the button row.
 - menu: Dropdown menu: h-8 items with muted icons, shortcuts, check items, labels, separators, submenus, danger items.
 - popover: Floating card on a trigger (288px default width), popover background, hairline border.

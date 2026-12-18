@@ -343,9 +343,10 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "The surface for one thing: rounded-xl, hairline border, shadow-xs. `lift` raises it 1px with a soft shadow on hover, for cards with actions. `as` sets the tag (div, article, section, li).",
+      "description": "The surface for one thing: rounded-xl, hairline border, no shadow. `lift` raises it 1px with a soft shadow on hover, for cards with actions. `notch` curves a corner in around a round NotchBadge (done, trend, count, owner, or a button that acts on the card). `as` sets the tag.",
       "registryDependencies": [
-        "utils"
+        "utils",
+        "pill"
       ],
       "files": [
         {
@@ -353,7 +354,7 @@
           "type": "registry:ui"
         }
       ],
-      "docs": "import { Card } from '@/components/ui/card';\n\n<Card as=\"article\" className=\"p-4\">…</Card>\n<Card as=\"li\" lift className=\"p-4\">… <Button>Subscribe</Button></Card>\n// Many rows stay one bordered list (rounded-lg divide-y), not a stack of cards.",
+      "docs": "import { Card } from '@/components/ui/card';\n\n<Card as=\"article\" className=\"p-4\">…</Card>\n<Card as=\"li\" lift className=\"p-4\">… <Button>Subscribe</Button></Card>\n// Many rows stay one bordered list (rounded-lg divide-y), not a stack of cards.\n\n// Notch: the card curves in around a badge on a corner; the border follows the curve. Leave room around the\n// card (half the badge hangs outside) and pad the content clear of the curve (pl-7 for the default 32px badge).\nimport { Card, NotchBadge } from '@/components/ui/card';\n<Card notch={<NotchBadge tone=\"green\" solid label=\"Done\"><Check /></NotchBadge>} className=\"py-3 pl-7 pr-4\">…</Card>\n<Card notchCorner=\"top-right\" notch={<NotchBadge tone=\"purple\" label=\"Mara Quill\">MQ</NotchBadge>}>…</Card>\n<Card notch={<NotchBadge label=\"Add a file\" onClick={add}><Plus /></NotchBadge>}>…</Card>\n// notchSize (badge px, 32) and notchGap (px, 4) set the cut. One or two notched cards per view.",
       "categories": [
         "primitive"
       ]

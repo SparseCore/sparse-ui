@@ -26,7 +26,7 @@ Install: `pnpm dlx sparse-ui init`, then `pnpm dlx sparse-ui add button dialog �
 - prop: Notion-style property row: icon + 128px label, then value chips or an inline editor.
 - empty: Empty state: 32px faint icon, title, one sentence saying what to do next. `framed`: a dashed card over a faint dot grid, where the list would be a card.
 - section-label: h-6 12px faint group label with an optional right-side action.
-- card: The surface for one thing: rounded-xl, hairline border, shadow-xs. `lift` raises it 1px with a soft shadow on hover, for cards with actions. `as` sets the tag (div, article, section, li).
+- card: The surface for one thing: rounded-xl, hairline border, no shadow. `lift` raises it 1px with a soft shadow on hover, for cards with actions. `notch` curves a corner in around a round NotchBadge (done, trend, count, owner, or a button that acts on the card). `as` sets the tag.
 - dialog: Modal at top 12%, rounded-xl, 14px font-heading title, ghost close button. DialogActions for the button row.
 - menu: Dropdown menu: h-8 items with muted icons, shortcuts, check items, labels, separators, submenus, danger items.
 - popover: Floating card on a trigger (288px default width), popover background, hairline border.
@@ -182,8 +182,12 @@ Six sizes only, no half pixels: 11, 12, 13, 14, 16, 20.
   menu; `rounded-xl` 12px for cards (`<Card>`, `<Stat>`), menus, popovers, toasts and dialogs.
 - Spacing on the 4px grid (2px nudges inside small controls). An odd value stays only when it exactly fits, such as
   a 31px bar inside a 32px header with a 1px border.
-- `border-border` hairlines everywhere. Shadows: `shadow-xs` on controls and cards, `shadow-md` only as the hover
-  lift of a card with actions (`<Card lift>`), `shadow-lg`/`shadow-xl` on floating layers.
+- `border-border` hairlines everywhere. Shadows: none on in-page cards, `shadow-xs` on controls, `shadow-md` only
+  as the hover lift of a card with actions (`<Card lift>`), `shadow-lg`/`shadow-xl` (one soft float shadow) on
+  floating layers.
+- Notched card (`<Card notch={<NotchBadge …/>}>`): only when the badge says something about that card (done, a
+  trend, an unread count, the owner) or is a button that acts on it. One or two per view, never every card in a
+  grid. Solid badge for news (done, unread), soft for context, gray for a button; always give it a `label`.
 - An empty list that would be a card uses `<Empty framed>`: a dashed card over a faint dot grid.
 
 ## Colour (token classes only, never raw hex)
@@ -471,7 +475,7 @@ import { SectionLabel } from '@/components/ui/section-label';
 
 ## Card (`card`)
 
-The surface for one thing: rounded-xl, hairline border, shadow-xs. `lift` raises it 1px with a soft shadow on hover, for cards with actions. `as` sets the tag (div, article, section, li).
+The surface for one thing: rounded-xl, hairline border, no shadow. `lift` raises it 1px with a soft shadow on hover, for cards with actions. `notch` curves a corner in around a round NotchBadge (done, trend, count, owner, or a button that acts on the card). `as` sets the tag.
 
 ```tsx
 import { Card } from '@/components/ui/card';
@@ -479,6 +483,14 @@ import { Card } from '@/components/ui/card';
 <Card as="article" className="p-4">…</Card>
 <Card as="li" lift className="p-4">… <Button>Subscribe</Button></Card>
 // Many rows stay one bordered list (rounded-lg divide-y), not a stack of cards.
+
+// Notch: the card curves in around a badge on a corner; the border follows the curve. Leave room around the
+// card (half the badge hangs outside) and pad the content clear of the curve (pl-7 for the default 32px badge).
+import { Card, NotchBadge } from '@/components/ui/card';
+<Card notch={<NotchBadge tone="green" solid label="Done"><Check /></NotchBadge>} className="py-3 pl-7 pr-4">…</Card>
+<Card notchCorner="top-right" notch={<NotchBadge tone="purple" label="Mara Quill">MQ</NotchBadge>}>…</Card>
+<Card notch={<NotchBadge label="Add a file" onClick={add}><Plus /></NotchBadge>}>…</Card>
+// notchSize (badge px, 32) and notchGap (px, 4) set the cut. One or two notched cards per view.
 ```
 
 ## Dialog (`dialog`)

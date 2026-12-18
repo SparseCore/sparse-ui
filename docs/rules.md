@@ -92,8 +92,12 @@ Six sizes only, no half pixels: 11, 12, 13, 14, 16, 20.
   menu; `rounded-xl` 12px for cards (`<Card>`, `<Stat>`), menus, popovers, toasts and dialogs.
 - Spacing on the 4px grid (2px nudges inside small controls). An odd value stays only when it exactly fits, such as
   a 31px bar inside a 32px header with a 1px border.
-- `border-border` hairlines everywhere. Shadows: `shadow-xs` on controls and cards, `shadow-md` only as the hover
-  lift of a card with actions (`<Card lift>`), `shadow-lg`/`shadow-xl` on floating layers.
+- `border-border` hairlines everywhere. Shadows: none on in-page cards, `shadow-xs` on controls, `shadow-md` only
+  as the hover lift of a card with actions (`<Card lift>`), `shadow-lg`/`shadow-xl` (one soft float shadow) on
+  floating layers.
+- Notched card (`<Card notch={<NotchBadge …/>}>`): only when the badge says something about that card (done, a
+  trend, an unread count, the owner) or is a button that acts on it. One or two per view, never every card in a
+  grid. Solid badge for news (done, unread), soft for context, gray for a button; always give it a `label`.
 - An empty list that would be a card uses `<Empty framed>`: a dashed card over a faint dot grid.
 
 ## Colour (token classes only, never raw hex)
